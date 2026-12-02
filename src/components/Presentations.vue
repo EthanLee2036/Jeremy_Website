@@ -53,6 +53,16 @@ export default {
           category: 'invited',
           presentations: [
             {
+              content: 'Cheng, L.J. "Translating Paediatric Health-Related Quality-of-Life Measures into Routine Clinical Practice". Invited Speaker, EuroQol-sponsored symposium, Measuring and Valuing Health-Related Quality of Life from Neonates to Adolescence, Congress of the European Academy of Paediatric Societies (CEPAS) 2026',
+              date: '29th October 2026',
+              sortDate: '2026-10-29'
+            },
+            {
+              content: 'Cheng, L.J. "Value Sets of the Asian Preference-Based Measure-7 Dimensions (AP-7D) in Singapore and Thailand". Invited Speaker, 13th HTAsiaLink Annual Conference, Taipei, Taiwan',
+              date: '3rd September 2026',
+              sortDate: '2026-09-03'
+            },
+            {
               content: 'Cheng, L.J. "How to score EQ-5D data and how to obtain EQ-5D questionnaires?". Invited Speaker, Saw Swee Hock School of Public Health, National University of Singapore, Singapore',
               date: '15th October 2025',
               sortDate: '2025-10-15'
@@ -83,6 +93,36 @@ export default {
           title: 'Oral Presentations',
           category: 'oral',
           presentations: [
+            {
+              content: 'Cheng, L.J., Li, X., Bansback, N. & Luo, N., on behalf of the EQ-DAPHNIE Project Team. "Do EQ-5D-5L population norms need updating after COVID-19? Evidence from Singapore and England". Paper presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Vasan Thakumar, A., Li, X. & Cheng, L.J., on behalf of the EQ-DAPHNIE Project Team. "Frame valence determines cross-country wellbeing conclusions: positively and negatively framed EQ-HWB measures yield opposing Japan-China contrasts that reverse with age". Paper presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Li, X., Kausar, S.H., Vasan Thakumar, A. & Cheng, L.J., on behalf of the EQ-DAPHNIE Project Team. "Data-driven EQ-HWB wellbeing phenotypes across nine countries". Paper presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Verstraete, J., Finch, A., Pan, T., Augustovski, F., Belizan, M., Argento, F.J., Luo, N., Cheng, L.J., Marten, O., Schieskow, S. & Rencz, F. "Structural validity and dimension performance of the experimental EQ-TIPS health-related quality of life measure: a combined CFA and IRT approach". Paper presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Cheng, L.J., Vasan Thakumar, A., Secnik Boye, K., Kennedy-Martin, T., Slaap, B., Ludwig, K., Li, X., Zhang, X. & Herdman, M. "Value sets for AQoL, EQ-5D, HUI, QWB and SF-6D across Asian and Pacific regions: a systematic review of availability and methodological characteristics". Oral presentation at the 3rd EuroQol Asia Regional Meeting 2026, Singapore',
+              date: '8th-10th June 2026',
+              sortDate: '2026-06-08'
+            },
+            {
+              content: 'Yeow, Y.H., Lau, S.T., Chern, C.W.J., Zhang, X. & Cheng, L.J. "Health-related quality of life and associated factors among preoperative surgical patients with degenerative lumbar conditions: a cross-sectional study". Oral presentation at the 29th East Asian Forum of Nursing Scholars (EAFONS 2026), National University of Singapore, Singapore',
+              date: '26th-28th February 2026',
+              sortDate: '2026-02-26'
+            },
             {
               content: 'Cheng, L.J., Feng, Y-S., Cheng, J.Y., Chen, L.A., & Luo, N. "Exploring Variability in EQ VAS scores: A Systematic Review and Meta-regression of Population Health Studies". Oral presentation in the ISPOR Europe 2025, Glasgow, Scotland, UK',
               date: '9th-12th November 2025',
@@ -149,6 +189,80 @@ export default {
           title: 'Poster Presentations',
           category: 'poster',
           presentations: [
+            // 2026 - October (ISOQOL)
+            {
+              content: 'Cheng, L.J., Li, X., Chern, C.W.J., Teo, A.Q.A., Luo, N. & Hey, H.W.D. "Durability and discordance between functional outcomes and patient satisfaction after lumbar surgery: a 2-year registry study". Poster presentation at the 33rd Annual Conference of the International Society for Quality of Life Research (ISOQOL), Prague, Czech Republic',
+              date: '18th-21st October 2026',
+              sortDate: '2026-10-18'
+            },
+            {
+              content: 'Cheng, L.J., Vasan Thakumar, A., Li, X., Verstraete, J., Roudijk, B., Luo, N. & Rivero-Arias, O. "Evaluating the feasibility of discrete choice experiments to value EQ-TIPS-5L health states in children aged 0–4 years: a qualitative study". Poster presentation at the 33rd Annual Conference of the International Society for Quality of Life Research (ISOQOL), Prague, Czech Republic',
+              date: '18th-21st October 2026',
+              sortDate: '2026-10-18'
+            },
+            {
+              content: 'Cheng, L.J., Teo, A.Q.A., Li, X., Hey, H.W.D. & Luo, N. "Perioperative patient-reported outcome data produce larger anchor-based minimally important differences than postoperative data". Poster presentation at the 33rd Annual Conference of the International Society for Quality of Life Research (ISOQOL), Prague, Czech Republic',
+              date: '18th-21st October 2026',
+              sortDate: '2026-10-18'
+            },
+            // 2026 - September (EuroQol)
+            {
+              content: 'Cheng, L.J., Li, X. & Vasan Thakumar, A., on behalf of the EQ-DAPHNIE Project Team. "Upstream predictors of EQ-5D-5L utility across 15 countries in EQ-DAPHNIE". Poster presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Vasan Thakumar, A., Li, X., Verstraete, J., Roudijk, B., Luo, N., Rivero-Arias, O. & Cheng, L.J. "Feasible but cognitively complex: latent-scale discrete choice experiments for valuing EQ-TIPS-5L in children aged 0–4 years". Poster presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            {
+              content: 'Li, X. & Cheng, L.J., on behalf of the EQ-DAPHNIE Project Team. "Cross-national VAS-EQ-5D discordance across 15 countries: Hofstede Uncertainty Avoidance is associated with systematic reporting differences". Poster presentation at the 43rd EuroQol Plenary Meeting 2026, Lisbon, Portugal',
+              date: '22nd-25th September 2026',
+              sortDate: '2026-09-22'
+            },
+            // 2026 - June (EuroQol Asia Regional Meeting)
+            {
+              content: 'Cheng, L.J., Li, X., Shou, Y., Subramaniam, M., Bansback, N. & Luo, N. "Poorer population health and widening health inequalities in a multi-ethnic Asian population four years after COVID-19: a comparative cross-sectional study". Poster presentation at the 3rd EuroQol Asia Regional Meeting 2026, Singapore',
+              date: '8th-10th June 2026',
+              sortDate: '2026-06-08'
+            },
+            {
+              content: 'Li, X., Vasan Thakumar, A., Cheng, J.Y. & Cheng, L.J., on behalf of the EQ-DAPHNIE Project Team. "Socioeconomic gradients in EQ-VAS persist within identical EQ-5D-5L health profiles: comparative evidence from Japan and China". Poster presentation at the 3rd EuroQol Asia Regional Meeting 2026, Singapore',
+              date: '8th-10th June 2026',
+              sortDate: '2026-06-08'
+            },
+            // 2026 - May (ISPOR)
+            {
+              content: 'Cheng, L.J., Li, X., Shou, Y., Subramaniam, M., Bansback, N. & Luo, N. "Declining Population Health and Widening Health Inequalities: A Pre Post Pandemic Analysis in a Multi Ethnic Asian Population". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
+            {
+              content: 'Cheng, L.J., Abel, L., Ratushnyak, S., Rivero-Arias, O., McManus, R.J., Chappell, L.C. & Campbell, H.E. "Economic Evaluations of Hypertension Interventions in Pregnancy Lack Standardisation: Results of a Systematic Review". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
+            {
+              content: 'Cheng, L.J., Vasan Thakumar, A., Zhang, X., Li, X., Slaap, B., Kennedy-Martin, T., Secnik Boye, K. & Herdman, M. "Value Sets for AQOL, EQ-5D, HUI, QWB and SF-6D: A Systematic Review of Their Availability and Characteristics". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
+            {
+              content: 'Li, X., Teo, A., Vasan Thakumar, A., Luo, N., Hey, H.W.D. & Cheng, L.J. "Factors Associated with Preoperative Health-Related Quality of Life in Patients Undergoing Surgery for Degenerative Lumbar Spine Conditions: A Cross-Sectional EQ-5D Study in a Multi-Ethnic Asian Population". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
+            {
+              content: 'Vasan Thakumar, A., Li, X., Kennedy-Martin, T., Zhang, X., Slaap, B., Herdman, M., Boye, K.S. & Cheng, L.J. "A Methodological Review of Valuation Studies for the EQ-5D-5L: Evolving Practices and Lessons from the EQ-5D-3L". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
+            {
+              content: 'Vasan Thakumar, A., Li, X. & Cheng, L.J. "Modelling Health System Capacity and Measurement Dispersion to Explain Cross-National Variation in EQ-VT Utility Values". Poster presentation in the ISPOR 2026, Philadelphia, PA, USA',
+              date: '17th-20th May 2026',
+              sortDate: '2026-05-17'
+            },
             // 2025 - November (ISPOR Europe)
             {
               content: 'Cheng, L.J., Hey, H.D., Liu, G.K.P., & Luo, N. "Differential responsiveness and minimally important difference of EQ-5D: truth or artefact?". Poster presentation in the ISPOR Europe 2025, Glasgow, Scotland, UK',
