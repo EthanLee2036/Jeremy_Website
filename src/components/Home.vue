@@ -30,20 +30,13 @@
       </div>
     </section>
 
-    <!-- At a glance -->
-    <section class="stats" aria-label="At a glance">
-      <div v-for="stat in stats" :key="stat.label" class="card stat">
-        <p class="stat-value">{{ stat.value }}</p>
-        <p class="stat-label">{{ stat.label }}</p>
-      </div>
-    </section>
 
     <!-- About and editorial roles -->
     <div class="two-up">
       <section class="card about">
         <h2>About</h2>
         <p>Dr Cheng leads VALUE Lab at the <a href="https://medicine.nus.edu.sg/nursing/our-people/our-faculty/teaching-faculty/cheng-ling-jie/" target="_blank" rel="noopener noreferrer">Alice Lee Centre for Nursing Studies</a>, National University of Singapore. He previously held a postdoctoral fellowship at the <a href="https://www.npeu.ox.ac.uk/about/people/ling-jie-cheng-1110" target="_blank" rel="noopener noreferrer">National Perinatal Epidemiology Unit</a>, University of Oxford, supported by the NUS Overseas Postdoctoral Fellowship under the Ministry of Education's <a href="https://www.moe.gov.sg/news/press-releases/20240814-28-young-singaporeans-receive-awards-to-pursue-careers-in-academia-and-research" target="_blank" rel="noopener noreferrer">Singapore Teaching and Academic Research Talent (START) Award</a>.</p>
-        <p>His programme examines how measurement, valuation and modelling choices shape estimates of health benefit, health inequality and resource allocation, with applied work in chronic illness and long-term care and in women's and children's health.</p>
+        <p>His programme examines how measurement, valuation and modelling choices shape estimates of health benefit, health inequality and resource allocation, with applied work in chronic illness and long-term care and in women's and children's health. He has published more than 100 peer-reviewed articles, led projects worth about SGD 1.17 million as principal or co-principal investigator, and mentored more than 55 students and researchers.</p>
       </section>
       <section class="card roles">
         <h2>Editorial roles and memberships</h2>
@@ -308,11 +301,6 @@ export default {
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chenglingjie/' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
         { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
-      ],
-      stats: [
-        { value: '100+', label: 'peer-reviewed journal articles' },
-        { value: 'SGD 1.17M', label: 'competitive funding as PI or co-PI' },
-        { value: '55+', label: 'students and researchers mentored' }
       ],
       showChatWidget: false,
       currentMode: 'chat',
@@ -1056,31 +1044,6 @@ export default {
   stroke-linejoin: round;
 }
 
-/* ---------- At a glance ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stat {
-  padding: 22px 26px;
-}
-
-.stat-value {
-  margin: 0;
-  font-size: 2em;
-  line-height: 1.2;
-  font-weight: 800;
-  color: var(--primary-blue);
-}
-
-.stat-label {
-  margin: 4px 0 0;
-  font-size: 0.95em;
-  color: #4a5a6c;
-}
-
 /* ---------- Two-column rows ---------- */
 .two-up {
   display: flex;
@@ -1791,10 +1754,6 @@ export default {
 
   .card {
     padding: 22px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
   }
 
   .newsletter-form {
