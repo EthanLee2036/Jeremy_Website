@@ -52,9 +52,159 @@ export default {
       publications: [
         // ========== 2026 Publications ==========
         {
+          title: "Cheng, L.J., Vasan Thakumar, A., Secnik Boye, K., Kennedy-Martin, T., Slaap, B., Ludwig, K., Li, X., Zhang, X., & Herdman, M. (Accepted 13 November 2026). Value sets accompanying preference-weighted generic measures of health-related quality of life: A systematic review of their availability and characteristics.",
+          journal: "Value in Health",
+          doi: null,
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., Abel, L., Ratushnyak, S., Rivero-Arias, O., McManus, R.J., Chappell, L.C., & Campbell, H.E. (2026). Economic Evaluations of Hypertension Interventions in Pregnancy Lack Standardization: Results of a Systematic Review.",
+          journal: "Value in Health",
+          doi: "https://doi.org/10.1016/j.jval.2026.06.025",
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., Li, X., & Wang, W., on behalf of the EQ-DAPHNIE Project Team. (2026). Combining caregiving and multimorbidity utility decrements in economic evaluation: evidence of additivity from 67,178 adults across 15 countries.",
+          journal: "PharmacoEconomics",
+          doi: "https://doi.org/10.1007/s40273-026-01688-z",
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., Vasan Thakumar, A., Chen, L.A., Tan, R.L.Y., Liao, M., Luo, N. (2026). Who Prefers Death to Life in Composite Time Trade-off Interviews, and Why? A Mixed-Methods Study among Asians in Singapore.",
+          journal: "The Patient - Patient-Centered Outcomes Research",
+          doi: "https://doi.org/10.1007/s40271-025-00777-z",
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., & Li, X. (2026). Contemporary EQ-5D-5L Reference Values for Adults in Scotland: A Secondary Analysis of the SIPHER-HWMIC Survey.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04433-3",
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., Li, X., & Vasan Thakumar, A. (2026). EQ-5D population norms for England: comparing the UK and England EQ-5D-5L value sets, the former NICE reference-case mapping and the crosswalk.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04417-3",
+          year: 2026
+        },
+        {
+          title: "Cheng, L.J., & Li, X. (2026). Administration-order effects in head-to-head comparisons of the EQ-5D-3L and EQ-5D-5L descriptive systems: evidence from a randomised general-population panel in Great Britain.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04419-1",
+          year: 2026
+        },
+        {
+          title: "Li, X., Chern, C.W.J., Zhang, X., Vasan Thakumar, A., & Cheng, L.J. on behalf of the EQ-DAPHNIE Project Team. (2026). Brief depressive and anxiety symptom measures rank alongside comorbidity burden as predictors of health-related quality of life in 15 countries.",
+          journal: "BMJ Mental Health",
+          doi: "https://doi.org/10.1136/bmjment-2026-303070",
+          year: 2026
+        },
+        {
+          title: "Li, X., Teo, Q.A., Tan, J.H.J., Chern, C.W.J., Wang, W., Luo, N., Hey, H.W.D., & Cheng, L.J. (2026). Longitudinal Discordance Between Functional Recovery and Patient Satisfaction After Lumbar Spine Surgery: A 2-Year Registry Study.",
+          journal: "The Spine Journal",
+          doi: "https://doi.org/10.1016/j.spinee.2026.10.017",
+          year: 2026
+        },
+        {
+          title: "Vasan Thakumar, A., Li, X., Shafie, A.A., & Cheng, L.J. (2026). Population norms for the EQ-5D-3L and EQ-5D-5L in Peninsular Malaysia.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04231-x",
+          year: 2026
+        },
+        {
+          title: "Li, X., Chern, C.W.J., Teo, A.Q.A., Tan, J.H.J., Vasan Thakumar, A., Luo, N., Hey, H.W.D., & Cheng, L.J. (2026). Factors associated with preoperative health-related quality of life in patients undergoing lumbar spine surgery: a multi-ethnic Asian cohort.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04257-1",
+          year: 2026
+        },
+        {
+          title: "Teow, E.L., Zhang, X., Tan, W.L.B, Kong, C.H., Sivasubramanian, H., Li, X., Tan, M.K., Liau, Z.Q.G., Bansback, N., Luo, N., Tam, W.S.W., & Cheng, L.J. (2026). WOMAC-Based Recovery After Total Knee Arthroplasty in a Multiethnic Asian Cohort: A 5-Year Registry-Based Study of Interval-Specific Predictors of Improvement.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04276-y",
+          year: 2026
+        },
+        {
+          title: "Vasan Thakumar, A., Chua, E.S., Chern, C.W.J., Li, X., Goh, S.S.N., & Cheng, L.J. (2026). Effectiveness of decision aids on decisional conflict and treatment or disease knowledge among women diagnosed with breast cancer: A systematic review and meta-analysis.",
+          journal: "Journal of Cancer Survivorship",
+          doi: "https://doi.org/10.1007/s11764-026-02075-5",
+          year: 2026
+        },
+        {
+          title: "Yeow, Y.H., Lau, S.T., Li, X., Chern, C.W.J., Zhang, X., Teo, A.Q.A., Hey, H.W.D., & Cheng, L.J. (2026). Preoperative health-related quality of life across four degenerative lumbar conditions in a multi-ethnic Southeast Asian surgical cohort: a cross-sectional SF-36 analysis.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04336-3",
+          year: 2026
+        },
+        {
+          title: "Chern, C.W.J., Cheng, L.J., Chiang, G.S.W., Yap, S.Y., Giang, T.A., & Lau, S.T. (2026). Effectiveness of physio-cognitive dual-task training on improving global cognition, health-related quality of life, and physical outcomes among older adults with neurocognitive disorders: an umbrella review.",
+          journal: "Age and Ageing",
+          doi: "https://doi.org/10.1093/ageing/afag061",
+          year: 2026
+        },
+        {
+          title: "Xiamusiya A., Lee, J.J., Shou, Y.Y., Hao, S., Subramaniam, M., Cheng, L.J. & Luo, N. (2026). EQ-5D-5L Population Norms for Singapore: A Household Survey-Based Analysis.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04272-2",
+          year: 2026
+        },
+        {
+          title: "Lamu, A.N., Chen, G., Cheng, L.J., Olsen, J.A., on behalf of the EQ-DAPHNIE Project Team (2026). Measuring inequality in quality of life: Further evidence that the EQ-5D-5L may underestimate it.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04294-w",
+          year: 2026
+        },
+        {
+          title: "Lian, X., Cheng, L.J., Teo, C.J.Y., Tan, I.J.S., Lim, H., Shen, L., Chew, J.H.S., Wang, W., & Dalan, R. (2026). Impact of real-time continuous glucose monitoring on glycaemic control in adults with type 2 diabetes: systematic review and meta-analysis.",
+          journal: "Frontiers in Endocrinology",
+          doi: "https://doi.org/10.3389/fendo.2025.1761579",
+          year: 2026
+        },
+        {
+          title: "Li, Y., Gao, Y., Reynolds, N., Lu, Q., Qin, Z., Duan, Y., Wang, P., Liu, T., Cheng, L.J., Wang, W., Wang, H., & Xiao, X. (2026). Effectiveness of sexual health interventions in reducing risky sexual behaviors among people living with HIV: a network meta-analysis and systematic review.",
+          journal: "Frontiers in Public Health",
+          doi: "https://doi.org/10.3389/fpubh.2026.1857629",
+          year: 2026
+        },
+        {
           title: "Zhang, H., Yang, Y., Li, F., Ma, L., Abudureyimu, A., Cheng, L.J., Li, K., Wu, V.X. (2026). Comparative effects of social participation interventions for stroke survivors: a network meta-analysis using a social ecological model.",
           journal: "Annals of Physical and Rehabilitation Medicine",
           doi: "https://doi.org/10.1016/j.rehab.2025.102029",
+          year: 2026
+        },
+        {
+          title: "Verstraete, J., Rencz, F., Herdman, M., Jelsma, J., Schieskow, S., Belizan, M., Bidgood, E., Dalziel, K., Al Sayah, F., Farid, S., Marten, O., Luo, N., Ludwig, K., Peasgood, T., Carlton, J., & the EQ-TIPS Multinational Research Team (including Cheng, L.J.). (2026). Multinational content validity testing of the experimental EuroQol Toddler and Infant Populations (EQ-TIPS).",
+          journal: "Health and Quality of Life Outcomes",
+          doi: "https://doi.org/10.1186/s12955-026-02672-z",
+          year: 2026
+        },
+        {
+          title: "Zhang, X., Cheng, L.J., Zhou, T., Luo, N., & Ji, M. (2026). Construct Validity and Responsiveness of the EQ-HWB-9 in Patients with Gastric, Pancreatic, and Colorectal Cancer.",
+          journal: "Health and Quality of Life Outcomes",
+          doi: "https://doi.org/10.1186/s12955-026-02620-x",
+          year: 2026
+        },
+        {
+          title: "Chua, W.L., Cheng, L.J., Tan, J.Z., & Wang, X. (2026). Measuring health-related quality of life in sepsis survivors and caregivers: a mapping review and a preliminary conceptual framework.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04299-5",
+          year: 2026
+        },
+        {
+          title: "Lee, J.J., Chen, L.A., Cheng, L.J., Bansback, N., Shabbir, A., Luo, N. (2026). Health-related quality of life of people with obesity who have and have not received metabolic bariatric surgery: a qualitative study in Singapore.",
+          journal: "Quality of Life Research",
+          doi: "https://doi.org/10.1007/s11136-026-04288-8",
+          year: 2026
+        },
+        {
+          title: "Sun, J., Jin, X., Li, H., Zhou, L., Cheng, L.J., Li, R., Shi, J., Cao, Y., Li, J., Cai, X., Zhai, T., & Huang, W. (2026). Economic evaluation of national immunization program vaccines in China: a systematic review.",
+          journal: "Health Economics Review",
+          doi: "https://doi.org/10.1186/s13561-026-00745-9",
+          year: 2026
+        },
+        {
+          title: "Cao, Y., Li, H., Jin, X., King, M.T., Norman, R., Cheng, L.J., Yu, H., Huang, W.D., & Luo, N. (2026). Quality of Life Utility-Core 10 Dimensions (QLU-C10D) scores based on cancer patients' health preferences are more sensitive than those based on general public's health preferences.",
+          journal: "The European Journal of Health Economics",
+          doi: "https://doi.org/10.1007/s10198-025-01848-6",
           year: 2026
         },
         // ========== 2025 Publications ==========
@@ -71,12 +221,6 @@ export default {
           year: 2025
         },
         {
-          title: "Cheng, L.J., Vasan Thakumar, A., Chen, L.A., Tan, R.L.Y., Liao, M., Luo, N. (2025). Who prefers death to life in composite time trade-off interviews and why: A mixed-methods analysis of the Singapore EQ-5D-5L valuation study.",
-          journal: "The Patient - Patient-Centered Outcomes Research",
-          doi: "https://doi.org/10.1007/s40271-025-00777-z",
-          year: 2025
-        },
-        {
           title: "Cheng, L.J., Luo, N., Chen, L.A., Cheng, J.Y., Liu, G.P.L., Wang, W., Hey, H.W.D., & Wu, V.X. (2025). Patients and Spine Surgeons' Perspectives regarding Decision-making and Outcomes in Lumbar Surgery: An Exploratory, Qualitative Study.",
           journal: "The Patient - Patient-Centered Outcomes Research",
           doi: "https://doi.org/10.1007/s40271-024-00719-1",
@@ -89,7 +233,7 @@ export default {
           year: 2025
         },
         {
-          title: "Cheng, L.J., Chern, C.W.J., Lee, J.G.J., Cheng, J.Y., Vasan Thakumar, A., Koh, G.C.H., Luo, N., & Ng, Q.X. (2025). Health-related quality of life among multiethnic public polyclinic users in Singapore and associated factors: A cross-sectional study.",
+          title: "Cheng, L.J., Lee, J.G.J., Chern, C.W.J., Cheng, J.Y., Vasan Thakumar, A., Koh, G.C.H., Luo, N., & Ng, Q.X. (2025). Health-related quality of life among multiethnic public polyclinic users in Singapore and associated factors: A cross-sectional study.",
           journal: "Quality of Life Research",
           doi: "https://doi.org/10.1007/s11136-025-04069-9",
           year: 2025
@@ -125,6 +269,12 @@ export default {
           year: 2025
         },
         {
+          title: "Chua, A.P., Cheng, L.J., Soh, Z.Y.S., Chen, L.A., & Luo, N. (2025). Validity and responsiveness of EQ-5D in Asthma: A systematic review and meta-analysis.",
+          journal: "The Patient - Patient-Centered Outcomes Research",
+          doi: "https://doi.org/10.1007/s40271-024-00711-9",
+          year: 2025
+        },
+        {
           title: "Chua, A.P., Janssen, M.F., Cheng, L.J., Busschbach, J., & Luo, N. (2025). Psychometric testing of two respiratory bolt-on items to EQ-5D-5L in patients with obstructive airway diseases.",
           journal: "Quality of Life Research",
           doi: "https://doi.org/10.1007/s11136-025-04016-8",
@@ -137,18 +287,6 @@ export default {
           year: 2025
         },
         {
-          title: "Chua, A.P., Cheng, L.J., Soh, Z.Y.S., Chen, L.A., & Luo, N. (2025). Validity and responsiveness of EQ-5D in Asthma: A systematic review and meta-analysis.",
-          journal: "The Patient - Patient-Centered Outcomes Research",
-          doi: "https://doi.org/10.1007/s40271-024-00711-9",
-          year: 2025
-        },
-        {
-          title: "Cao, Y., Li, H., Jin, X., King, M.T., Norman, R., Cheng, L.J., Yu, H., Huang, W.D., & Luo, N. (2025). Quality of Life Utility-Core 10 Dimensions (QLU-C10D) scores based on cancer patients' health preferences are more sensitive than those based on general public's health preferences.",
-          journal: "The European Journal of Health Economics",
-          doi: "https://doi.org/10.1007/s10198-025-01848-6",
-          year: 2025
-        },
-        {
           title: "Lam, X.R., Cheng, L.J., Leo, C.Y.L., Hu, R., Toh, Z.A., & He, H.G. (2025). Global prevalence of depression in caregivers of children with autism: A systematic review and meta-analysis.",
           journal: "Journal of Pediatric Nursing",
           doi: "https://doi.org/10.1016/j.pedn.2024.11.020",
@@ -156,27 +294,27 @@ export default {
         },
         // ========== 2024 Publications ==========
         {
-          title: "Cheng, L.J., Chen, L.A., Cheng, J.Y., Herdman M.J., & Luo, N. (2024). Systematic review reveals that EQ-5D minimally important differences vary with treatment type and may decrease with increasing baseline score.",
-          journal: "Journal of Clinical Epidemiology",
-          doi: "https://doi.org/10.1016/j.jclinepi.2024.111487",
-          year: 2024
-        },
-        {
           title: "Cheng, L.J., Pan, T., Chen, L.A., Cheng, J.Y., Mulhern, B., Devlin, N., & Luo, N. (2024). The Ceiling Effects of EQ-5D-3L and 5L in General Population Health Surveys: A Systematic Review and Meta-Analysis.",
           journal: "Value in Health",
           doi: "https://doi.org/10.1016/j.jval.2024.02.018",
           year: 2024
         },
         {
-          title: "Cheng, L.J., Engel, L., Chen, L.A., Soh, S.Z.Y., Koh, G.C.H., & Luo, N. (2024). Using EQ-5D for Proxy Assessment of Health-Related Quality of Life in Residential Care Facilities: A Systematic Review of Feasibility and Psychometric Properties.",
-          journal: "Journal of the American Medical Directors Association",
-          doi: "https://doi.org/10.1016/j.jamda.2023.10.020",
+          title: "Cheng, L.J., Chen, L.A., Cheng, J.Y., Herdman M.J., & Luo, N. (2024). Systematic review reveals that EQ-5D minimally important differences vary with treatment type and may decrease with increasing baseline score.",
+          journal: "Journal of Clinical Epidemiology",
+          doi: "https://doi.org/10.1016/j.jclinepi.2024.111487",
           year: 2024
         },
         {
           title: "Mohamed, F.B.M., Cheng, L.J., Chia, X.E.C., Turunen, H., & He, H.G. (2024). Global Prevalence and factors associated with workplace violence against nursing students: a systematic review, meta-analysis, and meta-regression.",
           journal: "Aggression and Violent Behavior",
           doi: "https://doi.org/10.1016/j.avb.2023.101907",
+          year: 2024
+        },
+        {
+          title: "Cheng, L.J., Engel, L., Chen, L.A., Soh, S.Z.Y., Koh, G.C.H., & Luo, N. (2024). Using EQ-5D for Proxy Assessment of Health-Related Quality of Life in Residential Care Facilities: A Systematic Review of Feasibility and Psychometric Properties.",
+          journal: "Journal of the American Medical Directors Association",
+          doi: "https://doi.org/10.1016/j.jamda.2023.10.020",
           year: 2024
         },
         {
@@ -204,39 +342,15 @@ export default {
           year: 2024
         },
         {
-          title: "Chua, A.P., Janssen, M.F., Cheng, L.J., Busschbach, J., & Luo, N. (2024). An Exploratory Study of Alternative Time Frames and Descriptors for EQ-5D-5L in Obstructive Airway Diseases Using Mixed Methods.",
-          journal: "Value in Health",
-          doi: "https://doi.org/10.1016/j.jval.2024.07.004",
-          year: 2024
-        },
-        {
           title: "Quek, Y.Y., Cheng, L.J., Ng, Y.X., Hey, H.W.D., & Wu, V.X. (2024). Effectiveness of anthocyanin-rich foods on bone remodeling biomarkers of middle-aged and older adults at risk of osteoporosis: a systematic review, meta-analysis, and meta-regression.",
           journal: "Nutrition Reviews",
           doi: "https://doi.org/10.1093/nutrit/nuad121",
           year: 2024
         },
         {
-          title: "Hong, X.L., Cheng, L.J., Feng, R.C., Goh, J., Gyanwali, B., Itoh, S., Tam, W.S.W., & Wu, X.V. (2024). Effect of physio-cognitive dual-task training on cognition in pre-ageing and older adults with neurocognitive disorders: A meta-analysis and meta-regression of randomized controlled trial.",
-          journal: "Archives of Gerontology and Geriatrics",
-          doi: "https://doi.org/10.1016/j.archger.2023.105161",
-          year: 2024
-        },
-        {
-          title: "Cheng, J.Y., Nurul, S.B.M.S., Cheng, L.J., & He, H.G. (2024). Effectiveness of Technology-Delivered Psychosocial Interventions for Family Caregivers of Patients With Dementia: A Systematic Review, Meta-Analysis and Meta-Regression.",
-          journal: "International Journal of Mental Health Nursing",
-          doi: "https://doi.org/10.1111/inm.13390",
-          year: 2024
-        },
-        {
-          title: "Fauzi, N.B.M., Huang, X., Cheng, L.J., Luo, N., & Hilal, S. (2024). Association of a healthy ageing index with health-related outcomes in a multi-ethnic cohort from Singapore.",
-          journal: "BMC Geriatrics",
-          doi: "https://doi.org/10.1186/s12877-024-05099-7",
-          year: 2024
-        },
-        {
-          title: "Leo, C.Y.L., Cheng, L.J., Lam, X.R., & He, H.G. (2024). Global prevalence and factors associated with preoperative depression in women undergoing breast surgery: a meta-analysis and meta-regression.",
-          journal: "Breast Cancer Research and Treatment",
-          doi: "https://doi.org/10.1007/s10549-023-07216-3",
+          title: "Chua, A.P., Janssen, M.F., Cheng, L.J., Busschbach, J., & Luo, N. (2024). An Exploratory Study of Alternative Time Frames and Descriptors for EQ-5D-5L in Obstructive Airway Diseases Using Mixed Methods.",
+          journal: "Value in Health",
+          doi: "https://doi.org/10.1016/j.jval.2024.07.004",
           year: 2024
         },
         {
@@ -246,7 +360,25 @@ export default {
           year: 2024
         },
         {
-          title: "Cao, Y., Li, H., Shi, J., Cheng, L.J., King, M.T., Kemmler, G., Cella, D., Jia, Y., Xu, L., Huang, W., Yu, H., & Luo, N. (2024). A comparison of measurement properties between EORTC QLU-C10D and FACT-8D in patients with hematological malignances.",
+          title: "Hong, X.L., Cheng, L.J., Feng, R.C., Goh, J., Gyanwali, B., Itoh, S., Tam, W.S.W., & Wu, X.V. (2024). Effect of physio-cognitive dual-task training on cognition in pre-ageing and older adults with neurocognitive disorders: A meta-analysis and meta-regression of randomized controlled trial.",
+          journal: "Archives of Gerontology and Geriatrics",
+          doi: "https://doi.org/10.1016/j.archger.2023.105161",
+          year: 2024
+        },
+        {
+          title: "Fauzi, N.B.M., Huang, X., Cheng, L.J., Luo, N., & Hilal, S. (2024). Association of a healthy ageing index with health-related outcomes in a multi-ethnic cohort from Singapore.",
+          journal: "BMC Geriatrics",
+          doi: "https://doi.org/10.1186/s12877-024-05099-7",
+          year: 2024
+        },
+        {
+          title: "Cheng, J.Y., Nurul, S.B.M.S., Cheng, L.J., & He, H.G. (2024). Effectiveness of Technology-Delivered Psychosocial Interventions for Family Caregivers of Patients With Dementia: A Systematic Review, Meta-Analysis and Meta-Regression.",
+          journal: "International Journal of Mental Health Nursing",
+          doi: "https://doi.org/10.1111/inm.13390",
+          year: 2024
+        },
+        {
+          title: "Cao, Y., Li, H., Shi, J., Cheng, L.J., King, M.T., Kemmler, G., Cella, D., Jia, Y., Xu, L., Huang, W., Yu, H., & Luo, N. (2024). A comparison of measurement properties between EORTC QLU-C10D and FACT-8D in patients with hematological malignancies.",
           journal: "Health Economics Review",
           doi: "https://doi.org/10.1186/s13561-024-00560-0",
           year: 2024
@@ -255,6 +387,12 @@ export default {
           title: "Cao, Y., Zhang, H., Luo, N., Li, H., Cheng, L.J., & Huang, W. (2024). Assessing the reliability of a novel cancer-specific multi-attribute utility instrument (FACT-8D) and comparing its validity to EQ-5D-5L in colorectal cancer patients.",
           journal: "Quality of Life Research",
           doi: "https://doi.org/10.1007/s11136-024-03774-1",
+          year: 2024
+        },
+        {
+          title: "Leo, C.Y.L., Cheng, L.J., Lam, X.R., & He, H.G. (2024). Global prevalence and factors associated with preoperative depression in women undergoing breast surgery: a meta-analysis and meta-regression.",
+          journal: "Breast Cancer Research and Treatment",
+          doi: "https://doi.org/10.1007/s10549-023-07216-3",
           year: 2024
         },
         // ========== 2023 Publications ==========
@@ -277,15 +415,21 @@ export default {
           year: 2023
         },
         {
+          title: "Lau, Y., Wong, S.H., Cheng, L.J., & Lau, S.T. (2023). Exploring experiences and needs of perinatal women in digital healthcare: A meta-ethnography of qualitative evidence.",
+          journal: "International Journal of Medical Informatics",
+          doi: "https://doi.org/10.1016/j.ijmedinf.2022.104929",
+          year: 2023
+        },
+        {
           title: "Hidayah, B.A., Toh, Z.A., Cheng, L.J., Syahzarin, B.D., Zhu, Y., Pölkki, T., He, H.G., & Mali, V.P. (2023). Enhanced recovery after surgery in children undergoing abdominal surgery: A systematic review and meta-analysis.",
           journal: "BJS Open",
           doi: "https://doi.org/10.1093/bjsopen/zrac147",
           year: 2023
         },
         {
-          title: "Lau, Y., Wong, S.H., Cheng, L.J., & Lau, S.T. (2023). Exploring experiences and needs of perinatal women in digital healthcare: A meta-ethnography of qualitative evidence.",
-          journal: "International Journal of Medical Informatics",
-          doi: "https://doi.org/10.1016/j.ijmedinf.2022.104929",
+          title: "Cheng, W.H., Teo, R.H., Cheng, L.J., Lau, Y., & Lau, S.T. (2023). Global prevalence of sleep disturbances among breast cancer survivors: A meta-analysis.",
+          journal: "Sleep Health",
+          doi: "https://doi.org/10.1016/j.sleh.2023.04.004",
           year: 2023
         },
         {
@@ -304,12 +448,6 @@ export default {
           title: "Giang, T.A., Koh, J.E.C., Cheng, L.J., Tang, Q.C., Chua, M.J., Liew, T.M., Wee, S.L., & Yap, P.L.K. (2023). Effects of Humanitude Care on People with Dementia and Caregivers: A Scoping Review.",
           journal: "Journal of Clinical Nursing",
           doi: "https://doi.org/10.1111/jocn.16477",
-          year: 2023
-        },
-        {
-          title: "Cheng, W.H., Teo, R.H., Cheng, L.J., Lau, Y., & Lau, S.T. (2023). Global prevalence of sleep disturbances among breast cancer survivors: A meta-analysis.",
-          journal: "Sleep Health",
-          doi: "https://doi.org/10.1016/j.sleh.2023.04.004",
           year: 2023
         },
         {
@@ -356,27 +494,21 @@ export default {
           year: 2022
         },
         {
-          title: "Ang, W.H.D., Lau, S.T., Cheng, L.J., Chew, H.S.J., Tan, J.H., Shorey, S., & Lau, Y. (2022). Resilience interventions for higher education students: A meta-analysis and meta-regression.",
-          journal: "Journal of Educational Psychology",
-          doi: "https://doi.org/10.1037/edu0000719",
-          year: 2022
-        },
-        {
           title: "Wong, S.H., Tan, Z., Cheng, L.J., & Lau, S.T. (2022). Wearable technology-delivered lifestyle intervention amongst adults with overweight and obese: A systematic review and meta-regression.",
           journal: "International Journal of Nursing Studies",
           doi: "https://doi.org/10.1016/j.ijnurstu.2021.104163",
           year: 2022
         },
         {
-          title: "Lau, Y., Cheng, L.J., Chee, D., Zhao, M., Wong, S.H., Wong, S.N., & Tan, K.L. (2022). High body mass index and sleep problems during pregnancy: A meta-analysis and meta-regression of observational studies.",
-          journal: "Journal of Sleep Research",
-          doi: "https://doi.org/10.1111/jsr.13443",
+          title: "Ang, W.H.D., Lau, S.T., Cheng, L.J., Chew, H.S.J., Tan, J.H., Shorey, S. & Lau, Y. (2022). Resilience interventions for higher education students: A meta-analysis and meta-regression.",
+          journal: "Journal of Educational Psychology",
+          doi: "https://doi.org/10.1037/edu0000719",
           year: 2022
         },
         {
-          title: "Tan, J., Cheng, L.J., Chan, E.Y., Lau, Y., & Lau, S.T. (2022). Light therapy for sleep disturbances in older adults with dementia: a systematic review, meta-analysis and meta-regression.",
-          journal: "Sleep Medicine",
-          doi: "https://doi.org/10.1016/j.sleep.2022.01.013",
+          title: "Lau, Y., Cheng, L.J., Chee, D., Zhao, M., Wong, S.H., Wong, S.N., & Tan, K.L. (2022). High body mass index and sleep problems during pregnancy: A meta-analysis and meta-regression of observational studies.",
+          journal: "Journal of Sleep Research",
+          doi: "https://doi.org/10.1111/jsr.13443",
           year: 2022
         },
         {
@@ -392,9 +524,9 @@ export default {
           year: 2022
         },
         {
-          title: "Zhao, M., Wang, G., Wang, A., Cheng, L.J., & Lau, Y. (2022). Robot-assisted distal training improves upper limb dexterity and function after stroke: a systematic review and meta-regression.",
-          journal: "Neurological Sciences",
-          doi: "https://doi.org/10.1007/s10072-022-05913-3",
+          title: "Tan, J., Cheng, L.J., Chan, E.Y., Lau, Y., & Lau, S.T. (2022). Light therapy for sleep disturbances in older adults with dementia: a systematic review, meta-analysis and meta-regression.",
+          journal: "Sleep Medicine",
+          doi: "https://doi.org/10.1016/j.sleep.2022.01.013",
           year: 2022
         },
         {
@@ -404,9 +536,9 @@ export default {
           year: 2022
         },
         {
-          title: "Choong, S., Tan, X., Cheng, L.J., & Lau, Y. (2022). Effectiveness of Exercise in Improving Sleep Outcomes among Perinatal Women: A Systematic Review and Meta-analysis of randomised Controlled Trials.",
-          journal: "Behavioral Sleep Medicine",
-          doi: "https://doi.org/10.1080/15402002.2021.1931221",
+          title: "Zhao, M., Wang, G., Wang, A., Cheng, L.J., & Lau, Y. (2022). Robot-assisted distal training improves upper limb dexterity and function after stroke: a systematic review and meta-regression.",
+          journal: "Neurological Sciences",
+          doi: "https://doi.org/10.1007/s10072-022-05913-3",
           year: 2022
         },
         {
@@ -427,6 +559,12 @@ export default {
           doi: "https://doi.org/10.1080/13561820.2021.1892611",
           year: 2022
         },
+        {
+          title: "Choong, S., Tan, X., Cheng, L.J., & Lau, Y. (2022). Effectiveness of Exercise in Improving Sleep Outcomes among Perinatal Women: A Systematic Review and Meta-analysis of randomised Controlled Trials.",
+          journal: "Behavioral Sleep Medicine",
+          doi: "https://doi.org/10.1080/15402002.2021.1931221",
+          year: 2022
+        },
         // ========== 2021 Publications ==========
         {
           title: "Cheng, L.J., Tan, L.Y.R., & Luo, N. (2021). Measurement Properties of the EQ VAS Around the Globe: A Systematic Review and Meta-Regression Analysis.",
@@ -441,9 +579,9 @@ export default {
           year: 2021
         },
         {
-          title: "Ho, T., Cheng, L.J., & Lau, Y. (2021). School-based interventions for the treatment of childhood obesity: a systematic review, meta-analysis and meta-regression of cluster randomised controlled trials.",
-          journal: "Public Health Nutrition",
-          doi: "https://doi.org/10.1017/S1368980021001117",
+          title: "Xu, Y., Lau, Y., Cheng, L.J., & Lau, S.T. (2021). Learning experiences of game-based educational intervention in nursing students: A systematic mixed-studies review.",
+          journal: "Nurse Education Today",
+          doi: "https://doi.org/10.1016/j.nedt.2021.105139",
           year: 2021
         },
         {
@@ -453,9 +591,9 @@ export default {
           year: 2021
         },
         {
-          title: "Xu, Y., Lau, Y., Cheng, L.J., & Lau, S.T. (2021). Learning experiences of game-based educational intervention in nursing students: A systematic mixed-studies review.",
-          journal: "Nurse Education Today",
-          doi: "https://doi.org/10.1016/j.nedt.2021.105139",
+          title: "Ho, T., Cheng, L.J., & Lau, Y. (2021). School-based interventions for the treatment of childhood obesity: a systematic review, meta-analysis and meta-regression of cluster randomised controlled trials.",
+          journal: "Public Health Nutrition",
+          doi: "https://doi.org/10.1017/S1368980021001117",
           year: 2021
         },
         {
@@ -466,15 +604,15 @@ export default {
         },
         // ========== 2020 Publications ==========
         {
-          title: "Cheng, L.J., Kumar, P.A., Wong, S.N., & Lau, Y. (2020). Technology-Delivered Psychotherapeutic Interventions in Improving Depressive Symptoms Among People with HIV/AIDS: A Systematic Review and Meta-analysis of Randomised Controlled Trials.",
-          journal: "AIDS and Behavior",
-          doi: "https://doi.org/10.1007/s10461-019-02691-6",
-          year: 2020
-        },
-        {
           title: "Cheng, L.J., Jiang, Y., Wu, V.X., Wang, W. (2020). A Systematic Review and Meta-analysis: Vinegar Consumption on Glycemic Control in Adults with Type II Diabetes Mellitus.",
           journal: "Journal of Advanced Nursing",
           doi: "https://doi.org/10.1111/jan.14255",
+          year: 2020
+        },
+        {
+          title: "Cheng, L.J., Kumar, P.A., Wong, S.N., & Lau, Y. (2020). Technology-Delivered Psychotherapeutic Interventions in Improving Depressive Symptoms Among People with HIV/AIDS: A Systematic Review and Meta-analysis of Randomised Controlled Trials.",
+          journal: "AIDS and Behavior",
+          doi: "https://doi.org/10.1007/s10461-019-02691-6",
           year: 2020
         },
         {
@@ -490,18 +628,6 @@ export default {
           year: 2020
         },
         {
-          title: "Lau, Y., Chee, D.G.H., Chow, X.P., Cheng, L.J., & Wong, S.N. (2020). Personalized eHealth interventions in adults with overweight and obesity: a systematic review and meta-analysis of randomized controlled trials.",
-          journal: "Preventive Medicine",
-          doi: "https://doi.org/10.1016/j.ypmed.2020.106001",
-          year: 2020
-        },
-        {
-          title: "Goh, Q.L.P., Ser, T.F., Cooper, S., Cheng, L.J., & Liaw, S.Y. (2020). Nursing teamwork in general ward settings: A mixed-methods exploratory study among enrolled and registered nurses.",
-          journal: "Journal of Clinical Nursing",
-          doi: "https://doi.org/10.1111/jocn.15410",
-          year: 2020
-        },
-        {
           title: "Wang, G., Zhao, M.L., Yang, F., Cheng, L.J., & Lau, Y. (2020). Game-based brain training for improving cognitive function in community-dwelling older adults: A systematic review and meta-regression.",
           journal: "Archives of Gerontology and Geriatrics",
           doi: "https://doi.org/10.1016/j.archger.2020.104260",
@@ -511,6 +637,18 @@ export default {
           title: "Zhou, Y., Chia, H.W.A., Tang, H.W.K., Lim, S.Y.J., Toh, W.Y., Lim, X.L., Cheng, L.J., & Lau, Y. (2020). Efficacy of low-level light therapy for improving healing of diabetic foot ulcers: A systematic review and meta-analysis of randomised controlled trials.",
           journal: "Wound Repair and Regeneration",
           doi: "https://doi.org/10.1111/wrr.12871",
+          year: 2020
+        },
+        {
+          title: "Goh, Q.L.P., Ser, T.F., Cooper, S., Cheng, L.J., & Liaw, S.Y. (2020). Nursing teamwork in general ward settings: A mixed-methods exploratory study among enrolled and registered nurses.",
+          journal: "Journal of Clinical Nursing",
+          doi: "https://doi.org/10.1111/jocn.15410",
+          year: 2020
+        },
+        {
+          title: "Lau, Y., Chee, D.G.H., Chow, X.P., Cheng, L.J., & Wong, S.N. (2020). Personalized eHealth interventions in adults with overweight and obesity: a systematic review and meta-analysis of randomized controlled trials.",
+          journal: "Preventive Medicine",
+          doi: "https://doi.org/10.1016/j.ypmed.2020.106001",
           year: 2020
         },
         {
@@ -540,7 +678,7 @@ export default {
         },
         // ========== 2018 Publications ==========
         {
-          title: "Lau, Y., Cheng, L.J., Chi, C., Tsai, C., Ong, K.W., Ho-Lim, S.S.T., & Tan, K.L. (2018). Development of a Healthy Lifestyle Mobile App for Overweight Pregnant Women: Qualitative Study.",
+          title: "Lau, Y., Cheng, L.J., Chi, C., Tsai, C., Ong, K.W., Ho-Lim, S.S.T., Wang, W., & Tan, K.L. (2018). Development of a Healthy Lifestyle Mobile App for Overweight Pregnant Women: Qualitative Study.",
           journal: "JMIR mHealth and uHealth",
           doi: "https://doi.org/10.2196/mhealth.9718",
           year: 2018
