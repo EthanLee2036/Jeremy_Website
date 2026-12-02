@@ -1,117 +1,109 @@
 <template>
-  <div class="container">
-    <section id="intro">
-      <div id="intro-info">
-        <h1>Dr. Cheng Ling Jie (Jeremy) <span style="font-size:0.7em;">(曾令杰)</span></h1>
-        <h2>PhD, MPH, BSN (Hons), RN</h2>
-        <p class="intro-description">
-Dr Cheng Ling Jie (Jeremy) is an Assistant Professor (Research Track) at the <a href="https://medicine.nus.edu.sg/nursing/our-people/our-faculty/teaching-faculty/cheng-ling-jie/">Alice Lee Centre for Nursing Studies</a>, Yong Loo Lin School of Medicine, National University of Singapore, where he leads VALUE Lab. He previously held a postdoctoral fellowship at the <a href="https://www.npeu.ox.ac.uk/about/people/ling-jie-cheng-1110">National Perinatal Epidemiology Unit</a>, University of Oxford, supported by the NUS Overseas Postdoctoral Fellowship under the Ministry of Education's <a href="https://www.moe.gov.sg/news/press-releases/20240814-28-young-singaporeans-receive-awards-to-pursue-careers-in-academia-and-research">Singapore Teaching and Academic Research Talent (START) Award</a>.
-        </p>
-
-        <p class="intro-description">
-He is an applied health economist working on health measurement, health-state preference valuation and outcomes research. His programme, Measuring and Valuing Health to Inform Equitable Healthcare Decisions, examines how measurement, valuation and modelling choices shape estimates of health benefit, health inequality and resource allocation, with applied work in chronic illness and long-term care and in women's and children's health. He has led competitively funded projects worth about SGD 1.17 million as principal or co-principal investigator, contributed to projects worth about SGD 6.9 million in total, and published more than 100 peer-reviewed journal articles. He has supervised or mentored more than 55 undergraduate and postgraduate researchers and received NUS Graduate Student Teaching Awards in 2023 and 2024.
-        </p>
-
-        <p class="intro-description">
-Internationally, Dr Cheng serves as <a href="https://systematicreviewsjournal.biomedcentral.com/about/editorial-board">Senior Editor</a> of Systematic Reviews and <a href="https://link.springer.com/journal/11136/editorial-board">Associate Editor</a> of Quality of Life Research. He is a member of the EuroQol Group, ISPOR, ISOQOL and the PROMIS Health Organization, and a founding member of the EuroQol PhD Network. He is also a regular peer reviewer for leading journals in public health, nursing and health outcomes research.
-        </p>
-      </div>
-
-      <div class="intro-img-block">
+  <div class="container home">
+    <!-- Hero: photo beside a short introduction -->
+    <section class="card hero">
+      <div class="hero-photo">
         <img src="/img/CHENG-LING-JIE_NUS-OAM-9.jpg" alt="Dr Cheng Ling Jie (Jeremy)" />
-        
-        <div class="social-links-container">
-          <div class="social-links">
-            <a href="https://www.linkedin.com/in/chenglingjie/" class="social-link linkedin" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
-              </svg>
-            </a>
-            
-            <a href="https://www.researchgate.net/profile/Ling-Jie-Cheng?ev=hdr_xprf" class="social-link researchgate" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.586 0H4.414A4.414 4.414 0 000 4.414v15.172A4.414 4.414 0 004.414 24h15.172A4.414 4.414 0 0024 19.586V4.414A4.414 4.414 0 0019.586 0zM8.707 19.79c-1.297 0-2.274-.702-2.274-1.297 0-.351.351-.702.702-.702.702 0 1.297.351 1.297 1.053 0 .351-.351.946-.351.946s1.648-1.405 1.648-3.243c0-1.892-1.405-3.594-3.594-3.594-1.892 0-3.243 1.351-3.243 3.243 0 1.648 1.297 2.946 2.946 2.946zM15.334 15.5c0 .405-.324.729-.729.729s-.729-.324-.729-.729v-2.7c0-.405.324-.729.729-.729s.729.324.729.729v2.7zm.729-4.374c0 .405-.324.729-.729.729s-.729-.324-.729-.729v-1.458c0-.405.324-.729.729-.729s.729.324.729.729v1.458zm.729-3.24c0 .405-.324.729-.729.729s-.729-.324-.729-.729V6.27c0-.405.324-.729.729-.729s.729.324.729.729v1.616z"/>
-              </svg>
-            </a>
-            
-            <a href="https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en" class="social-link scholar" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
-              </svg>
-            </a>
-            
-            <a href="https://twitter.com/JeremyChengLJ" class="social-link twitter" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-            </a>
-
-            <a href="https://discovery.nus.edu.sg/20541-ling-jie-cheng" class="social-link nus" target="_blank" rel="noopener noreferrer" aria-label="NUS profile" title="NUS profile">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/>
-              </svg>
-            </a>
-
-            <a href="https://orcid.org/0000-0002-5338-578X" class="social-link orcid" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="11" fill="currentColor"/>
-                <text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif" class="orcid-text">iD</text>
-              </svg>
-            </a>
-          </div>
-          
-          <div class="contact-link-row">
-            <button @click="toggleChatWidget" class="social-link contact">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-              </svg>
-              <span>Chat with Dr Cheng</span>
-            </button>
-          </div>
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">VALUE Lab, NUS Nursing</p>
+        <h1>Dr Cheng Ling Jie (Jeremy)</h1>
+        <div class="name-line">
+          <span class="name-zh" lang="zh-Hans">曾令杰</span>
+          <span class="name-divider" aria-hidden="true"></span>
+          <span>PhD, MPH, BSN (Hons), RN</span>
         </div>
+        <p class="role">Assistant Professor (Research Track), Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore</p>
+        <p class="summary">Applied health economist measuring and valuing health to inform equitable healthcare decisions.</p>
+        <div class="hero-actions">
+          <router-link to="/contact" class="btn btn-primary">Get in touch</router-link>
+          <router-link to="/publications" class="btn btn-secondary">View publications</router-link>
+        </div>
+        <ul class="profile-links" aria-label="Profiles">
+          <li v-for="profile in profiles" :key="profile.label">
+            <a :href="profile.url" target="_blank" rel="noopener noreferrer">
+              {{ profile.label }}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="education" class="highlight-section">
-      <h2>Education & Training</h2>
-      <ul class="education-list">
-        <li><strong>Postdoctoral Fellowship</strong>, National Perinatal Epidemiology Unit, University of Oxford</li>
-        <li><strong>PhD in Public Health</strong>, National University of Singapore</li>
-        <li><strong>Master of Public Health</strong>, National University of Singapore</li>
-        <li><strong>Bachelor of Science (Nursing) (Honours)</strong>, National University of Singapore</li>
-      </ul>
+    <!-- At a glance -->
+    <section class="stats" aria-label="At a glance">
+      <div v-for="stat in stats" :key="stat.label" class="card stat">
+        <p class="stat-value">{{ stat.value }}</p>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
     </section>
 
-    <section id="appointments" class="highlight-section appointments">
-      <h2>Appointments</h2>
-      <ul class="appointment-list">
-        <li><strong>Assistant Professor (Research Track)</strong> [2026-Present], National University of Singapore</li>
-        <li><strong>Postdoctoral Fellow (NUS-OPF)</strong> [2024-2026], University of Oxford</li>
-        <li><strong>Senior Tutor (NUS-OPF)</strong> [2024-2026], National University of Singapore</li>
-        <li><strong>Research Associate</strong> [2021-2024], National University of Singapore</li>
-        <li><strong>Senior Staff Nurse</strong> [2017-2021], Khoo Teck Puat Hospital, Singapore</li>
-      </ul>
-    </section>
+    <!-- About and editorial roles -->
+    <div class="two-up">
+      <section class="card about">
+        <h2>About</h2>
+        <p>Dr Cheng leads VALUE Lab at the <a href="https://medicine.nus.edu.sg/nursing/our-people/our-faculty/teaching-faculty/cheng-ling-jie/" target="_blank" rel="noopener noreferrer">Alice Lee Centre for Nursing Studies</a>, National University of Singapore. He previously held a postdoctoral fellowship at the <a href="https://www.npeu.ox.ac.uk/about/people/ling-jie-cheng-1110" target="_blank" rel="noopener noreferrer">National Perinatal Epidemiology Unit</a>, University of Oxford, supported by the NUS Overseas Postdoctoral Fellowship under the Ministry of Education's <a href="https://www.moe.gov.sg/news/press-releases/20240814-28-young-singaporeans-receive-awards-to-pursue-careers-in-academia-and-research" target="_blank" rel="noopener noreferrer">Singapore Teaching and Academic Research Talent (START) Award</a>.</p>
+        <p>His programme examines how measurement, valuation and modelling choices shape estimates of health benefit, health inequality and resource allocation, with applied work in chronic illness and long-term care and in women's and children's health.</p>
+      </section>
+      <section class="card roles">
+        <h2>Editorial roles and memberships</h2>
+        <ul class="plain-list">
+          <li><strong>Senior Editor</strong><a href="https://systematicreviewsjournal.biomedcentral.com/about/editorial-board" target="_blank" rel="noopener noreferrer">Systematic Reviews</a></li>
+          <li><strong>Associate Editor</strong><a href="https://link.springer.com/journal/11136/editorial-board" target="_blank" rel="noopener noreferrer">Quality of Life Research</a></li>
+          <li><strong>Member</strong><span>EuroQol Group, ISPOR, ISOQOL, PROMIS Health Organization</span></li>
+          <li><strong>Founding Member</strong><span>EuroQol PhD Network</span></li>
+        </ul>
+      </section>
+    </div>
 
-    <!-- Contact Section with Email Subscription -->
-    <section id="contact">
-      <h2>Contact & Locations</h2>
-      
-      <!-- Email Newsletter Subscription -->
-      <div class="newsletter-section">
+    <!-- Appointments and education -->
+    <div class="two-up">
+      <section id="appointments" class="card">
+        <h2>Appointments</h2>
+        <ul class="timeline">
+          <li><span class="years current">2026–now</span><div><strong>Assistant Professor (Research Track)</strong><span>National University of Singapore</span></div></li>
+          <li><span class="years">2024–2026</span><div><strong>Postdoctoral Fellow and Senior Tutor (NUS-OPF)</strong><span>University of Oxford and National University of Singapore</span></div></li>
+          <li><span class="years">2021–2024</span><div><strong>Research Associate</strong><span>National University of Singapore</span></div></li>
+          <li><span class="years">2017–2021</span><div><strong>Senior Staff Nurse</strong><span>Khoo Teck Puat Hospital, Singapore</span></div></li>
+        </ul>
+      </section>
+      <section id="education" class="card">
+        <h2>Education and training</h2>
+        <ul class="plain-list">
+          <li><strong>Postdoctoral Fellowship</strong><span>National Perinatal Epidemiology Unit, University of Oxford</span></li>
+          <li><strong>PhD in Public Health</strong><span>National University of Singapore</span></li>
+          <li><strong>Master of Public Health</strong><span>National University of Singapore</span></li>
+          <li><strong>Bachelor of Science (Nursing) (Honours)</strong><span>National University of Singapore</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Contact with email subscription -->
+    <section id="contact" class="card contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-location">
+          <strong>Alice Lee Centre for Nursing Studies (NUS Nursing)</strong><br>
+          Yong Loo Lin School of Medicine<br>
+          Centre for Translational Medicine<br>
+          Block MD6, Level 5<br>
+          14 Medical Drive<br>
+          Singapore 117599
+        </div>
         <div class="newsletter-box">
-          <h3>📧 Stay Updated with Dr. Cheng's Research</h3>
+          <h3>Stay updated with Dr Cheng's research</h3>
           <p>Subscribe to receive notifications about new publications, research opportunities, and collaboration invites.</p>
           <div class="newsletter-form">
-            <input 
-              v-model="newsletterEmail" 
-              type="email" 
+            <input
+              v-model="newsletterEmail"
+              type="email"
               placeholder="Enter your email address"
+              aria-label="Email address"
               class="newsletter-input"
               @keyup.enter="subscribeNewsletter"
             >
-            <button 
-              @click="subscribeNewsletter" 
+            <button
+              @click="subscribeNewsletter"
               class="newsletter-btn"
               :disabled="!newsletterEmail.trim() || isSubscribing"
             >
@@ -124,19 +116,7 @@ Internationally, Dr Cheng serves as <a href="https://systematicreviewsjournal.bi
           </div>
         </div>
       </div>
-
-      <div class="two-cols">
-        <div class="contact-location">
-          <strong>Alice Lee Centre for Nursing Studies (NUS Nursing)</strong><br>
-          Yong Loo Lin School of Medicine<br>
-          Centre for Translational Medicine<br>
-          Block MD6, Level 5<br>
-          14 Medical Drive<br>
-          Singapore 117599
-        </div>
-      </div>
     </section>
-
     <!-- Chat Widget -->
     <div v-if="showChatWidget" class="chat-widget-overlay" @click="closeChatWidget">
       <div class="chat-widget" @click.stop>
@@ -321,6 +301,19 @@ export default {
   name: 'Home',
   data: function() {
     return {
+      profiles: [
+        { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
+        { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
+        { label: 'NUS profile', url: 'https://discovery.nus.edu.sg/20541-ling-jie-cheng' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chenglingjie/' },
+        { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
+        { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
+      ],
+      stats: [
+        { value: '100+', label: 'peer-reviewed journal articles' },
+        { value: 'SGD 1.17M', label: 'competitive funding as PI or co-PI' },
+        { value: '55+', label: 'students and researchers mentored' }
+      ],
       showChatWidget: false,
       currentMode: 'chat',
       isOnline: true,
@@ -329,6 +322,16 @@ export default {
       hasNewMessage: false,
       currentMessage: '',
       showContactInfo: false,
+
+      // Profile links shown under the introduction
+      profileLinks: [
+        { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
+        { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
+        { label: 'NUS profile', url: 'https://discovery.nus.edu.sg/20541-ling-jie-cheng' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chenglingjie/' },
+        { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
+        { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
+      ],
       
       // Newsletter subscription
       newsletterEmail: '',
@@ -851,70 +854,376 @@ export default {
 </script>
 
 <style scoped>
-/* Newsletter Section */
-.newsletter-section {
-  margin: 30px 0 40px 0;
+/* ---------- Page layout ---------- */
+.container.home {
+  max-width: 1080px;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.08), 0 4px 16px rgba(21, 76, 121, 0.06);
+  padding: 28px 32px;
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  padding-left: 0;
+  border-left: none;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.card a {
+  color: var(--primary-blue);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 40px;
+  padding: 36px;
+  border-radius: 20px;
+}
+
+.hero-photo {
+  flex: 0 1 280px;
+  min-height: 340px;
+  display: flex;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 14px;
+}
+
+.hero-text {
+  flex: 999 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.5em;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #4a5a6c;
+}
+
+.name-zh {
+  font-size: 1.25em;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+
+.name-divider {
+  width: 1px;
+  height: 18px;
+  background: #c9d3de;
+}
+
+.role {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #1b2a3a;
+}
+
+.summary {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.08em;
+  line-height: 1.6;
+  color: #3d4b5c;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid var(--primary-blue);
+  border-radius: 999px;
+  font-size: 0.95em;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #0e3557;
+  border-color: #0e3557;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-blue);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+
+.profile-links {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #f1f4f8;
+  color: var(--primary-blue);
+  font-size: 0.88em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.profile-links a:hover {
+  background: #e2e9f1;
+}
+
+.profile-links svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- At a glance ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 22px 26px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.stat-label {
+  margin: 4px 0 0;
+  font-size: 0.95em;
+  color: #4a5a6c;
+}
+
+/* ---------- Two-column rows ---------- */
+.two-up {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.two-up > .card {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.two-up > .about {
+  flex: 3 1 440px;
+}
+
+.two-up > .roles {
+  flex: 2 1 300px;
+}
+
+.about p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+  line-height: 1.7;
+  color: #3d4b5c;
+}
+
+.about p:last-child {
+  margin-bottom: 0;
+}
+
+.plain-list,
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plain-list li,
+.timeline li > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.plain-list strong,
+.timeline strong {
+  color: #1b2a3a;
+}
+
+.plain-list span,
+.timeline li > div > span {
+  color: #4a5a6c;
+}
+
+.timeline li {
+  display: flex;
+  gap: 20px;
+}
+
+.timeline .years {
+  flex: 0 0 88px;
+  padding-top: 2px;
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #5b6b7c;
+}
+
+.timeline .years.current {
+  color: #9a4a1c;
+}
+
+/* ---------- Contact and newsletter ---------- */
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.contact-location {
+  flex: 1 1 260px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: #f1f4f8;
+  line-height: 1.6;
+  color: #3d4b5c;
 }
 
 .newsletter-box {
-  background: linear-gradient(135deg, #f0f7fe 0%, #e8f2ff 100%);
-  border: 2px solid #e3e9f1;
-  border-radius: 16px;
-  padding: 28px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(21, 76, 121, 0.08);
+  flex: 2 1 380px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: #f1f4f8;
 }
 
 .newsletter-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.1em;
   color: var(--primary-blue);
-  margin: 0 0 12px 0;
-  font-size: 1.3em;
-  font-weight: 600;
 }
 
 .newsletter-box p {
-  color: #666;
-  margin: 0 0 20px 0;
+  margin: 0 0 14px;
   line-height: 1.5;
+  color: #4a5a6c;
 }
 
 .newsletter-form {
   display: flex;
-  gap: 12px;
-  max-width: 500px;
-  margin: 0 auto;
+  gap: 10px;
 }
 
 .newsletter-input {
   flex: 1;
-  padding: 14px 18px;
-  border: 2px solid #e1e5e9;
-  border-radius: 25px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2px solid #dfe5ec;
+  border-radius: 999px;
   font-size: 1em;
   outline: none;
-  transition: all 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .newsletter-input:focus {
   border-color: var(--primary-blue);
-  box-shadow: 0 0 0 3px rgba(21, 76, 121, 0.1);
+  box-shadow: 0 0 0 3px rgba(21, 76, 121, 0.12);
 }
 
 .newsletter-btn {
-  padding: 14px 28px;
-  background: var(--primary-blue);
-  color: white;
+  padding: 12px 24px;
   border: none;
-  border-radius: 25px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
+  border-radius: 999px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .newsletter-btn:hover:not(:disabled) {
-  background: #1e5a8a;
-  transform: translateY(-1px);
+  background: #0e3557;
 }
 
 .newsletter-btn:disabled {
@@ -923,8 +1232,8 @@ export default {
 }
 
 .subscription-message {
-  margin-top: 16px;
-  padding: 12px 16px;
+  margin-top: 14px;
+  padding: 10px 14px;
   border-radius: 8px;
   font-weight: 500;
 }
@@ -939,287 +1248,6 @@ export default {
   background: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;
-}
-
-/* Responsive Newsletter */
-@media (max-width: 768px) {
-  .newsletter-form {
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .newsletter-btn {
-    padding: 14px 20px;
-  }
-}
-
-/* All other original styles remain the same */
-#intro {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  margin-bottom: 40px;
-  min-height: 600px;
-}
-
-#intro-info {
-  flex: 1.2;
-  min-width: 0;
-}
-
-#intro-info h1 {
-  font-size: 2.2em;
-  margin-bottom: 12px;
-  color: var(--primary-blue);
-  line-height: 1.2;
-}
-
-#intro-info h2 {
-  font-size: 1.2em;
-  color: var(--text-medium);
-  margin-bottom: 24px;
-  font-weight: 500;
-}
-
-.intro-description {
-  font-size: 1.05em;
-  color: var(--text-dark);
-  line-height: 1.7;
-  margin-bottom: 18px;
-  text-align: justify;
-}
-
-.intro-description a {
-  color: var(--primary-blue);
-}
-
-.intro-img-block {
-  flex: 0 0 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-}
-
-.intro-img-block img {
-  width: 380px;
-  height: 480px;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(21, 76, 121, 0.15);
-  border: 4px solid #e3e9f1;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.intro-img-block img:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(21, 76, 121, 0.2);
-}
-
-.social-links-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  max-width: 420px;
-}
-
-.social-links {
-  display: flex;
-  gap: 8px;
-  flex-wrap: nowrap;
-  justify-content: center;
-  width: 100%;
-}
-
-.contact-link-row {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: white;
-  border: 2px solid #e3e9f1;
-  border-radius: 20px;
-  text-decoration: none;
-  font-size: 0.85em;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(21, 76, 121, 0.08);
-  justify-content: center;
-  min-width: 0;
-  cursor: pointer;
-}
-
-.social-links .social-link {
-  flex: 1;
-  padding: 8px 10px;
-  font-size: 0.8em;
-}
-
-.contact-link-row .social-link {
-  padding: 10px 16px;
-  font-size: 0.9em;
-  min-width: 180px;
-}
-
-.social-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(21, 76, 121, 0.15);
-}
-
-.social-link svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.social-links .social-link svg {
-  width: 14px;
-  height: 14px;
-}
-
-.social-link span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.social-link.linkedin {
-  color: #0077b5;
-  border-color: #0077b5;
-}
-
-.social-link.linkedin:hover {
-  background: #0077b5;
-  color: white;
-}
-
-.social-link.researchgate {
-  color: #00d0b6;
-  border-color: #00d0b6;
-}
-
-.social-link.researchgate:hover {
-  background: #00d0b6;
-  color: white;
-}
-
-.social-link.scholar {
-  color: #4285f4;
-  border-color: #4285f4;
-}
-
-.social-link.scholar:hover {
-  background: #4285f4;
-  color: white;
-}
-
-.social-link.twitter {
-  color: #1da1f2;
-  border-color: #1da1f2;
-}
-
-.social-link.twitter:hover {
-  background: #1da1f2;
-  color: white;
-}
-
-.social-link.nus {
-  color: #003d7c;
-  border-color: #003d7c;
-}
-
-.social-link.nus:hover {
-  background: #003d7c;
-  color: white;
-}
-
-.social-link.orcid {
-  color: #a6ce39;
-  border-color: #a6ce39;
-}
-
-.social-link.orcid .orcid-text {
-  fill: white;
-}
-
-.social-link.orcid:hover {
-  background: #a6ce39;
-  color: white;
-}
-
-.social-link.orcid:hover .orcid-text {
-  fill: #a6ce39;
-}
-
-.social-link.contact {
-  color: var(--primary-blue);
-  border-color: var(--primary-blue);
-}
-
-.social-link.contact:hover {
-  background: var(--primary-blue);
-  color: white;
-}
-
-h2 {
-  color: var(--primary-blue);
-  font-size: 1.25em;
-  margin-bottom: 10px;
-  border-left: 5px solid var(--primary-orange);
-  padding-left: 10px;
-}
-
-.highlight-section {
-  background: #f0f7fe;
-  border-radius: 12px;
-  padding: 28px 24px 20px 24px;
-  margin-bottom: 36px;
-  box-shadow: 0 2px 8px rgba(21, 76, 121, 0.06);
-}
-
-.highlight-section.appointments {
-  background: #fef7e6;
-}
-
-.education-list,
-.appointment-list {
-  margin-left: 18px;
-  margin-bottom: 10px;
-}
-
-.education-list li,
-.appointment-list li {
-  margin-bottom: 8px;
-  line-height: 1.5;
-}
-
-.two-cols {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-.two-cols > div {
-  flex: 1 1 300px;
-  min-width: 250px;
-}
-
-.contact-location {
-  background: var(--background-light);
-  padding: 20px;
-  border-radius: 10px;
-  border-left: 4px solid var(--primary-blue);
-  line-height: 1.6;
 }
 
 /* Visitor Info Form Styles */
@@ -1737,86 +1765,37 @@ h2 {
 }
 
 /* Responsive Design */
-@media (max-width: 1024px) {
-  .intro-img-block {
-    flex: 0 0 320px;
-  }
-  
-  .intro-img-block img {
-    width: 320px;
-    height: 400px;
-  }
-  
-  #intro {
-    gap: 30px;
-  }
-}
-
 @media (max-width: 768px) {
-  #intro {
+  .hero {
+    padding: 22px;
+    gap: 22px;
+  }
+
+  .hero-photo {
+    flex-basis: 100%;
+    min-height: 0;
+  }
+
+  .hero-photo img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 420px;
+  }
+
+  .hero h1 {
+    font-size: 2em;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-form {
     flex-direction: column;
-    gap: 24px;
-    align-items: center;
-    min-height: auto;
-  }
-
-  .intro-img-block {
-    flex: none;
-    order: -1;
-    padding-top: 0;
-  }
-  
-  .intro-img-block img {
-    width: 280px;
-    height: 350px;
-  }
-
-  #intro-info {
-    flex: none;
-    width: 100%;
-  }
-
-  #intro-info h1 {
-    text-align: center;
-    font-size: 1.8em;
-  }
-
-  #intro-info h2 {
-    text-align: center;
-  }
-
-  .intro-description {
-    text-align: left;
-  }
-
-  .two-cols {
-    flex-direction: column;
-    gap: 20px;
-  }
-  
-  .social-links-container {
-    gap: 10px;
-    max-width: 300px;
-  }
-  
-  .social-links {
-    gap: 6px;
-  }
-  
-  .social-links .social-link {
-    padding: 6px 8px;
-    font-size: 0.75em;
-  }
-  
-  .social-links .social-link svg {
-    width: 12px;
-    height: 12px;
-  }
-  
-  .contact-link-row .social-link {
-    padding: 8px 12px;
-    font-size: 0.85em;
-    min-width: 160px;
   }
 
   .chat-widget {
@@ -1830,28 +1809,28 @@ h2 {
     width: 55px;
     height: 55px;
   }
-  
+
   .form-row {
     flex-direction: column;
     gap: 12px;
     width: 100%;
   }
-  
+
   .visitor-input {
     width: 100%;
     min-width: auto;
   }
-  
+
   .form-actions {
     flex-direction: column;
     gap: 8px;
   }
-  
+
   .chat-actions {
     flex-direction: column;
     gap: 6px;
   }
-  
+
   .action-btn {
     padding: 10px 12px;
     font-size: 0.85em;
@@ -1859,32 +1838,16 @@ h2 {
 }
 
 @media (max-width: 480px) {
-  .intro-img-block img {
-    width: 240px;
-    height: 300px;
+  .hero h1 {
+    font-size: 1.75em;
   }
-  
-  #intro-info h1 {
-    font-size: 1.6em;
+
+  .timeline li {
+    gap: 12px;
   }
-  
-  .social-links-container {
-    max-width: 280px;
-  }
-  
-  .social-links {
-    gap: 4px;
-  }
-  
-  .social-links .social-link {
-    padding: 5px 6px;
-    font-size: 0.7em;
-  }
-  
-  .contact-link-row .social-link {
-    padding: 7px 10px;
-    font-size: 0.8em;
-    min-width: 140px;
+
+  .timeline .years {
+    flex-basis: 76px;
   }
 
   .chat-widget-overlay {
