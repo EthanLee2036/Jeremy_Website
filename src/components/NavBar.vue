@@ -3,7 +3,7 @@
   <header class="site-header">
     <div class="navbar">
       <router-link to="/" class="logo">
-        <img src="/img/logo.jpg" alt="VALUE Lab Logo" />
+        <img src="/img/logo-white.svg" alt="VALUE Lab" />
       </router-link>
       <nav>
         <ul class="nav-menu">
