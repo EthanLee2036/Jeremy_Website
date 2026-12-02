@@ -844,7 +844,9 @@ export default {
 <style scoped>
 /* ---------- Page layout ---------- */
 .container.home {
-  max-width: 1080px;
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  margin: 16px auto 0;
   background: transparent;
   box-shadow: none;
   padding: 8px 0 24px;
