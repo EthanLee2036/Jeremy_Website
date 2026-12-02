@@ -5,15 +5,15 @@
         <h1>Dr. Cheng Ling Jie (Jeremy) <span style="font-size:0.7em;">(曾令杰)</span></h1>
         <h2>PhD, MPH, BSN (Hons), RN</h2>
         <p class="intro-description">
-Dr Cheng Ling Jie is a Postdoctoral Fellow at the <a href="https://www.npeu.ox.ac.uk/about/people/ling-jie-cheng-1110">National Perinatal Epidemiology Unit</a>, University of Oxford, supported by the prestigious <a href="https://www.moe.gov.sg/news/press-releases/20240814-28-young-singaporeans-receive-awards-to-pursue-careers-in-academia-and-research">Singapore Teaching and Academic Research Talent (START) Award</a>. He also holds an academic appointment as Senior Tutor at the <a href="https://medicine.nus.edu.sg/nursing/our-people/our-faculty/teaching-faculty/cheng-ling-jie/">Alice Lee Centre for Nursing Studies</a>, Yong Loo Lin School of Medicine, National University of Singapore.
+Dr Cheng Ling Jie (Jeremy) is an Assistant Professor (Research Track) at the <a href="https://medicine.nus.edu.sg/nursing/our-people/our-faculty/teaching-faculty/cheng-ling-jie/">Alice Lee Centre for Nursing Studies</a>, Yong Loo Lin School of Medicine, National University of Singapore, where he leads VALUE Lab. He previously held a postdoctoral fellowship at the <a href="https://www.npeu.ox.ac.uk/about/people/ling-jie-cheng-1110">National Perinatal Epidemiology Unit</a>, University of Oxford, supported by the NUS Overseas Postdoctoral Fellowship under the Ministry of Education's <a href="https://www.moe.gov.sg/news/press-releases/20240814-28-young-singaporeans-receive-awards-to-pursue-careers-in-academia-and-research">Singapore Teaching and Academic Research Talent (START) Award</a>.
         </p>
-        
+
         <p class="intro-description">
-His research focuses on health economics and outcomes research, with the goal of improving healthcare decision-making. He has led or contributed to projects securing over SGD 1.6 million in funding and has published more than 70 peer-reviewed articles. He has also supervised over 30 undergraduate and 8 postgraduate theses.
+He is an applied health economist working on health measurement, health-state preference valuation and outcomes research. His programme, Measuring and Valuing Health to Inform Equitable Healthcare Decisions, examines how measurement, valuation and modelling choices shape estimates of health benefit, health inequality and resource allocation, with applied work in chronic illness and long-term care and in women's and children's health. He has led competitively funded projects worth about SGD 1.17 million as principal or co-principal investigator, contributed to projects worth about SGD 6.9 million in total, and published more than 100 peer-reviewed journal articles. He has supervised or mentored more than 55 undergraduate and postgraduate researchers and received NUS Graduate Student Teaching Awards in 2023 and 2024.
         </p>
-        
+
         <p class="intro-description">
-Internationally, Dr Cheng serves as a <a href="https://systematicreviewsjournal.biomedcentral.com/about/editorial-board">Senior Editor</a> for Systematic Reviews and an <a href="https://link.springer.com/journal/11136/editorial-board">Associate Editor</a> for Quality of Life Research. He is a member of the EuroQol Group Association, ISPOR, ISOQOL, and the PROMIS Health Organization, and a founding member of the EuroQol PhD Network. He is also a regular peer reviewer for leading journals in public health, nursing, and health outcomes research.
+Internationally, Dr Cheng serves as <a href="https://systematicreviewsjournal.biomedcentral.com/about/editorial-board">Senior Editor</a> of Systematic Reviews and <a href="https://link.springer.com/journal/11136/editorial-board">Associate Editor</a> of Quality of Life Research. He is a member of the EuroQol Group, ISPOR, ISOQOL and the PROMIS Health Organization, and a founding member of the EuroQol PhD Network. He is also a regular peer reviewer for leading journals in public health, nursing and health outcomes research.
         </p>
       </div>
 
@@ -45,6 +45,19 @@ Internationally, Dr Cheng serves as a <a href="https://systematicreviewsjournal.
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
+
+            <a href="https://discovery.nus.edu.sg/20541-ling-jie-cheng" class="social-link nus" target="_blank" rel="noopener noreferrer" aria-label="NUS profile" title="NUS profile">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/>
+              </svg>
+            </a>
+
+            <a href="https://orcid.org/0000-0002-5338-578X" class="social-link orcid" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="11" fill="currentColor"/>
+                <text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif" class="orcid-text">iD</text>
+              </svg>
+            </a>
           </div>
           
           <div class="contact-link-row">
@@ -62,7 +75,7 @@ Internationally, Dr Cheng serves as a <a href="https://systematicreviewsjournal.
     <section id="education" class="highlight-section">
       <h2>Education & Training</h2>
       <ul class="education-list">
-        <li><strong>Postdoctoral Fellowship</strong>, University of Oxford</li>
+        <li><strong>Postdoctoral Fellowship</strong>, National Perinatal Epidemiology Unit, University of Oxford</li>
         <li><strong>PhD in Public Health</strong>, National University of Singapore</li>
         <li><strong>Master of Public Health</strong>, National University of Singapore</li>
         <li><strong>Bachelor of Science (Nursing) (Honours)</strong>, National University of Singapore</li>
@@ -70,12 +83,13 @@ Internationally, Dr Cheng serves as a <a href="https://systematicreviewsjournal.
     </section>
 
     <section id="appointments" class="highlight-section appointments">
-      <h2>Academic Appointments</h2>
+      <h2>Appointments</h2>
       <ul class="appointment-list">
-        <li><strong>Postdoctoral Fellow (NUS-OPF)</strong> [2024-Present], University of Oxford</li>
-        <li><strong>Senior Tutor (NUS-OPF)</strong> [2024-Present], National University of Singapore</li>
+        <li><strong>Assistant Professor (Research Track)</strong> [2026-Present], National University of Singapore</li>
+        <li><strong>Postdoctoral Fellow (NUS-OPF)</strong> [2024-2026], University of Oxford</li>
+        <li><strong>Senior Tutor (NUS-OPF)</strong> [2024-2026], National University of Singapore</li>
         <li><strong>Research Associate</strong> [2021-2024], National University of Singapore</li>
-        <li><strong>PhD Candidate</strong> [2021-2024], National University of Singapore</li>
+        <li><strong>Senior Staff Nurse</strong> [2017-2021], Khoo Teck Puat Hospital, Singapore</li>
       </ul>
     </section>
 
@@ -112,14 +126,6 @@ Internationally, Dr Cheng serves as a <a href="https://systematicreviewsjournal.
       </div>
 
       <div class="two-cols">
-        <div class="contact-location">
-          <strong>National Perinatal Epidemiology Unit (NPEU)</strong><br>
-          Nuffield Department of Population Health<br>
-          University of Oxford<br>
-          Old Road Campus<br>
-          Oxford OX3 7LF<br>
-          United Kingdom
-        </div>
         <div class="contact-location">
           <strong>Alice Lee Centre for Nursing Studies (NUS Nursing)</strong><br>
           Yong Loo Lin School of Medicine<br>
@@ -568,10 +574,10 @@ export default {
       }
       
       if (lowerMsg.includes('collaboration') || lowerMsg.includes('collaborate')) {
-        return "That's exciting! Dr Cheng loves collaborating with fellow researchers. His expertise spans health economics, quality of life research, and systematic reviews. He's currently at Oxford but maintains strong ties with Singapore. What kind of collaboration are you thinking about?";
+        return "That's exciting! Dr Cheng loves collaborating with fellow researchers. His expertise spans health economics, quality of life research, and systematic reviews. He's based at the National University of Singapore and works closely with collaborators in Oxford and across the EuroQol network. What kind of collaboration are you thinking about?";
       }
       
-      return "Thanks for reaching out! I'd love to help you learn more about Dr Cheng's work in health economics and outcomes research. He's doing some really impactful work at both Oxford and Singapore. What specific aspect would you like to know more about?";
+      return "Thanks for reaching out! I'd love to help you learn more about Dr Cheng's work in health economics and outcomes research. He leads VALUE Lab at the National University of Singapore. What specific aspect would you like to know more about?";
     },
     
     sendFormMessage: function() {
@@ -1125,6 +1131,34 @@ export default {
 .social-link.twitter:hover {
   background: #1da1f2;
   color: white;
+}
+
+.social-link.nus {
+  color: #003d7c;
+  border-color: #003d7c;
+}
+
+.social-link.nus:hover {
+  background: #003d7c;
+  color: white;
+}
+
+.social-link.orcid {
+  color: #a6ce39;
+  border-color: #a6ce39;
+}
+
+.social-link.orcid .orcid-text {
+  fill: white;
+}
+
+.social-link.orcid:hover {
+  background: #a6ce39;
+  color: white;
+}
+
+.social-link.orcid:hover .orcid-text {
+  fill: #a6ce39;
 }
 
 .social-link.contact {
