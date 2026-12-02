@@ -89,19 +89,21 @@ export default {
 }
 
 .navbar {
-  max-width: 1400px;
+  width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 32px;
   height: 72px;
-  padding: 0 40px;
+  padding: 0;
   position: relative;
 }
 
 .logo {
-  position: absolute;
-  left: 20px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .logo img {
@@ -112,16 +114,16 @@ export default {
 
 nav {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 .nav-menu {
   display: flex;
-  gap: 40px;
+  gap: 36px;
   list-style: none;
   margin: 0;
   padding: 0;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 .nav-menu li a,
@@ -268,17 +270,23 @@ nav {
   color: var(--primary-orange);
 }
 
-@media (max-width: 1000px) {
-  .navbar {
-    max-width: 1200px;
-  }
-  
+@media (max-width: 1120px) {
   .nav-menu {
-    gap: 28px;
+    gap: 22px;
+  }
+
+  .nav-menu li a,
+  .dropdown-toggle {
+    font-size: 1em;
+    letter-spacing: 0.5px;
+  }
+
+  .logo img {
+    height: 60px;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .nav-menu {
     display: none;
   }
@@ -288,12 +296,10 @@ nav {
   }
   
   .navbar {
+    width: 100%;
     padding: 0 12px;
+    box-sizing: border-box;
     justify-content: flex-start;
-  }
-  
-  .logo {
-    position: static;
   }
 }
 </style>
