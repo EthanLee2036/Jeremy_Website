@@ -105,8 +105,9 @@ export default {
           'Bachelor of Science (Nursing with Honours), National University of Singapore, Singapore'
         ],
         positions: [
-          'Postdoctoral Fellow, National Perinatal Epidemiology Unit, Nuffield Department of Women\'s and Reproductive Health, University of Oxford, United Kingdom (2025-current)',
-          'Senior Tutor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, Singapore (2024-current)',
+          'Research Assistant Professor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, Singapore (2026-current)',
+          'Postdoctoral Fellow, National Perinatal Epidemiology Unit, Nuffield Department of Women\'s and Reproductive Health, University of Oxford, United Kingdom (2025-2026)',
+          'Senior Tutor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, Singapore (2024-2026)',
           'Postdoctoral Fellow, National Perinatal Epidemiology Unit, Nuffield Department of Population Health, University of Oxford, United Kingdom (2024-2025)'
         ],
         editorialRoles: [
