@@ -156,7 +156,9 @@ export default {
 <style scoped>
 /* ---------- Page layout ---------- */
 .container.research {
-  max-width: 1080px;
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  margin: 16px auto 0;
   background: transparent;
   box-shadow: none;
   padding: 8px 0 24px;
@@ -193,7 +195,6 @@ export default {
 
 .lead {
   margin: 0;
-  max-width: 72ch;
   font-size: 1.08em;
   line-height: 1.7;
   color: #3d4b5c;
@@ -203,17 +204,20 @@ export default {
   list-style: none;
   margin: 22px 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
 .jump-links a {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 12px 16px;
+  line-height: 1.35;
   border-radius: 10px;
   background: #f1f4f8;
   color: var(--primary-blue);
@@ -280,7 +284,6 @@ export default {
 
 .pillar-description {
   margin: 0;
-  max-width: 78ch;
   line-height: 1.7;
   color: #3d4b5c;
 }
@@ -428,7 +431,8 @@ a.item-title:hover {
   }
 
   .pillar-lists,
-  .applied-grid {
+  .applied-grid,
+  .jump-links {
     grid-template-columns: 1fr;
     gap: 24px;
   }
