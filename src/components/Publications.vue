@@ -54,7 +54,7 @@ export default {
         {
           title: "Cheng, L.J., Vasan Thakumar, A., Secnik Boye, K., Kennedy-Martin, T., Slaap, B., Ludwig, K., Li, X., Zhang, X., & Herdman, M. (Accepted 13 November 2026). Value sets accompanying preference-weighted generic measures of health-related quality of life: A systematic review of their availability and characteristics.",
           journal: "Value in Health",
-          doi: null,
+          doi: "https://doi.org/10.1016/j.jval.2026.11.005",
           year: 2026
         },
         {
