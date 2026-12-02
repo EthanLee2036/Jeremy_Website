@@ -13,7 +13,7 @@
           <span class="name-divider" aria-hidden="true"></span>
           <span>PhD, MPH, BSN (Hons), RN</span>
         </div>
-        <p class="role">Assistant Professor (Research Track), Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore</p>
+        <p class="role">Research Assistant Professor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore</p>
         <p class="summary">Applied health economist measuring and valuing health to inform equitable healthcare decisions.</p>
         <div class="hero-actions">
           <router-link to="/contact" class="btn btn-primary">Get in touch</router-link>
@@ -54,7 +54,7 @@
       <section id="appointments" class="card">
         <h2>Appointments</h2>
         <ul class="timeline">
-          <li><span class="years current">2026–now</span><div><strong>Assistant Professor (Research Track)</strong><span>National University of Singapore</span></div></li>
+          <li><span class="years current">2026–now</span><div><strong>Research Assistant Professor</strong><span>National University of Singapore</span></div></li>
           <li><span class="years">2024–2026</span><div><strong>Postdoctoral Fellow and Senior Tutor (NUS-OPF)</strong><span>University of Oxford and National University of Singapore</span></div></li>
           <li><span class="years">2021–2024</span><div><strong>Research Associate</strong><span>National University of Singapore</span></div></li>
           <li><span class="years">2017–2021</span><div><strong>Senior Staff Nurse</strong><span>Khoo Teck Puat Hospital, Singapore</span></div></li>
