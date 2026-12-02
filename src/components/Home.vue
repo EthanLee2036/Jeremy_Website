@@ -881,7 +881,8 @@ export default {
   color: var(--primary-blue);
 }
 
-.card a {
+.about a,
+.plain-list a {
   color: var(--primary-blue);
 }
 
@@ -994,23 +995,25 @@ export default {
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.btn-primary {
+.hero-actions .btn-primary,
+.hero-actions .btn-primary:visited {
   background: var(--primary-blue);
   color: #ffffff;
 }
 
-.btn-primary:hover {
+.hero-actions .btn-primary:hover {
   background: #0e3557;
   border-color: #0e3557;
   color: #ffffff;
 }
 
-.btn-secondary {
+.hero-actions .btn-secondary,
+.hero-actions .btn-secondary:visited {
   background: transparent;
   color: var(--primary-blue);
 }
 
-.btn-secondary:hover {
+.hero-actions .btn-secondary:hover {
   background: var(--primary-blue);
   color: #ffffff;
 }
