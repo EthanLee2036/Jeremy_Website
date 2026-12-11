@@ -1,39 +1,37 @@
-// components/Presentations.vue
 <template>
-  <div class="container">
-    <h1>Presentations</h1>
-
-    <div class="filter-section">
-      <div class="filter-controls">
-        <select v-model="selectedCategory" class="filter-select">
-          <option value="">All Categories</option>
-          <option value="invited">Invited Talks</option>
-          <option value="oral">Oral Presentations</option>
-          <option value="poster">Poster Presentations</option>
-        </select>
-        <input 
-          v-model="searchTerm" 
-          type="text" 
-          placeholder="Search presentations..." 
+  <div class="container presentations">
+    <!-- Heading, search and type filter -->
+    <section class="card page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Presentations</h1>
+      <p class="lead">{{ resultLabel }}</p>
+      <div class="search-filter">
+        <input
+          v-model="searchTerm"
+          type="search"
+          placeholder="Search by title, author or meeting"
+          aria-label="Search presentations"
           class="search-input"
         />
+        <select v-model="selectedCategory" class="type-filter" aria-label="Filter by type">
+          <option value="">All types</option>
+          <option value="invited">Invited talks</option>
+          <option value="oral">Oral presentations</option>
+          <option value="poster">Posters</option>
+        </select>
       </div>
-    </div>
+    </section>
 
-    <section v-for="section in filteredSections" :key="section.title" class="presentation-section">
-      <h2>{{ section.title }}</h2>
-      <ol class="presentation-list">
-        <li 
-          v-for="(presentation, index) in section.presentations" 
-          :key="index"
-          class="presentation-item"
-          :style="{ animationDelay: `${index * 0.05}s` }"
-        >
-          <div class="presentation-content">
-            {{ presentation.content }}
-            <span v-if="presentation.date" class="date">{{ presentation.date }}</span>
-            <span v-if="presentation.award" class="award">{{ presentation.award }}</span>
-          </div>
+    <section v-if="!filteredSections.length" class="card">
+      <p class="empty">No presentations match your search.</p>
+    </section>
+
+    <!-- One card for each type -->
+    <section v-for="section in filteredSections" :key="section.title" class="card">
+      <h2 class="section-heading">{{ section.title }} <span class="count">{{ section.presentations.length }}</span></h2>
+      <ol class="refs">
+        <li v-for="p in section.presentations" :key="p.content + p.date">
+          <template v-if="p.parts"><span class="authors"><template v-for="(part, i) in highlight(p.parts.authors)" :key="i"><strong v-if="part.me">{{ part.text }}</strong><template v-else>{{ part.text }}</template></template></span>{{ ' ' }}<span class="ref-title">{{ stop(p.parts.title) }}</span>{{ ' ' }}<span class="venue">{{ p.parts.venue }}<template v-if="p.date">, {{ p.date }}</template>.</span></template><template v-else>{{ p.content }}<template v-if="p.date"> {{ p.date }}</template></template><template v-if="p.award">{{ ' ' }}<span class="award">{{ p.award.replace(/^\[|\]$/g, '') }}</span></template>
         </li>
       </ol>
     </section>
@@ -463,126 +461,218 @@ export default {
         })).filter(section => section.presentations.length > 0)
       }
 
-      return sections
+      // Split each entry into authors, title and meeting for display
+      return sections.map(section => ({
+        ...section,
+        presentations: section.presentations.map(p => ({ ...p, parts: this.splitEntry(p.content) }))
+      }))
+    },
+    resultLabel() {
+      const count = category => (this.sections.find(s => s.category === category) || { presentations: [] }).presentations.length
+      const total = count('invited') + count('oral') + count('poster')
+      const shown = this.filteredSections.reduce((sum, s) => sum + s.presentations.length, 0)
+      if (shown !== total) return 'Showing ' + shown + ' of ' + total + ' presentations'
+      return total + ' presentations: ' + count('invited') + ' invited talks, ' + count('oral') + ' oral presentations and ' + count('poster') + ' posters, newest first'
     }
+  },
+  methods: {
+    // Splits 'Authors "Title". Meeting' into its parts. An entry that does not follow that pattern is shown as written.
+    splitEntry(text) {
+      const match = text.match(/^(.*?)\s*["\u201c](.+?)["\u201d]\.?\s*(.*)$/)
+      return match ? { authors: match[1].trim(), title: match[2].trim(), venue: match[3].trim() } : null
+    },
+    // Adds a full stop after a title unless it already ends with one, or with a question mark
+    stop(text) {
+      return /[.?!]$/.test(text) ? text : text + '.'
+    },
+    // Shows Dr Cheng's name in bold (written as "Cheng, L.J." or "Cheng, L. J.") without using v-html
+    highlight(authors) {
+      return authors
+        .split(/(Cheng, L\. ?J\.)/)
+        .filter(text => text !== '')
+        .map(text => ({ text, me: /^Cheng, L\. ?J\.$/.test(text) }))
+    }
+  },
+  mounted() {
+    document.title = 'Presentations | VALUE Lab'
   }
 }
 </script>
 
 <style scoped>
-h1 {
-  color: #3a2568;
-  font-size: 2em;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.filter-section {
-  margin-bottom: 24px;
-}
-
-.filter-controls {
+/* ---------- Page layout: same 1080px width and cards as the Home, Research Themes and Team pages ---------- */
+.container.presentations {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  background: transparent;
+  box-shadow: none;
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.08), 0 4px 16px rgba(21, 76, 121, 0.06);
+  padding: 32px 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2.1em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
+}
+
+.lead {
+  margin: 0;
+  color: #4a5a6c;
+}
+
+/* ---------- Search and filter ---------- */
+.search-filter {
+  display: flex;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.filter-select,
-.search-input {
-  padding: 10px 12px;
-  border: 1.5px solid #cfd8e3;
-  border-radius: 6px;
-  font-size: 1em;
-  background: var(--background-light);
-  transition: border-color 0.2s;
-}
-
-.filter-select {
-  min-width: 150px;
-}
-
-.search-input {
-  flex: 1;
-  min-width: 250px;
-}
-
-.filter-select:focus,
-.search-input:focus {
-  border-color: var(--primary-blue);
+.search-input,
+.type-filter {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid #dfe5ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  font: inherit;
+  color: #1b2a3a;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-.presentation-section {
-  margin-bottom: 36px;
+.search-input {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
-h2 {
-  color: var(--primary-blue);
+.type-filter {
+  flex: 0 0 160px;
+  cursor: pointer;
+}
+
+.search-input:focus,
+.type-filter:focus {
+  border-color: var(--primary-blue, #154c79);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(21, 76, 121, 0.12);
+}
+
+/* ---------- Lists ---------- */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
   font-size: 1.25em;
-  margin-top: 36px;
-  margin-bottom: 12px;
-  border-left: 5px solid var(--primary-orange);
-  padding-left: 10px;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
 }
 
-.presentation-list {
-  margin-left: 24px;
-  margin-bottom: 18px;
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: #f1f4f8;
+  font-size: 0.6em;
+  font-weight: 700;
+  color: var(--primary-blue, #154c79);
 }
 
-.presentation-item {
-  margin-bottom: 16px;
-  padding: 12px;
-  background: var(--background-light);
-  border-radius: 8px;
-  border-left: 4px solid var(--primary-blue);
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeInUp 0.4s ease forwards;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.refs {
+  margin: 0;
+  padding-left: 2.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.presentation-item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(21,76,121,0.1);
+.refs li {
+  padding-left: 4px;
+  line-height: 1.6;
+  color: #3d4b5c;
 }
 
-.presentation-content {
-  line-height: 1.5;
-  color: var(--text-dark);
+.refs li::marker {
+  font-size: 0.88em;
+  color: #8a97a6;
 }
 
-.date {
-  color: var(--text-light);
-  font-size: 0.95em;
-  margin-left: 8px;
-  font-style: italic;
+.refs strong {
+  color: #1b2a3a;
+}
+
+.ref-title {
+  font-weight: 600;
+  color: #1b2a3a;
+}
+
+.empty {
+  margin: 0;
+  color: #4a5a6c;
+}
+
+.venue {
+  color: #4a5a6c;
 }
 
 .award {
-  color: var(--accent-orange);
-  font-weight: bold;
-  margin-left: 8px;
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #fdf0e6;
+  color: #9a4a1c;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.7;
 }
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 20px;
   }
-}
 
-@media (max-width: 700px) {
-  .filter-controls {
-    flex-direction: column;
+  h1 {
+    font-size: 1.75em;
   }
-  
-  .search-input {
-    min-width: auto;
+
+  .type-filter {
+    flex: 1 1 100%;
   }
-  
-  .presentation-list {
-    margin-left: 10px;
+
+  .refs {
+    padding-left: 1.8em;
   }
 }
 </style>
