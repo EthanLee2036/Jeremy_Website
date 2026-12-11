@@ -154,7 +154,6 @@ export default {
 .container.contact-page {
   width: min(1080px, calc(100% - 48px));
   max-width: none;
-  margin: 0 auto;
   padding: 0 0 24px;
   background: transparent;
   box-shadow: none;
