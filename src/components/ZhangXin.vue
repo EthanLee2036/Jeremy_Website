@@ -35,8 +35,21 @@
       </ul>
     </section>
 
-    <!-- Education, memberships and awards -->
+    <!-- Experience and education -->
     <div class="two-col">
+      <section class="card">
+        <h2>Experience</h2>
+        <ul class="timeline">
+          <li v-for="e in experience" :key="e.role + e.years">
+            <span class="years">{{ e.years }}</span>
+            <div>
+              <strong>{{ e.role }}</strong>
+              <span class="place">{{ e.place }}</span>
+              <span v-if="e.note" class="note">{{ e.note }}</span>
+            </div>
+          </li>
+        </ul>
+      </section>
       <section class="card">
         <h2>Education</h2>
         <ul class="timeline">
@@ -50,13 +63,15 @@
           </li>
         </ul>
       </section>
-      <section class="card">
-        <h2>Memberships and awards</h2>
-        <ul class="tick-list">
-          <li v-for="item in memberships" :key="item">{{ item }}</li>
-        </ul>
-      </section>
     </div>
+
+    <!-- Memberships and awards -->
+    <section class="card">
+      <h2>Memberships and awards</h2>
+      <ul class="tick-list interests">
+        <li v-for="item in memberships" :key="item">{{ item }}</li>
+      </ul>
+    </section>
 
     <!-- Grants and projects -->
     <section class="card">
@@ -148,6 +163,11 @@ export default {
         'Estimating minimally important differences',
         'Analysis of longitudinal clinical registry data',
         'Applying outcome measures in clinical and HTA settings'
+      ],
+      experience: [
+        { years: '2024–now', role: 'Postdoctoral Research Fellow', place: 'Saw Swee Hock School of Public Health, National University of Singapore' },
+        { years: '2018–2019', role: 'Clinical Nursing Practice', place: 'Renmin Hospital of Peking University, Beijing, China', note: 'During her master’s training' },
+        { years: '2015–2016', role: 'Clinical Nursing Practice', place: 'Jiangsu Hospital of Chinese Medicine, Nanjing, China', note: 'During her bachelor’s training' }
       ],
       education: [
         {
