@@ -94,7 +94,7 @@ export default {
       emails: ['ykaiyoong@gmail.com'],
       // Add ORCID, Google Scholar or LinkedIn here, e.g. { label: 'ORCID', url: 'https://orcid.org/...' }
       profiles: [],
-      bio: 'Kai Yoong is a senior staff nurse at Khoo Teck Puat Hospital and a member of the VALUE Lab research team. A 2023 nursing graduate of the National University of Singapore with Honours (Highest Distinction), Kai Yoong works across surgical and medical wards, takes charge of shifts, and teaches students and new nurses as a clinical preceptor and certified EPIC trainer. In research, Kai Yoong contributes to systematic reviews and meta-analyses on mental health and psychosocial care, with a focus on digital interventions for women and people with chronic illness.',
+      bio: 'Kai Yoong is a senior staff nurse at Khoo Teck Puat Hospital and a research collaborator in VALUE Lab. A 2023 nursing graduate of the National University of Singapore with Honours (Highest Distinction), Kai Yoong works across surgical and medical wards, takes charge of shifts, and teaches students and new nurses as a clinical preceptor and certified EPIC trainer. In research, Kai Yoong contributes to systematic reviews and meta-analyses on mental health and psychosocial care, with a focus on digital interventions for women and people with chronic illness.',
       researchInterests: [
         'Digital health interventions to improve psychosocial and mental health outcomes',
         'Evidence-based practice to improve quality of care and clinical decision-making',
@@ -173,10 +173,12 @@ export default {
 <style scoped>
 /* ---------- Page layout ---------- */
 .container.member {
-  max-width: 1080px;
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
   background: transparent;
   box-shadow: none;
-  padding: 8px 0 24px;
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
