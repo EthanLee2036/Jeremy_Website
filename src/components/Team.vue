@@ -35,7 +35,7 @@
     <div class="section-title">Data Science, AI and Computational Systems Specialist</div>
     <ul class="team-list">
       <li v-for="member in dataSpecialists" :key="member.name" class="team-member">
-                <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
+        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
         <div class="member-education" v-html="member.institution"></div>
       </li>
     </ul>
@@ -43,7 +43,7 @@
     <div class="section-title">Health Preference & HEOR Specialists</div>
     <ul class="team-list">
       <li v-for="member in collaborators" :key="member.name" class="team-member">
-        <strong>{{ member.name }} [{{ member.degree }}]</strong>
+        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
         <span class="member-education">{{ member.institution }}</span>
       </li>
     </ul>
@@ -51,7 +51,7 @@
     <div class="section-title">Research Team Members</div>
     <ul class="team-list">
       <li v-for="member in teamMembers" :key="member.name" class="team-member">
-        <strong>{{ member.name }} [{{ member.degree }}]</strong>
+        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
         <span class="member-education">{{ member.institution }}</span>
       </li>
     </ul>
@@ -124,14 +124,14 @@ export default {
         }
       ],
       collaborators: [
-        { name: 'Annushiah Vasan Thakumar', degree: 'PhD', institution: 'Taylor\'s University, Malaysia' },
+        { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', degree: 'PhD', institution: 'Taylor\'s University, Malaysia' },
         { name: 'Zhang Xin', degree: 'PhD', institution: 'National University of Singapore, Singapore' }
       ],
       teamMembers: [
         { name: 'Chen Le Ann', degree: 'MPH', institution: 'National University of Singapore, Singapore' },
         { name: 'Chern Wei Jie Calvin', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
         { name: 'Cheng Jing Ying', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
-        { name: 'Yen Kai Yoong', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
+        { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' }
       ],
       currentStudents: [
         {
@@ -423,14 +423,7 @@ h1 {
   font-style: italic;
 }
 
-/* Staggered animation for list items */
-.team-member,
-.student-item {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.5s ease forwards;
-}
-  .member-link {
+.member-link {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--primary-orange);
@@ -441,6 +434,13 @@ h1 {
   color: var(--primary-orange);
 }
 
+/* Staggered animation for list items */
+.team-member,
+.student-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s ease forwards;
+}
 .team-member:nth-child(1) { animation-delay: 0.1s; }
 .team-member:nth-child(2) { animation-delay: 0.2s; }
 .team-member:nth-child(3) { animation-delay: 0.3s; }
