@@ -1,0 +1,27 @@
+// VALUE Lab news, shared by the News page and the "Latest news" card on Home.
+//
+// To add news, copy one block and put it anywhere in the list. Items are sorted by date automatically, newest first.
+//   date:      'YYYY-MM-DD' for sorting. If you only know the month, use the 1st (e.g. '2027-01-01').
+//   dateLabel: what visitors see, e.g. '1 December 2026' or 'January 2027'.
+//   type:      one of 'Publication', 'Grant', 'Talk', 'Award', 'Team'.
+//   link:      optional. A page on this site starts with '/' (e.g. '/team'); anything else opens in a new tab.
+//   linkLabel: optional text for the link, e.g. 'Read the paper'.
+
+export default [
+  {
+    date: '2026-12-01',
+    dateLabel: '1 December 2026',
+    type: 'Team',
+    title: 'Dr Cheng Ling Jie appointed Research Assistant Professor at NUS Nursing',
+    text: 'Dr Cheng has taken up a Research Assistant Professor post at the Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, following his NUS Overseas Postdoctoral Fellowship at the University of Oxford.'
+  },
+  {
+    date: '2026-12-11',
+    dateLabel: '11 December 2026',
+    type: 'Team',
+    title: 'New profile pages for the VALUE Lab team',
+    text: 'Profiles of team members are now on the Team page, with their research, publications and presentations.',
+    link: '/team',
+    linkLabel: 'Meet the team'
+  }
+]
