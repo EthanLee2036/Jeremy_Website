@@ -1,54 +1,57 @@
-// components/AboutLab.vue
 <template>
-  <div class="container">
-    <div class="logo-block">
-      <img src="/img/logo2.jpg" alt="VALUE Lab Logo" class="lab-logo">
+  <div class="container about">
+    <!-- Introduction with the logo -->
+    <section class="card hero">
+      <p class="eyebrow">About VALUE Lab</p>
       <h1>VALUE Lab Logo Overview</h1>
-      <p class="lab-description">
+      <p class="lead">
         The VALUE Lab logo is a visual representation of our research mission, academic journey, and dedication to advancing health outcomes. It integrates the colour legacies of my alma mater, the National University of Singapore (NUS), and my postdoctoral home, the National Perinatal Epidemiology Unit (NPEU) at the University of Oxford, blending heritage with research purpose.
       </p>
-    </div>
-
-    <h2>Symbolism and Meaning</h2>
-    <p class="intro-text">
-      The VALUE Lab logo visually expresses our research mission and academic journey, blending the legacies of National University of Singapore (NUS) and National Perinatal Epidemiology Unit (NPEU), University of Oxford.
-    </p>
-    
-    <div class="color-section">
-      <h3>Color Palette</h3>
-      <div class="color-row">
-        <div class="color-swatch" v-for="color in colorPalette" :key="color.name">
-          <span class="swatch" :style="{ backgroundColor: color.hex }"></span>
-          <div class="color-info">
-            <strong>{{ color.name }}</strong>
-            <span class="color-meaning">{{ color.meaning }}</span>
-          </div>
-        </div>
+      <div class="logo-panel">
+        <img src="/img/logo2.jpg" alt="VALUE Lab logo" class="lab-logo">
       </div>
-    </div>
+    </section>
 
-    <div class="symbols-section">
+    <!-- Symbolism, colours and elements -->
+    <section class="card">
+      <h2>Symbolism and Meaning</h2>
+      <p class="body-text">
+        The VALUE Lab logo visually expresses our research mission and academic journey, blending the legacies of National University of Singapore (NUS) and National Perinatal Epidemiology Unit (NPEU), University of Oxford.
+      </p>
+
+      <h3>Color Palette</h3>
+      <ul class="swatches">
+        <li v-for="color in colorPalette" :key="color.name">
+          <span class="swatch" :style="{ backgroundColor: color.hex }" aria-hidden="true"></span>
+          <div>
+            <strong>{{ color.name }}</strong>
+            <span>{{ color.meaning }}</span>
+          </div>
+        </li>
+      </ul>
+
       <h3>Symbolic Elements</h3>
-      <p class="symbols-intro">
+      <p class="body-text">
         The heart with a pulse line reflects our commitment to patient-reported outcomes (PROMs) and quality of life research, while the measurement ruler signifies our dedication to validation, valuation, and evidence synthesis.
       </p>
-      
-      <div class="symbol-row">
-        <div class="symbol-card" v-for="symbol in symbols" :key="symbol.name">
-          <span class="icon">{{ symbol.icon }}</span>
-          <div class="symbol-content">
+      <ul class="symbols">
+        <li v-for="symbol in symbols" :key="symbol.name">
+          <span class="icon" aria-hidden="true">{{ symbol.icon }}</span>
+          <div>
             <strong>{{ symbol.name }}</strong>
-            <div class="symbol-description">{{ symbol.description }}</div>
+            <span>{{ symbol.description }}</span>
           </div>
-        </div>
-      </div>
-    </div>
+        </li>
+      </ul>
+    </section>
 
-    <div class="mission-statement">
-      <p>
+    <!-- Mission -->
+    <section class="card mission">
+      <p class="eyebrow">Our mission</p>
+      <p class="mission-text">
         Together, these elements illustrate our mission: to drive impactful research, bridge academic excellence from Singapore to Oxford, and advance healthcare outcomes through innovation, collaboration, and patient-centred care.
       </p>
-    </div>
+    </section>
   </div>
 </template>
 
@@ -87,202 +90,195 @@ export default {
         }
       ]
     }
+  },
+  mounted() {
+    document.title = 'About | VALUE Lab'
   }
 }
 </script>
 
 <style scoped>
-.logo-block {
-  text-align: center;
-  margin-bottom: 30px;
+/* ---------- Page layout: same 1080px width and cards as the Home, Research Themes and Team pages ---------- */
+.container.about {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.lab-logo {
-  width: 100%;
-  max-width: 800px;
-  height: auto;
-  object-fit: contain;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(21,76,121,0.1);
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.08), 0 4px 16px rgba(21, 76, 121, 0.06);
+  padding: 32px 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4a1c;
 }
 
 h1 {
-  color: #3a2568;
-  font-size: 2em;
-  margin-bottom: 8px;
-}
-
-.lab-description {
-  color: var(--text-medium);
-  font-size: 1.1em;
-  margin-top: 10px;
-  line-height: 1.6;
-  max-width: 800px;
-  margin: 10px auto 0;
+  margin: 0 0 12px;
+  font-size: 2.1em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
 }
 
 h2 {
-  color: var(--primary-blue);
-  font-size: 1.3em;
-  margin-top: 32px;
-  margin-bottom: 12px;
-  border-left: 5px solid var(--primary-orange);
-  padding-left: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
 }
 
 h3 {
-  color: var(--primary-blue);
-  font-size: 1.15em;
-  margin-bottom: 16px;
-  font-weight: 600;
+  margin: 28px 0 12px;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a4a1c;
 }
 
-.intro-text {
-  margin-bottom: 24px;
-  line-height: 1.6;
-  color: var(--text-dark);
+.lead {
+  margin: 0;
+  font-size: 1.05em;
+  line-height: 1.7;
+  color: #3d4b5c;
 }
 
-.color-section {
-  background: #f4f7fb;
-  border-radius: 10px;
+.body-text {
+  margin: 0;
+  line-height: 1.7;
+  color: #3d4b5c;
+}
+
+/* ---------- Logo ---------- */
+.logo-panel {
+  margin-top: 24px;
   padding: 24px;
-  margin: 24px 0;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
 }
 
-.color-row {
-  display: flex;
-  gap: 24px;
-  margin: 18px 0;
-  flex-wrap: wrap;
+.lab-logo {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto;
 }
 
-.color-swatch {
+/* ---------- Colours and symbols ---------- */
+.swatches,
+.symbols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.swatches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.symbols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.swatches li,
+.symbols li {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-  flex: 1;
-  min-width: 250px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f4f7fb;
+}
+
+.swatches strong,
+.symbols strong {
+  display: block;
+  color: #1b2a3a;
+  line-height: 1.4;
+}
+
+.swatches span:not(.swatch),
+.symbols span:not(.icon) {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92em;
+  line-height: 1.5;
+  color: #4a5a6c;
 }
 
 .swatch {
+  flex: 0 0 32px;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 2px solid #eee;
-  display: inline-block;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.color-info {
-  display: flex;
-  flex-direction: column;
+.icon {
+  flex: 0 0 auto;
+  font-size: 1.8em;
+  line-height: 1;
 }
 
-.color-info strong {
-  color: var(--primary-blue);
-  margin-bottom: 4px;
-}
-
-.color-meaning {
-  color: var(--text-medium);
-  font-size: 0.95em;
-}
-
-.symbols-section {
-  margin: 32px 0;
-}
-
-.symbols-intro {
-  margin-bottom: 20px;
-  line-height: 1.6;
-  color: var(--text-dark);
-}
-
-.symbol-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  margin: 24px 0;
-  justify-content: center;
-}
-
-.symbol-card {
-  background: #f4f7fb;
-  border-radius: 12px;
-  padding: 24px 20px;
-  min-width: 200px;
-  max-width: 300px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(21,76,121,0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  flex: 1;
-}
-
-.symbol-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(21,76,121,0.15);
-}
-
-.symbol-card .icon {
-  font-size: 2.5em;
-  margin-bottom: 12px;
-  display: block;
-}
-
-.symbol-content strong {
-  color: var(--primary-blue);
-  font-size: 1.1em;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.symbol-description {
-  color: var(--text-medium);
-  font-size: 0.95em;
-  line-height: 1.5;
-}
-
-.mission-statement {
-  background: linear-gradient(135deg, #f0f7fe 0%, #fef7e6 100%);
-  border-radius: 12px;
-  padding: 24px;
-  margin-top: 32px;
-  border-left: 5px solid var(--primary-orange);
-}
-
-.mission-statement p {
-  font-size: 1.05em;
-  line-height: 1.7;
-  color: var(--text-dark);
+/* ---------- Mission ---------- */
+.mission-text {
   margin: 0;
+  font-size: 1.1em;
+  line-height: 1.7;
   font-weight: 500;
+  color: #1b2a3a;
 }
 
-@media (max-width: 700px) {
-  .color-row {
-    flex-direction: column;
-    gap: 16px;
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .swatches {
+    grid-template-columns: 1fr;
   }
-  
-  .color-swatch {
-    min-width: auto;
+}
+
+@media (max-width: 640px) {
+  .container.about {
+    width: calc(100% - 32px);
   }
-  
-  .symbol-row {
-    flex-direction: column;
-    gap: 20px;
+
+  .card {
+    padding: 24px 20px;
   }
-  
-  .symbol-card {
-    max-width: 100%;
+
+  h1 {
+    font-size: 1.75em;
   }
-  
-  .lab-logo {
-    width: 100%;
-    height: auto;
+
+  .symbols {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-panel {
+    padding: 16px;
   }
 }
 </style>
