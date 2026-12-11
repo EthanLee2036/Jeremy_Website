@@ -158,6 +158,7 @@ export default {
       field: 'Health economics and health preference research',
       emails: ['annushiah.vasanthakumar@taylors.edu.my'],
       profiles: [
+        { label: 'Taylor\'s profile', url: 'https://expert.taylors.edu.my/profile/annushiah.vasanthakumar' },
         { label: 'ORCID', url: 'https://orcid.org/0000-0001-7261-1255' },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/annushiah-vasan-thakumar-4b2358a4' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=mNXeCbwAAAAJ&hl=en' }
