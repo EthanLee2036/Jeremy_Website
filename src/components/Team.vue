@@ -35,14 +35,15 @@
 
     <!-- Current team -->
     <section class="block">
-      <div class="groups">
-        <div v-for="group in groups" :key="group.title" class="group">
+      <div v-for="(row, ri) in groupRows" :key="ri" class="groups group-row">
+        <div v-for="group in row" :key="group.title" class="group">
           <h3>{{ group.title }}</h3>
           <ul class="people">
             <li v-for="m in byName(group.members, group.levelOrder)" :key="m.name">
               <router-link v-if="m.link" :to="m.link" class="name">{{ m.name }}</router-link>
               <span v-else class="name">{{ m.name }}</span>
               <span v-if="m.detail" class="detail">{{ m.detail }}</span>
+              <span v-if="m.detail2" class="detail">{{ m.detail2 }}</span>
             </li>
           </ul>
         </div>
@@ -71,16 +72,16 @@
       <h2 class="block-title">Alumni</h2>
       <h3>Graduate students</h3>
       <ul class="people grid">
-        <li v-for="s in pastGraduates" :key="s.name">
+        <li v-for="s in byYear(pastGraduates)" :key="s.name">
           <span class="name">{{ s.name }}</span>
-          <span class="detail">{{ s.degree }}, {{ s.program }}</span>
+          <span class="detail">{{ s.degree }}, {{ s.program }} · {{ s.year }}</span>
         </li>
       </ul>
       <h3>Undergraduate students</h3>
       <ul class="people grid">
         <li v-for="s in shownUndergraduates" :key="s.name">
           <span class="name">{{ s.name }}</span>
-          <span class="detail">{{ s.degree }}, {{ s.program }}</span>
+          <span class="detail">{{ s.degree }}, {{ s.program }} · {{ s.year }}</span>
           <span v-if="s.award" class="award">{{ s.award }}</span>
         </li>
       </ul>
@@ -116,37 +117,56 @@ export default {
       // Shown under the PI, one row each
       leads: [
         {
-          label: 'Lab Manager',
+          label: 'Lab Manager & Data Scientist',
           people: [
-            { name: 'Li Xun (Ethan)', link: '/team/ethan-li', detail: 'Data Scientist, MSc, BSc (Hons)' }
+            { name: 'Li Xun (Ethan)', link: '/team/ethan-li', detail: 'MSc, BSc (Hons), National University of Singapore' }
           ]
         },
         {
           label: 'Health Preference & HEOR Specialists',
           people: [
-            { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', detail: 'PhD, BSc (Hons), Taylor\'s University, Malaysia' }
+            { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', detail: 'PhD, BSc (Hons), Taylor\'s University, Malaysia' },
+            { name: 'Zhang Xin', detail: 'PhD, MSN, BMSc, National University of Singapore' }
           ]
         }
       ],
-      groups: [
-        {
-          title: 'Graduate Students',
-          // MSc students first, then PhD students, each A to Z
-          levelOrder: ['MSc', 'PhD'],
-          members: [
-            { name: 'Zhao Qian', level: 'PhD', detail: 'PhD student, NUS Nursing' },
-            { name: 'Grace Helena Firmansyah Putri', level: 'PhD', detail: 'PhD student' },
-            { name: 'Tarcisus Ho Jian Hui', level: 'PhD', detail: 'PhD student' },
-            { name: 'Lim Jae Young', level: 'MSc', detail: 'MSc student' }
-          ]
-        },
-        {
-          title: 'Research Collaborators',
-          members: [
-            { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), National University of Singapore' },
-            { name: 'Cheng Jing Ying', detail: 'BSN (Hons), National University of Singapore' }
-          ]
-        }
+      // Two rows of two columns, with a line between the rows
+      groupRows: [
+        [
+          {
+            title: 'Research Assistants and Interns',
+            members: [
+              { name: 'Emily Kong Yang Woon', detail: 'BSN student, NUS Nursing' }
+            ]
+          },
+          {
+            title: 'Research Collaborators',
+            members: [
+              { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), Khoo Teck Puat Hospital' },
+              { name: 'Cheng Jing Ying', detail: 'MPH student, BSN (Hons), NUS Public Health' }
+            ]
+          }
+        ],
+        [
+          {
+            title: 'Undergraduate Students',
+            members: [
+              { name: 'Aidil Bin Faizal', detail: 'AY2026/2027', detail2: 'BSN student, NUS Nursing' },
+              { name: 'Casey Yoon Ker Yui', detail: 'AY2026/2027', detail2: 'BSN student, NUS Nursing' }
+            ]
+          },
+          {
+            title: 'Graduate Students',
+            // MSc students first, then PhD students, each A to Z
+            levelOrder: ['MSc', 'PhD'],
+            members: [
+              { name: 'Lim Jae Young', level: 'MSc', detail: 'MSc student, NUS Nursing' },
+              { name: 'Grace Helena Firmansyah Putri', level: 'PhD', detail: 'PhD student, NUS Public Health' },
+              { name: 'Tarcisus Ho Jian Hui', level: 'PhD', detail: 'PhD student, NUS Public Health' },
+              { name: 'Zhao Qian', level: 'PhD', detail: 'PhD student, NUS Nursing' }
+            ]
+          }
+        ]
       ],
       tutorYears: [
         {
@@ -159,44 +179,45 @@ export default {
         }
       ],
       pastGraduates: [
-        { name: 'Justin Lee Guang Jie', degree: 'MPH', program: 'NUS Public Health' },
-        { name: 'Ustunkan Fulya', degree: 'MPH', program: 'NUS Public Health' }
+        { name: 'Justin Lee Guang Jie', year: 'AY2024/2025', degree: 'MPH', program: 'NUS Public Health' },
+        { name: 'Ustunkan Fulya', year: 'AY2022/2023', degree: 'MPH', program: 'NUS Public Health' }
       ],
       pastUndergraduates: [
-        { name: 'Joshua Teoh Ee-An', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Mabel Madeline Lee De Ean', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Yeow Yu Heng', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Tan Chloe', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Chua Ee Shen', degree: 'BPharm', program: 'School of Pharmacy, Taylor\'s University' },
-        { name: 'Chern Wei Jie Calvin', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
-        { name: 'Glenys Chiang', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Teow Eau Liang', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
-        { name: 'Lew Shu Ling', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Yap Siat Yee', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Yeo Ying Yee', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Lee Zi Rong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Quek Yu Yi', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Ng Yu Xuan', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Lam Xin Rong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Celest Leo Su Yi', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Mong Mei Siew Andrea', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Lai Min Yi Calida', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Teo Rui Hong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Cheng Wen Hui', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the Nursing Research Medal' },
-        { name: 'David Lau Chia Ern', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Goh Qin Ling Pearlyn', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Ser Ting Fang', degree: 'BSN (Hons)', program: 'NUS Nursing' }
+        { name: 'Joshua Teoh Ee-An', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Mabel Madeline Lee De Ean', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yeow Yu Heng', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Tan Chloe', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Chua Ee Shen', year: 'AY2024/2025', degree: 'BPharm', program: 'School of Pharmacy, Taylor\'s University' },
+        { name: 'Chern Wei Jie Calvin', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
+        { name: 'Glenys Chiang', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Teow Eau Liang', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
+        { name: 'Lew Shu Ling', year: 'AY2023/2024', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yap Siat Yee', year: 'AY2023/2024', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yeo Ying Yee', year: 'AY2023/2024', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lee Zi Rong', year: 'AY2023/2024', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Quek Yu Yi', year: 'AY2022/2023', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Ng Yu Xuan', year: 'AY2022/2023', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lam Xin Rong', year: 'AY2022/2023', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Celest Leo Su Yi', year: 'AY2022/2023', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Mong Mei Siew Andrea', year: 'AY2021/2022', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lai Min Yi Calida', year: 'AY2021/2022', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Teo Rui Hong', year: 'AY2021/2022', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Cheng Wen Hui', year: 'AY2021/2022', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the Nursing Research Medal' },
+        { name: 'David Lau Chia Ern', year: 'AY2020/2021', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Goh Qin Ling Pearlyn', year: 'AY2018/2019', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Ser Ting Fang', year: 'AY2018/2019', degree: 'BSN (Hons)', program: 'NUS Nursing' }
       ]
     }
   },
   computed: {
     shownUndergraduates() {
-      return this.showAllAlumni ? this.pastUndergraduates : this.pastUndergraduates.slice(0, this.alumniPreview)
+      const sorted = this.byYear(this.pastUndergraduates)
+      return this.showAllAlumni ? sorted : sorted.slice(0, this.alumniPreview)
     },
     // Profile links by name, so tutors link to the same pages as the team list
     profileLinks() {
       const map = {}
-      const people = [...this.leads.flatMap(l => l.people), ...this.groups.flatMap(g => g.members)]
+      const people = [...this.leads.flatMap(l => l.people), ...this.groupRows.flat().flatMap(g => g.members)]
       people.forEach(m => { if (m.link) map[m.name] = m.link })
       return map
     }
@@ -205,6 +226,10 @@ export default {
     // Names are listed A to Z as shown, so new people can be added anywhere in a list
     alphabetical(names) {
       return [...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+    },
+    // Most recent academic year first, then A to Z
+    byYear(people) {
+      return [...people].sort((a, b) => b.year.localeCompare(a.year) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
     },
     // Sorts A to Z by name; if the group sets a levelOrder, groups by level first (e.g. MSc before PhD)
     byName(people, levelOrder = []) {
@@ -394,11 +419,17 @@ h3 {
 .groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
+  gap: 30px 40px;
 }
 
 .groups .group h3 {
   margin-top: 0;
+}
+
+.group-row + .group-row {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #e6ebf0;
 }
 
 .block > .groups:first-child .group h3 {
