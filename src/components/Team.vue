@@ -1,93 +1,93 @@
 // components/Team.vue
 <template>
-  <div class="container">
-    <h1>Research Team</h1>
+  <div class="container team">
+    <!-- Heading -->
+    <header class="page-head">
+      <h1>Team</h1>
+      <p class="lead">VALUE Lab brings together health economists, data scientists, nurses and students who study how health is measured and valued, and what that means for healthcare decisions. Our work spans patient-reported outcomes, health preference valuation, multinational population health data and evidence synthesis, with a focus on chronic illness, long-term care, and the health of women and children. Alongside our research staff and collaborators, we train PhD, MSc and final year nursing students in health economics and outcomes research.</p>
+    </header>
 
-    <div class="section-title">Principal Investigator</div>
-    <div class="pi-card">
-      <div class="pi-info">
-        <h2>{{ principalInvestigator.name }}</h2>
-        <div class="pi-role">{{ principalInvestigator.role }}</div>
-        
-        <h4 class="subsection-title">Qualifications</h4>
-        <ul class="qualifications-list">
-          <li v-for="qualification in principalInvestigator.qualifications" :key="qualification">
-            {{ qualification }}
-          </li>
+    <!-- Optional group photo -->
+    <figure v-if="groupPhoto && !broken.group" class="group-photo">
+      <img :src="groupPhoto" alt="VALUE Lab team" @error="markBroken('group')" />
+    </figure>
+
+    <!-- Principal investigator and lab manager -->
+    <section class="pi">
+      <img v-if="pi.photo && !broken.pi" :src="pi.photo" :alt="pi.name" class="pi-photo" @error="markBroken('pi')" />
+      <div class="pi-text">
+        <p class="label">Principal Investigator</p>
+        <h2><router-link :to="pi.link">{{ pi.name }}</router-link></h2>
+        <p class="pi-degrees">{{ pi.qualifications }}</p>
+        <ul class="plain">
+          <li v-for="r in pi.roles" :key="r">{{ r }}</li>
         </ul>
-        
-        <h4 class="subsection-title">Academic Positions</h4>
-        <div class="positions">
-          <div v-for="position in principalInvestigator.positions" :key="position" class="position">
-            {{ position }}
-          </div>
-        </div>
-        
-        <div class="editorial-roles" v-if="principalInvestigator.editorialRoles">
-          <h4 class="subsection-title">Editorial Roles</h4>
-          <div v-for="role in principalInvestigator.editorialRoles" :key="role" class="position">
-            {{ role }}
+        <div class="leads">
+          <div v-for="lead in leads" :key="lead.label" class="lead-row">
+            <span class="label">{{ lead.label }}</span>
+            <p v-for="m in lead.people" :key="m.name">
+              <router-link v-if="m.link" :to="m.link">{{ m.name }}</router-link><span v-else class="name">{{ m.name }}</span>, {{ m.detail }}
+            </p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section-title">Data Science, AI and Computational Systems Specialist</div>
-    <ul class="team-list">
-      <li v-for="member in dataSpecialists" :key="member.name" class="team-member">
-        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
-        <div class="member-education" v-html="member.institution"></div>
-      </li>
-    </ul>
+    <!-- Current team -->
+    <section class="block">
+      <div class="groups">
+        <div v-for="group in groups" :key="group.title" class="group">
+          <h3>{{ group.title }}</h3>
+          <ul class="people">
+            <li v-for="m in byName(group.members, group.levelOrder)" :key="m.name">
+              <router-link v-if="m.link" :to="m.link" class="name">{{ m.name }}</router-link>
+              <span v-else class="name">{{ m.name }}</span>
+              <span v-if="m.detail" class="detail">{{ m.detail }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <div class="section-title">Health Preference & HEOR Specialists</div>
-    <ul class="team-list">
-      <li v-for="member in collaborators" :key="member.name" class="team-member">
-        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
-        <span class="member-education">{{ member.institution }}</span>
-      </li>
-    </ul>
+    <!-- Final year project tutors -->
+    <section class="block">
+      <h2 class="block-title">NUS Nursing Research Track: Final Year Project (Research) NUR4104C Tutors</h2>
+      <p class="block-lead">Each year, these tutors advise and review the final year research projects supervised in the lab.</p>
+      <div class="groups">
+        <div v-for="y in tutorYears" :key="y.year" class="group">
+          <h3>{{ y.year }}</h3>
+          <ul class="people compact">
+            <li v-for="name in alphabetical(y.names)" :key="name">
+              <router-link v-if="linkFor(name)" :to="linkFor(name)" class="name">{{ name }}</router-link>
+              <span v-else class="name">{{ name }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <div class="section-title">Research Team Members</div>
-    <ul class="team-list">
-      <li v-for="member in teamMembers" :key="member.name" class="team-member">
-        <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
-        <span class="member-education">{{ member.institution }}</span>
-      </li>
-    </ul>
-
-    <div class="section-title">Current Graduate Students</div>
-    <ul class="student-list">
-      <li v-for="student in currentStudents" :key="student.name" class="student-item">
-        <strong>{{ student.name }} [{{ student.degree }}]</strong>
-        <span class="research-topic">{{ student.program }}</span>
-      </li>
-    </ul>
-
-    <div class="section-title">Current Undergraduate Students</div>
-    <ul class="student-list">
-      <li v-for="student in currentUndergraduates" :key="student.name" class="student-item">
-        <strong>{{ student.name }} [{{ student.degree }}]</strong>
-        <span class="research-topic">{{ student.program }}</span>
-      </li>
-    </ul>
-
-    <div class="section-title">Past Graduate Students</div>
-    <ul class="student-list">
-      <li v-for="student in pastStudents" :key="student.name" class="student-item">
-        <strong>{{ student.name }} [{{ student.degree }}]</strong>
-        <span class="research-topic">{{ student.program }}</span>
-      </li>
-    </ul>
-
-    <div class="section-title">Past Undergraduate Students</div>
-    <ul class="student-list">
-      <li v-for="student in pastUndergraduates" :key="student.name" class="student-item">
-        <strong>{{ student.name }} [{{ student.degree }}]</strong>
-        <span class="research-topic">{{ student.program }}</span>
-        <span v-if="student.award" class="award">{{ student.award }}</span>
-      </li>
-    </ul>
+    <!-- Alumni -->
+    <section class="block">
+      <h2 class="block-title">Alumni</h2>
+      <h3>Graduate students</h3>
+      <ul class="people grid">
+        <li v-for="s in pastGraduates" :key="s.name">
+          <span class="name">{{ s.name }}</span>
+          <span class="detail">{{ s.degree }}, {{ s.program }}</span>
+        </li>
+      </ul>
+      <h3>Undergraduate students</h3>
+      <ul class="people grid">
+        <li v-for="s in shownUndergraduates" :key="s.name">
+          <span class="name">{{ s.name }}</span>
+          <span class="detail">{{ s.degree }}, {{ s.program }}</span>
+          <span v-if="s.award" class="award">{{ s.award }}</span>
+        </li>
+      </ul>
+      <button v-if="pastUndergraduates.length > alumniPreview" type="button" class="text-button" @click="showAllAlumni = !showAllAlumni">
+        {{ showAllAlumni ? 'Show fewer' : 'Show all ' + pastUndergraduates.length + ' undergraduate alumni' }}
+      </button>
+    </section>
   </div>
 </template>
 
@@ -96,376 +96,425 @@ export default {
   name: 'Team',
   data() {
     return {
-      principalInvestigator: {
-        name: 'Dr Cheng Ling Jie',
-        role: 'Principal Investigator',
-        qualifications: [
-          'PhD in Public Health, National University of Singapore, Singapore',
-          'Master of Public Health, National University of Singapore, Singapore',
-          'Bachelor of Science (Nursing with Honours), National University of Singapore, Singapore'
-        ],
-        positions: [
-          'Research Assistant Professor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, Singapore (2026-current)',
-          'Postdoctoral Fellow, National Perinatal Epidemiology Unit, Nuffield Department of Women\'s and Reproductive Health, University of Oxford, United Kingdom (2025-2026)',
-          'Senior Tutor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, Singapore (2024-2026)',
-          'Postdoctoral Fellow, National Perinatal Epidemiology Unit, Nuffield Department of Population Health, University of Oxford, United Kingdom (2024-2025)'
-        ],
-        editorialRoles: [
+      // A team photo for the top of the page, e.g. '/img/team.jpg'. Leave empty to hide it.
+      groupPhoto: '',
+      broken: {},
+      // Number of undergraduate alumni shown before "Show all"
+      alumniPreview: 9,
+      showAllAlumni: false,
+      pi: {
+        name: 'Dr Cheng Ling Jie (Jeremy)',
+        link: '/',
+        photo: '/img/CHENG-LING-JIE_NUS-OAM-9.jpg',
+        qualifications: 'PhD, MPH, BSN (Hons), National University of Singapore',
+        roles: [
+          'Research Assistant Professor, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore',
           'Senior Editor, Systematic Reviews',
           'Associate Editor, Quality of Life Research'
         ]
       },
-      dataSpecialists:[
+      // Shown under the PI, one row each
+      leads: [
         {
-          name: 'Li Xun (Ethan)', 
-          link: '/team/ethan-li',
-          degree: 'MSc in Data Science and AI', 
-          institution: `National University of Singapore, Singapore<br><p style="font-style: italic;">Leads advanced data science and AI projects, and oversees the lab's computational and web infrastructure</p>`
-        }
-      ],
-      collaborators: [
-        { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', degree: 'PhD', institution: 'Taylor\'s University, Malaysia' },
-        { name: 'Zhang Xin', degree: 'PhD', institution: 'National University of Singapore, Singapore' }
-      ],
-      teamMembers: [
-        { name: 'Chen Le Ann', degree: 'MPH', institution: 'National University of Singapore, Singapore' },
-        { name: 'Chern Wei Jie Calvin', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
-        { name: 'Cheng Jing Ying', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
-        { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' }
-      ],
-      currentStudents: [
-        {
-          name: 'Zhao Qian',
-          degree: 'PhD student',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        }
-      ],
-      currentUndergraduates: [
-        {
-          name: 'Joshua Teoh Ee-An',
-          degree: 'BSN (Hons) candidate',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
+          label: 'Lab Manager',
+          people: [
+            { name: 'Li Xun (Ethan)', link: '/team/ethan-li', detail: 'Data Scientist, MSc, BSc (Hons)' }
+          ]
         },
         {
-          name: 'Mabel Madeline Lee De Ean',
-          degree: 'BSN (Hons) candidate',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Yeow Yu Heng',
-          degree: 'BSN (Hons) candidate',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Tan Chloe',
-          degree: 'BSN (Hons) candidate',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
+          label: 'Health Preference & HEOR Specialists',
+          people: [
+            { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', detail: 'PhD, BSc (Hons), Taylor\'s University, Malaysia' }
+          ]
         }
       ],
-      pastStudents: [
+      groups: [
         {
-          name: 'Justin Lee Guang Jie',
-          degree: 'MPH',
-          program: 'NUS Public Health, National University of Singapore, Singapore'
+          title: 'Graduate Students',
+          // MSc students first, then PhD students, each A to Z
+          levelOrder: ['MSc', 'PhD'],
+          members: [
+            { name: 'Zhao Qian', level: 'PhD', detail: 'PhD student, NUS Nursing' },
+            { name: 'Grace Helena Firmansyah Putri', level: 'PhD', detail: 'PhD student' },
+            { name: 'Tarcisus Ho Jian Hui', level: 'PhD', detail: 'PhD student' },
+            { name: 'Lim Jae Young', level: 'MSc', detail: 'MSc student' }
+          ]
         },
         {
-          name: 'Ustunkan Fulya',
-          degree: 'MPH',
-          program: 'NUS Public Health, National University of Singapore, Singapore'
+          title: 'Research Collaborators',
+          members: [
+            { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), National University of Singapore' },
+            { name: 'Cheng Jing Ying', detail: 'BSN (Hons), National University of Singapore' }
+          ]
         }
+      ],
+      tutorYears: [
+        {
+          year: 'AY2026/2027',
+          names: ['Li Xun (Ethan)', 'Cheng Jing Ying', 'Yen Kai Yoong', 'Tarcisus Ho Jian Hui', 'Pamela Tan', 'Chern Wei Jie Calvin']
+        },
+        {
+          year: 'AY2025/2026',
+          names: ['Li Xun (Ethan)', 'Chern Wei Jie Calvin', 'Tang Lian Kwang (Paul)']
+        }
+      ],
+      pastGraduates: [
+        { name: 'Justin Lee Guang Jie', degree: 'MPH', program: 'NUS Public Health' },
+        { name: 'Ustunkan Fulya', degree: 'MPH', program: 'NUS Public Health' }
       ],
       pastUndergraduates: [
-        {
-          name: 'Chua Ee Shen',
-          degree: 'BPharm',
-          program: 'School of Pharmacy, Taylor\'s University, Malaysia'
-        },
-        {
-          name: 'Chern Wei Jie Calvin',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore',
-          award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize'
-        },
-        {
-          name: 'Glenys Chiang',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Teow Eau Liang',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore',
-          award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize'
-        },
-        {
-          name: 'Lew Shu Ling',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Yap Siat Yee',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Yeo Ying Yee',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Lee Zi Rong',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Quek Yu Yi',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Ng Yu Xuan',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Lam Xin Rong',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Celest Leo Su Yi',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Mong Mei Siew Andrea',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Lai Min Yi Calida',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Teo Rui Hong',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Cheng Wen Hui',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore',
-          award: 'Winner of the Nursing Research Medal'
-        },
-        {
-          name: 'David Lau Chia Ern',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Goh Qin Ling Pearlyn',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        },
-        {
-          name: 'Ser Ting Fang',
-          degree: 'BSN (Hons)',
-          program: 'NUS Nursing, National University of Singapore, Singapore'
-        }
+        { name: 'Joshua Teoh Ee-An', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Mabel Madeline Lee De Ean', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yeow Yu Heng', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Tan Chloe', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Chua Ee Shen', degree: 'BPharm', program: 'School of Pharmacy, Taylor\'s University' },
+        { name: 'Chern Wei Jie Calvin', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
+        { name: 'Glenys Chiang', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Teow Eau Liang', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
+        { name: 'Lew Shu Ling', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yap Siat Yee', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Yeo Ying Yee', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lee Zi Rong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Quek Yu Yi', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Ng Yu Xuan', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lam Xin Rong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Celest Leo Su Yi', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Mong Mei Siew Andrea', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Lai Min Yi Calida', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Teo Rui Hong', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Cheng Wen Hui', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the Nursing Research Medal' },
+        { name: 'David Lau Chia Ern', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Goh Qin Ling Pearlyn', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Ser Ting Fang', degree: 'BSN (Hons)', program: 'NUS Nursing' }
       ]
     }
+  },
+  computed: {
+    shownUndergraduates() {
+      return this.showAllAlumni ? this.pastUndergraduates : this.pastUndergraduates.slice(0, this.alumniPreview)
+    },
+    // Profile links by name, so tutors link to the same pages as the team list
+    profileLinks() {
+      const map = {}
+      const people = [...this.leads.flatMap(l => l.people), ...this.groups.flatMap(g => g.members)]
+      people.forEach(m => { if (m.link) map[m.name] = m.link })
+      return map
+    }
+  },
+  methods: {
+    // Names are listed A to Z as shown, so new people can be added anywhere in a list
+    alphabetical(names) {
+      return [...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+    },
+    // Sorts A to Z by name; if the group sets a levelOrder, groups by level first (e.g. MSc before PhD)
+    byName(people, levelOrder = []) {
+      const rank = p => (levelOrder.includes(p.level) ? levelOrder.indexOf(p.level) : levelOrder.length)
+      return [...people].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+    },
+    linkFor(name) {
+      return this.profileLinks[name] || null
+    },
+    markBroken(key) {
+      this.broken[key] = true
+    }
+  },
+  mounted() {
+    document.title = 'Team | VALUE Lab'
   }
 }
 </script>
 
 <style scoped>
-h1 {
-  color: #3a2568;
-  font-size: 2em;
-  margin-bottom: 24px;
-  text-align: center;
+/* One white page, no cards: structure comes from type and white space */
+.container.team {
+  max-width: 1080px;
+  box-sizing: border-box;
+  padding: 48px 56px 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.06), 0 4px 16px rgba(21, 76, 121, 0.05);
+  color: #1b2a3a;
 }
 
-.section-title {
-  color: var(--primary-blue);
-  font-size: 1.2em;
-  margin-top: 32px;
-  margin-bottom: 16px;
-  border-left: 5px solid var(--primary-orange);
-  padding-left: 10px;
-  font-weight: 600;
-}
-
-.pi-card {
-  background: #f4f7fb;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(21,76,121,0.08);
-  padding: 28px 22px;
-  margin-bottom: 24px;
-  border-left: 4px solid var(--primary-blue);
-}
-
-.pi-info h2 {
-  margin: 0 0 8px 0;
-  color: var(--primary-blue);
-  font-size: 1.3em;
-}
-
-.pi-role {
-  font-weight: bold;
-  color: var(--accent-orange);
-  margin-bottom: 20px;
-  font-size: 1.05em;
-}
-
-.subsection-title {
-  color: var(--primary-blue);
-  font-size: 1.1em;
-  margin: 20px 0 12px 0;
-  font-weight: 600;
-  border-left: 3px solid var(--primary-orange);
-  padding-left: 8px;
-}
-
-.qualifications-list {
-  margin-left: 18px;
-  margin-bottom: 20px;
-}
-
-.qualifications-list li {
-  margin-bottom: 6px;
-  color: var(--text-dark);
-  line-height: 1.5;
-}
-
-.education-list {
-  margin-left: 18px;
-  margin-bottom: 16px;
-}
-
-.education-list li {
-  margin-bottom: 4px;
-  color: var(--text-dark);
-}
-
-.positions {
-  margin-bottom: 20px;
-}
-
-.position {
-  margin-bottom: 8px;
-  color: var(--text-dark);
-  line-height: 1.5;
-}
-
-.position::before {
-  content: "• ";
-  color: var(--primary-orange);
-  font-weight: bold;
-}
-
-.editorial-roles {
-  margin-top: 0;
-}
-
-.team-list,
-.student-list {
-  margin-left: 0;
-  padding-left: 0;
-  list-style: none;
-}
-
-.team-member,
-.student-item {
-  margin-bottom: 16px;
-  background: var(--background-light);
-  border-left: 4px solid var(--primary-blue);
-  border-radius: 8px;
-  padding: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.team-member:hover,
-.student-item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(21,76,121,0.1);
-}
-
-.team-member strong,
-.student-item strong {
-  color: var(--primary-blue);
-  font-size: 1.05em;
-  display: block;
-  margin-bottom: 4px;
-}
-
-.member-education,
-.research-topic {
-  display: block;
-  color: var(--text-medium);
-  font-size: 0.95em;
-  line-height: 1.4;
-  margin-top: 6px;
-}
-
-.member-education p {
-  margin: 4px 0 0 0;
-  padding: 0;
-}
-
-.award {
-  display: block;
-  color: var(--primary-orange);
-  font-weight: bold;
-  font-size: 0.9em;
-  margin-top: 4px;
-  font-style: italic;
-}
-
-.member-link {
-  color: inherit;
+a {
+  color: var(--primary-blue, #154c79);
   text-decoration: underline;
-  text-decoration-color: var(--primary-orange);
+  text-decoration-color: rgba(232, 131, 58, 0.55);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
-.member-link:hover {
-  color: var(--primary-orange);
+a:hover {
+  color: #9a4a1c;
 }
 
-/* Staggered animation for list items */
-.team-member,
-.student-item {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.5s ease forwards;
+/* ---------- Heading ---------- */
+.page-head h1 {
+  margin: 0 0 10px;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
 }
-.team-member:nth-child(1) { animation-delay: 0.1s; }
-.team-member:nth-child(2) { animation-delay: 0.2s; }
-.team-member:nth-child(3) { animation-delay: 0.3s; }
-.team-member:nth-child(4) { animation-delay: 0.4s; }
-.team-member:nth-child(5) { animation-delay: 0.5s; }
 
-.student-item:nth-child(1) { animation-delay: 0.1s; }
-.student-item:nth-child(2) { animation-delay: 0.2s; }
-.student-item:nth-child(3) { animation-delay: 0.3s; }
+.lead {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  text-wrap: pretty;
+  font-size: 1.02em;
+  line-height: 1.7;
+  color: #4a5a6c;
+}
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+.group-photo {
+  margin: 32px 0 0;
+}
+
+.group-photo img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ---------- PI ---------- */
+.pi {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid #e6ebf0;
+}
+
+.pi-photo {
+  flex: 0 0 168px;
+  width: 168px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+}
+
+.pi-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
+.pi h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: none;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.pi-degrees {
+  margin: 0 0 10px;
+  color: #1b2a3a;
+}
+
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plain li {
+  font-size: 0.94em;
+  line-height: 1.75;
+  color: #4a5a6c;
+}
+
+.leads {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lead-row p {
+  margin: 0;
+  line-height: 1.6;
+  color: #4a5a6c;
+}
+
+.lead-row a {
+  font-weight: 600;
+}
+
+/* ---------- Sections ---------- */
+.block {
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid #e6ebf0;
+}
+
+.block-title {
+  margin: 0 0 6px;
+  padding: 0;
+  border: none;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
+}
+
+.block-lead {
+  margin: 0 0 4px;
+  color: #4a5a6c;
+}
+
+h3 {
+  margin: 22px 0 10px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+.groups .group h3 {
+  margin-top: 0;
+}
+
+.block > .groups:first-child .group h3 {
+  margin-top: 0;
+}
+
+.block-lead + .groups {
+  margin-top: 22px;
+}
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.people li {
+  display: flex;
+  flex-direction: column;
+}
+
+.people.compact {
+  gap: 6px;
+}
+
+.name {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+span.name {
+  color: #1b2a3a;
+}
+
+.detail {
+  font-size: 0.88em;
+  line-height: 1.45;
+  color: #5b6b7d;
+}
+
+.award {
+  margin-top: 2px;
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #9a4a1c;
+}
+
+.people.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 40px;
+}
+
+.text-button {
+  margin-top: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary-blue, #154c79);
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 131, 58, 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #9a4a1c;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .container.team {
+    padding: 36px 32px 32px;
+  }
+
+  .people.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 700px) {
-  .pi-card {
-    padding: 18px 16px;
+@media (max-width: 600px) {
+  .container.team {
+    padding: 28px 20px 24px;
+    border-radius: 12px;
   }
-  
-  .team-member,
-  .student-item {
-    padding: 12px;
+
+  .lead {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  .pi {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .pi-photo {
+    flex-basis: auto;
+    width: 120px;
+    height: 144px;
+  }
+
+  .groups,
+  .people.grid {
+    grid-template-columns: 1fr;
+  }
+
+  .groups .group + .group {
+    margin-top: 28px;
   }
 }
 </style>
