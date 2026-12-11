@@ -253,11 +253,11 @@ export default {
 </script>
 
 <style scoped>
-/* One white page, no cards: structure comes from type and white space */
+/* One white page, no cards: same 1080px width as the Home, Research Themes, Contact and profile pages */
 .container.team {
   max-width: 1080px;
   box-sizing: border-box;
-  padding: 48px 56px 40px;
+  padding: 36px 40px;
   background: #ffffff;
   border-radius: 16px;
   box-shadow: 0 1px 3px rgba(21, 76, 121, 0.06), 0 4px 16px rgba(21, 76, 121, 0.05);
@@ -313,8 +313,8 @@ a:hover {
   display: flex;
   gap: 32px;
   align-items: flex-start;
-  margin-top: 40px;
-  padding-top: 36px;
+  margin-top: 28px;
+  padding-top: 28px;
   border-top: 1px solid #e6ebf0;
 }
 
@@ -390,8 +390,8 @@ a:hover {
 
 /* ---------- Sections ---------- */
 .block {
-  margin-top: 40px;
-  padding-top: 36px;
+  margin-top: 28px;
+  padding-top: 28px;
   border-top: 1px solid #e6ebf0;
 }
 
@@ -411,7 +411,7 @@ a:hover {
 }
 
 h3 {
-  margin: 22px 0 10px;
+  margin: 18px 0 10px;
   font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -422,7 +422,7 @@ h3 {
 .groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px 40px;
+  gap: 24px 40px;
 }
 
 .groups .group h3 {
@@ -430,8 +430,8 @@ h3 {
 }
 
 .group-row + .group-row {
-  margin-top: 30px;
-  padding-top: 30px;
+  margin-top: 22px;
+  padding-top: 22px;
   border-top: 1px solid #e6ebf0;
 }
 
@@ -440,7 +440,7 @@ h3 {
 }
 
 .block-lead + .groups {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .people {
@@ -512,7 +512,7 @@ span.name {
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .container.team {
-    padding: 36px 32px 32px;
+    padding: 32px 24px;
   }
 
   .people.grid {
