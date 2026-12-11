@@ -125,9 +125,14 @@ export default {
           ]
         },
         {
-          label: 'Health Preference & HEOR Specialists',
+          label: 'Health Preference & HEOR Specialist',
           people: [
-            { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', detail: 'PhD, BSc (Hons), Taylor\'s University, Malaysia' },
+            { name: 'Annushiah Vasan Thakumar', link: '/team/annushiah-vasan-thakumar', detail: 'PhD, BSc (Hons), Taylor\'s University, Malaysia' }
+          ]
+        },
+        {
+          label: 'Health Outcomes Specialist',
+          people: [
             { name: 'Zhang Xin', link: '/team/zhang-xin', detail: 'PhD, MSc, BSc (Hons), National University of Singapore' }
           ]
         }
