@@ -1,44 +1,38 @@
-// components/Publications.vue
 <template>
-  <div class="container">
-    <h1>Selected Publications</h1>
-    
-    <div class="search-filter">
-      <input 
-        v-model="searchTerm" 
-        type="text" 
-        placeholder="Search publications..." 
-        class="search-input"
-      />
-      <select v-model="selectedYear" class="year-filter">
-        <option value="">All Years</option>
-        <option v-for="year in availableYears" :key="year" :value="year">
-          {{ year }}
-        </option>
-      </select>
-    </div>
+  <div class="container publications">
+    <!-- Heading, search and year filter -->
+    <section class="card page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Selected Publications</h1>
+      <p class="lead">{{ resultLabel }}</p>
+      <div class="search-filter">
+        <input
+          v-model="searchTerm"
+          type="search"
+          placeholder="Search by title, author or journal"
+          aria-label="Search publications"
+          class="search-input"
+        />
+        <select v-model="selectedYear" class="year-filter" aria-label="Filter by year">
+          <option value="">All years</option>
+          <option v-for="year in availableYears" :key="year" :value="year">{{ year }}</option>
+        </select>
+      </div>
+    </section>
 
-    <ul class="pub-list">
-      <li 
-        v-for="(publication, index) in filteredPublications" 
-        :key="index"
-        class="pub-item"
-        :style="{ animationDelay: `${index * 0.05}s` }"
-      >
-        <div class="pub-title">
-          {{ index + 1 }}. {{ publication.title }}
-          <span class="pub-journal">{{ publication.journal }}</span>
-        </div>
-        <div class="pub-meta">
-          <span class="pub-year">{{ publication.year }}</span>
-          <a v-if="publication.doi" class="pub-link" :href="publication.doi" target="_blank" rel="noopener">DOI</a>
-        </div>
-      </li>
-    </ul>
-    
-    <p class="pub-note">
-      For the full list of publications, please contact the VALUE Lab or refer to the latest CV.
-    </p>
+    <!-- Publications, grouped by year -->
+    <section class="card">
+      <p v-if="!filteredPublications.length" class="empty">No publications match your search.</p>
+      <div v-for="group in groupedPublications" :key="group.year" class="year-group">
+        <h2 class="year-heading">{{ group.year }} <span class="count">{{ group.items.length }}</span></h2>
+        <ol class="refs" :start="group.start">
+          <li v-for="p in group.items" :key="p.doi || p.title">
+            <template v-if="p.parts"><span class="authors"><template v-for="(part, i) in highlight(p.parts.authors)" :key="i"><strong v-if="part.me">{{ part.text }}</strong><template v-else>{{ part.text }}</template></template></span> ({{ p.parts.when }}). <span class="ref-title">{{ p.parts.title }}</span> <em>{{ p.journal }}</em>.</template><template v-else>{{ p.title }} <em>{{ p.journal }}</em>.</template><template v-if="p.doi">{{ ' ' }}<a :href="p.doi" target="_blank" rel="noopener" class="doi">{{ p.doi.replace('https://', '') }}</a></template>
+          </li>
+        </ol>
+      </div>
+      <p class="pub-note">For the full list of publications, please contact the VALUE Lab or refer to the latest CV.</p>
+    </section>
   </div>
 </template>
 
@@ -49,6 +43,8 @@ export default {
     return {
       searchTerm: '',
       selectedYear: '',
+      // Dr Cheng's name as it appears in author lists, shown in bold
+      highlightName: 'Cheng, L.J.',
       publications: [
         // ========== 2026 Publications ==========
         {
@@ -713,129 +709,234 @@ export default {
       }
 
       return filtered
+    },
+    // Filtered list split into years, keeping one running number across the whole list
+    groupedPublications() {
+      const groups = []
+      this.filteredPublications.forEach((pub, i) => {
+        let group = groups[groups.length - 1]
+        if (!group || group.year !== pub.year) {
+          group = { year: pub.year, start: i + 1, items: [] }
+          groups.push(group)
+        }
+        group.items.push({ ...pub, parts: this.splitCitation(pub.title) })
+      })
+      return groups
+    },
+    resultLabel() {
+      const total = this.publications.length
+      const shown = this.filteredPublications.length
+      return shown === total ? total + ' journal articles, newest first' : 'Showing ' + shown + ' of ' + total + ' journal articles'
     }
+  },
+  methods: {
+    // Splits "Authors (2026). Title." into its parts, so the title can be shown in bold.
+    // If an entry does not follow that pattern, it is shown as written.
+    splitCitation(text) {
+      const match = text.match(/^(.*?)\s*\((\d{4}[a-z]?|Accepted[^)]*|In press[^)]*)\)\.?\s*(.+)$/)
+      return match ? { authors: match[1].trim(), when: match[2], title: match[3].trim() } : null
+    },
+    // Splits an author list so Dr Cheng's name can be shown in bold without using v-html
+    highlight(authors) {
+      return authors
+        .split(this.highlightName)
+        .flatMap((text, i) => (i ? [{ text: this.highlightName, me: true }, { text, me: false }] : [{ text, me: false }]))
+        .filter(part => part.text !== '')
+    }
+  },
+  mounted() {
+    document.title = 'Publications | VALUE Lab'
   }
 }
 </script>
 
 <style scoped>
-h1 {
-  color: #3a2568;
-  font-size: 2em;
-  margin-bottom: 24px;
-  text-align: center;
+/* ---------- Page layout: same 1080px width and cards as the Home, Research Themes and Team pages ---------- */
+.container.publications {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.08), 0 4px 16px rgba(21, 76, 121, 0.06);
+  padding: 32px 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2.1em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
+}
+
+.lead {
+  margin: 0;
+  color: #4a5a6c;
+}
+
+/* ---------- Search and filter ---------- */
 .search-filter {
   display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .search-input,
 .year-filter {
-  padding: 10px 12px;
-  border: 1.5px solid #cfd8e3;
-  border-radius: 6px;
-  font-size: 1em;
-  background: var(--background-light);
-  transition: border-color 0.2s;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid #dfe5ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  font: inherit;
+  color: #1b2a3a;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .search-input {
-  flex: 1;
-  min-width: 250px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.year-filter {
+  flex: 0 0 160px;
+  cursor: pointer;
 }
 
 .search-input:focus,
 .year-filter:focus {
-  border-color: var(--primary-blue);
-  outline: none;
+  border-color: var(--primary-blue, #154c79);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(21, 76, 121, 0.12);
 }
 
-.year-filter {
-  min-width: 120px;
+/* ---------- List ---------- */
+.year-group + .year-group {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e6ebf1;
 }
 
-.pub-list {
-  list-style: none;
+.year-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
   padding: 0;
+  border: none;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: #f1f4f8;
+  font-size: 0.6em;
+  font-weight: 700;
+  color: var(--primary-blue, #154c79);
+}
+
+.refs {
   margin: 0;
+  padding-left: 2.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.pub-item {
-  margin-bottom: 26px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #e8e8e8;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeInUp 0.4s ease forwards;
+.refs li {
+  padding-left: 4px;
+  line-height: 1.6;
+  color: #3d4b5c;
 }
 
-.pub-title {
-  font-weight: bold;
-  color: var(--primary-blue);
-  font-size: 1.07em;
-  line-height: 1.4;
-  margin-bottom: 8px;
+.refs li::marker {
+  font-size: 0.88em;
+  color: #8a97a6;
 }
 
-.pub-journal {
-  font-style: italic;
-  color: var(--text-dark);
-  margin-left: 8px;
+.refs strong {
+  color: #1b2a3a;
 }
 
-.pub-meta {
-  color: var(--text-light);
-  font-size: 0.97em;
-  margin-top: 4px;
+.ref-title {
+  font-weight: 600;
+  color: #1b2a3a;
 }
 
-.pub-year {
-  font-weight: 500;
-  color: var(--text-medium);
+.doi {
+  color: var(--primary-blue, #154c79);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
 }
 
-.pub-link {
-  color: var(--accent-orange);
-  text-decoration: underline;
-  font-size: 0.97em;
-  margin-left: 12px;
-  transition: color 0.2s;
+.doi:hover {
+  color: #9a4a1c;
 }
 
-.pub-link:hover {
-  color: var(--primary-blue);
+.empty {
+  margin: 0;
+  color: #4a5a6c;
 }
 
 .pub-note {
-  margin-top: 32px;
-  color: var(--text-light);
-  font-size: 0.97em;
-  text-align: center;
-  font-style: italic;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #e6ebf1;
+  font-size: 0.92em;
+  color: #5b6b7d;
 }
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .container.publications {
+    width: calc(100% - 32px);
   }
-}
 
-@media (max-width: 700px) {
-  .search-filter {
-    flex-direction: column;
+  .card {
+    padding: 24px 20px;
   }
-  
-  .search-input {
-    min-width: auto;
+
+  h1 {
+    font-size: 1.75em;
   }
-  
-  .pub-title {
-    font-size: 1em;
+
+  .year-filter {
+    flex: 1 1 100%;
+  }
+
+  .refs {
+    padding-left: 1.8em;
   }
 }
 </style>
