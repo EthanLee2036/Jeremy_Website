@@ -7,17 +7,22 @@
         <div v-else class="initials" aria-hidden="true">XL</div>
       </div>
       <div class="hero-text">
-        <p class="eyebrow">VALUE Lab team</p>
+        <div class="top-line">
+          <p class="eyebrow">VALUE Lab team</p>
+          <router-link :to="teamPath" class="back-link">← All team members</router-link>
+        </div>
         <h1>{{ name }} <span class="name-zh" lang="zh-Hans">{{ nameZh }}</span></h1>
-        <p v-for="r in roles" :key="r" class="role">{{ r }}</p>
-        <p class="meta">{{ qualifications }} <span class="dot" aria-hidden="true"></span> {{ field }} <span class="dot" aria-hidden="true"></span> Publishes as Xun Li</p>
+        <p v-for="r in positions" :key="r.title" class="role"><strong>{{ r.title }}</strong>, {{ r.place }}</p>
+        <p class="meta">{{ qualifications }} <span class="dot" aria-hidden="true"></span> {{ field }}</p>
         <p class="lead">{{ bio }}</p>
+        <p class="contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+          <template v-for="(e, i) in emails" :key="e"><span v-if="i" class="sep" aria-hidden="true">·</span><a :href="'mailto:' + e">{{ e }}</a></template>
+        </p>
         <ul class="profile-links">
-          <li v-for="e in emails" :key="e"><a :href="'mailto:' + e">{{ e }}</a></li>
           <li v-for="link in profiles" :key="link.label">
             <a :href="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
           </li>
-          <li><router-link :to="teamPath">Back to team</router-link></li>
         </ul>
       </div>
     </section>
@@ -62,7 +67,7 @@
     <section class="card">
       <div class="section-head">
         <h2>Publications</h2>
-        <p class="hint">Li, X. shown in bold</p>
+        <p class="hint">Publishes as Xun Li (Li, X. in bold)</p>
       </div>
 
       <h3>Published and accepted <span class="count">{{ publications.length }}</span></h3>
@@ -106,10 +111,6 @@ export default {
       teamPath: '/team',
       name: 'LI Xun (Ethan)',
       nameZh: '李迅',
-      roles: [
-        'Data Scientist & Lab Manager, VALUE Lab',
-        'Consultant, Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore'
-      ],
       qualifications: 'MSc, BSc (Hons)',
       field: 'Health Economics and Outcomes Research',
       emails: ['ethan.datasci@outlook.com', 'ethan.datasci@visitor.nus.edu.sg'],
@@ -118,7 +119,7 @@ export default {
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/xun-ethan-li-127b3238a/' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=KfrqwZQAAAAJ&hl=en' }
       ],
-      bio: 'Ethan is the data scientist and lab manager of VALUE Lab, and a consultant at the Alice Lee Centre for Nursing Studies, National University of Singapore. He analyses harmonised multinational survey data, including the EQ-DAPHNIE dataset of 67,178 adults in 15 countries, alongside clinical registry data, to study how health and wellbeing are measured, which groups standard measures miss, and what shapes patient-reported outcomes. He also manages the lab\'s EuroQol-funded projects, including UNVEIL, RECALL and EQ-TIPS.',
+      bio: 'Ethan analyses harmonised multinational survey data, including the EQ-DAPHNIE dataset of 67,178 adults in 15 countries, alongside clinical registry data. His work looks at how health and wellbeing are measured, which groups standard measures miss, and what shapes patient-reported outcomes. He also manages the lab\'s EuroQol-funded projects, including UNVEIL, RECALL and EQ-TIPS.',
       interestsLead: 'Using quantitative methods and evidence synthesis to inform health measurement and clinical decisions.',
       interests: [
         'Patient-reported outcomes and health-related quality of life (EQ-5D and EQ-HWB)',
@@ -482,8 +483,28 @@ h2 + h3 {
   min-width: 0;
 }
 
-.eyebrow {
+.top-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 8px;
+}
+
+.back-link {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--primary-blue, #154c79);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  color: #9a4a1c;
+}
+
+.eyebrow {
+  margin: 0;
   font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -509,9 +530,13 @@ h2 + h3 {
 
 .role {
   margin: 0 0 4px;
-  font-size: 1.02em;
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: 1em;
+  line-height: 1.5;
+  color: #3d4b5c;
+}
+
+.role strong {
+  font-weight: 700;
   color: #1b2a3a;
 }
 
@@ -538,15 +563,49 @@ h2 + h3 {
 
 .lead {
   margin: 0;
-  max-width: 72ch;
-  font-size: 1.04em;
+  font-size: 1.02em;
   line-height: 1.7;
   color: #3d4b5c;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 18px 0 0;
+  font-size: 0.95em;
+}
+
+.contact svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #9a4a1c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact a {
+  color: var(--primary-blue, #154c79);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.sep {
+  color: #b6c2cf;
 }
 
 .profile-links {
   list-style: none;
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -556,8 +615,8 @@ h2 + h3 {
 .profile-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 12px;
   border-radius: 10px;
   background: #f1f4f8;
   color: var(--primary-blue, #154c79);
@@ -754,6 +813,10 @@ h2 + h3 {
 
   .hero h1 {
     font-size: 1.75em;
+  }
+
+  .lead {
+    text-align: left;
   }
 }
 </style>
