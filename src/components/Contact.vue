@@ -105,7 +105,7 @@ export default {
       profiles: [
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
         { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
-        { label: 'NUS profile', url: 'https://discovery.nus.edu.sg/20541-ling-jie-cheng' },
+        { label: 'NUS profile', url: 'https://medicine.nus.edu.sg/nursing/our-people/our-faculty/assistant-professors/cheng-ling-jie/' },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chenglingjie/' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
         { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
