@@ -261,10 +261,6 @@ h3 {
 }
 
 @media (max-width: 640px) {
-  .container.about {
-    width: calc(100% - 32px);
-  }
-
   .card {
     padding: 24px 20px;
   }
