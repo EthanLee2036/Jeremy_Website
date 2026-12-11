@@ -12,6 +12,8 @@ import Presentations from './components/Presentations.vue'
 import Portfolio from './components/Portfolio.vue'
 import Team from './components/Team.vue'
 import EthanLi from './components/EthanLi.vue'
+import YenKaiYoong from './components/YenKaiYoong.vue'
+import AnnushiahVasanThakumar from './components/AnnushiahVasanThakumar.vue'
 import Contact from './components/Contact.vue'
 
 // Router configuration
@@ -23,16 +25,21 @@ const routes = [
   { path: '/presentations', component: Presentations },
   { path: '/portfolio', component: Portfolio },
   { path: '/team/ethan-li', component: EthanLi },
+  { path: '/team/yen-kai-yoong', component: YenKaiYoong },
+  { path: '/team/annushiah-vasan-thakumar', component: AnnushiahVasanThakumar },
   { path: '/team', component: Team },
   { path: '/contact', component: Contact }
 ]
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  // Open every page at the top, so a profile clicked from lower down the Team page starts at the header
+  scrollBehavior() {
+    return { top: 0 }
+  }
 })
 
 const app = createApp(App)
 app.use(router)
 app.mount('#app')
-
