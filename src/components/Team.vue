@@ -145,7 +145,7 @@ export default {
             title: 'Research Collaborators',
             members: [
               { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), Khoo Teck Puat Hospital' },
-              { name: 'Cheng Jing Ying', detail: 'MPH student, BSN (Hons), NUS Public Health' }
+              { name: 'Cheng Jing Ying', link: '/team/cheng-jing-ying', detail: 'MPH student, BSN (Hons), NUS Public Health' }
             ]
           }
         ],
