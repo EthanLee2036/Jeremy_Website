@@ -15,6 +15,7 @@ import EthanLi from './components/EthanLi.vue'
 import YenKaiYoong from './components/YenKaiYoong.vue'
 import AnnushiahVasanThakumar from './components/AnnushiahVasanThakumar.vue'
 import ChengJingYing from './components/ChengJingYing.vue'
+import ZhangXin from './components/ZhangXin.vue'
 import Contact from './components/Contact.vue'
 
 // Router configuration
@@ -29,6 +30,7 @@ const routes = [
   { path: '/team/yen-kai-yoong', component: YenKaiYoong },
   { path: '/team/annushiah-vasan-thakumar', component: AnnushiahVasanThakumar },
   { path: '/team/cheng-jing-ying', component: ChengJingYing },
+  { path: '/team/zhang-xin', component: ZhangXin },
   { path: '/team', component: Team },
   { path: '/contact', component: Contact }
 ]
