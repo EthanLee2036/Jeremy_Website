@@ -16,6 +16,7 @@ import YenKaiYoong from './components/YenKaiYoong.vue'
 import AnnushiahVasanThakumar from './components/AnnushiahVasanThakumar.vue'
 import ChengJingYing from './components/ChengJingYing.vue'
 import ZhangXin from './components/ZhangXin.vue'
+import News from './components/News.vue'
 import Contact from './components/Contact.vue'
 
 // Router configuration
@@ -32,6 +33,7 @@ const routes = [
   { path: '/team/cheng-jing-ying', component: ChengJingYing },
   { path: '/team/zhang-xin', component: ZhangXin },
   { path: '/team', component: Team },
+  { path: '/news', component: News },
   { path: '/contact', component: Contact }
 ]
 
@@ -42,6 +44,11 @@ const router = createRouter({
   scrollBehavior() {
     return { top: 0 }
   }
+})
+
+// Pages that set their own tab title do so when they open; every other page goes back to the site title
+router.afterEach(() => {
+  document.title = 'VALUE Lab - Dr Cheng Ling Jie (Jeremy)'
 })
 
 const app = createApp(App)
