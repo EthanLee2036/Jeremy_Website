@@ -35,7 +35,7 @@
     <div class="section-title">Data Science, AI and Computational Systems Specialist</div>
     <ul class="team-list">
       <li v-for="member in dataSpecialists" :key="member.name" class="team-member">
-        <strong>{{ member.name }} [{{ member.degree }}]</strong>
+                <strong><router-link v-if="member.link" :to="member.link" class="member-link">{{ member.name }}</router-link><template v-else>{{ member.name }}</template> [{{ member.degree }}]</strong>
         <div class="member-education" v-html="member.institution"></div>
       </li>
     </ul>
@@ -118,8 +118,9 @@ export default {
       dataSpecialists:[
         {
           name: 'Li Xun (Ethan)', 
+          link: '/team/ethan-li',
           degree: 'MSc in Data Science and AI', 
-          institution: `Oxford Brookes University, United Kingdom<br><p style="font-style: italic;">Leads advanced data science and AI projects, and oversees the lab's computational and web infrastructure</p>`
+          institution: `National University of Singapore, Singapore<br><p style="font-style: italic;">Leads advanced data science and AI projects, and oversees the lab's computational and web infrastructure</p>`
         }
       ],
       collaborators: [
@@ -131,7 +132,6 @@ export default {
         { name: 'Chern Wei Jie Calvin', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
         { name: 'Cheng Jing Ying', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
         { name: 'Yen Kai Yoong', degree: 'BSN (Hons)', institution: 'National University of Singapore, Singapore' },
-        { name: 'Yap Xin Yi', degree: 'BSc', institution: 'National University of Singapore, Singapore' }
       ],
       currentStudents: [
         {
@@ -429,6 +429,16 @@ h1 {
   opacity: 0;
   transform: translateY(20px);
   animation: fadeInUp 0.5s ease forwards;
+}
+  .member-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--primary-orange);
+  text-underline-offset: 3px;
+}
+
+.member-link:hover {
+  color: var(--primary-orange);
 }
 
 .team-member:nth-child(1) { animation-delay: 0.1s; }
