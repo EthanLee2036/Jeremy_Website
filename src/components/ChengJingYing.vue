@@ -314,10 +314,12 @@ export default {
 <style scoped>
 /* ---------- Page layout ---------- */
 .container.member {
-  max-width: 1080px;
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
   background: transparent;
   box-shadow: none;
-  padding: 8px 0 24px;
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
