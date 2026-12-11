@@ -67,26 +67,28 @@
       </div>
     </section>
 
-    <!-- Alumni -->
+    <!-- Past students -->
     <section class="block">
-      <h2 class="block-title">Alumni</h2>
+      <h2 class="block-title">Past Students</h2>
       <h3>Graduate students</h3>
       <ul class="people grid">
         <li v-for="s in byYear(pastGraduates)" :key="s.name">
-          <span class="name">{{ s.name }}</span>
+          <router-link v-if="linkFor(s.name)" :to="linkFor(s.name)" class="name">{{ s.name }}</router-link>
+          <span v-else class="name">{{ s.name }}</span>
           <span class="detail">{{ s.degree }}, {{ s.program }} · {{ s.year }}</span>
         </li>
       </ul>
       <h3>Undergraduate students</h3>
       <ul class="people grid">
         <li v-for="s in shownUndergraduates" :key="s.name">
-          <span class="name">{{ s.name }}</span>
+          <router-link v-if="linkFor(s.name)" :to="linkFor(s.name)" class="name">{{ s.name }}</router-link>
+          <span v-else class="name">{{ s.name }}</span>
           <span class="detail">{{ s.degree }}, {{ s.program }} · {{ s.year }}</span>
           <span v-if="s.award" class="award">{{ s.award }}</span>
         </li>
       </ul>
       <button v-if="pastUndergraduates.length > alumniPreview" type="button" class="text-button" @click="showAllAlumni = !showAllAlumni">
-        {{ showAllAlumni ? 'Show fewer' : 'Show all ' + pastUndergraduates.length + ' undergraduate alumni' }}
+        {{ showAllAlumni ? 'Show fewer' : 'Show all ' + pastUndergraduates.length + ' undergraduate students' }}
       </button>
     </section>
   </div>
@@ -100,7 +102,7 @@ export default {
       // A team photo for the top of the page, e.g. '/img/team.jpg'. Leave empty to hide it.
       groupPhoto: '',
       broken: {},
-      // Number of undergraduate alumni shown before "Show all"
+      // Number of past undergraduate students shown before "Show all"
       alumniPreview: 9,
       showAllAlumni: false,
       pi: {
@@ -179,6 +181,7 @@ export default {
         }
       ],
       pastGraduates: [
+        { name: 'Li Xun (Ethan)', year: 'AY2025/2026', degree: 'MSc', program: 'Oxford Brookes University' },
         { name: 'Justin Lee Guang Jie', year: 'AY2024/2025', degree: 'MPH', program: 'NUS Public Health' },
         { name: 'Ustunkan Fulya', year: 'AY2022/2023', degree: 'MPH', program: 'NUS Public Health' }
       ],
@@ -187,7 +190,7 @@ export default {
         { name: 'Mabel Madeline Lee De Ean', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
         { name: 'Yeow Yu Heng', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
         { name: 'Tan Chloe', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
-        { name: 'Chua Ee Shen', year: 'AY2024/2025', degree: 'BPharm', program: 'School of Pharmacy, Taylor\'s University' },
+        { name: 'Chua Ee Shen', year: 'AY2024/2025', degree: 'BPharm', program: 'School of Pharmacy, Taylor\'s University', award: 'Winner of the Best Graduating Student Award' },
         { name: 'Chern Wei Jie Calvin', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
         { name: 'Glenys Chiang', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing' },
         { name: 'Teow Eau Liang', year: 'AY2024/2025', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
