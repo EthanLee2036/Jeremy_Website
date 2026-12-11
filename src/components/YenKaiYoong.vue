@@ -86,7 +86,7 @@ export default {
       name: 'YEN Kai Yoong',
       nameZh: '',
       positions: [
-        { title: 'Research Team Member', place: 'VALUE Lab' },
+        { title: 'Research Collaborator', place: 'VALUE Lab' },
         { title: 'Senior Staff Nurse', place: 'Khoo Teck Puat Hospital, Singapore' }
       ],
       qualifications: 'BSN (Hons)',
