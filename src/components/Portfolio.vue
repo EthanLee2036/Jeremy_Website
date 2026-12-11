@@ -1,57 +1,37 @@
-// components/Portfolio.vue
 <template>
-  <div class="container">
-    <h1>Portfolio Overview</h1>
-    
-    <div class="portfolio-intro">
-      <p>
-        Welcome to the VALUE Lab portfolio. Here you can explore our research outputs, 
-        including peer-reviewed publications, conference presentations, and ongoing projects 
+  <div class="container portfolio">
+    <!-- Introduction -->
+    <section class="card page-head">
+      <p class="eyebrow">Research outputs</p>
+      <h1>Portfolio Overview</h1>
+      <p class="lead">
+        Welcome to the VALUE Lab portfolio. Here you can explore our research outputs,
+        including peer-reviewed publications, conference presentations, and ongoing projects
         that showcase our commitment to advancing health economics and outcomes research.
       </p>
-    </div>
+    </section>
 
+    <!-- Publications and presentations -->
     <div class="portfolio-grid">
-      <div class="portfolio-card" v-for="item in portfolioItems" :key="item.title">
-        <div class="card-icon">{{ item.icon }}</div>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.description }}</p>
-        <div class="card-stats">
-          <span class="stat">{{ item.count }} items</span>
-          <span class="stat-label">{{ item.label }}</span>
-        </div>
-        <router-link :to="item.link" class="card-button">
-          View {{ item.title }}
-        </router-link>
-      </div>
+      <section v-for="item in portfolioItems" :key="item.title" class="card portfolio-card">
+        <span class="card-icon" aria-hidden="true">{{ item.icon }}</span>
+        <h2>{{ item.title }}</h2>
+        <p class="card-text">{{ item.description }}</p>
+        <p class="stat"><strong>{{ item.count }}</strong> {{ item.label }}</p>
+        <router-link :to="item.link" class="card-button">View {{ item.title }}</router-link>
+      </section>
     </div>
 
-    <div class="recent-highlights">
-      <h2>Recent Highlights</h2>
-      <div class="highlights-grid">
-        <div class="highlight-card" v-for="highlight in recentHighlights" :key="highlight.title">
-          <div class="highlight-meta">
-            <span class="highlight-type">{{ highlight.type }}</span>
-            <span class="highlight-date">{{ highlight.date }}</span>
-          </div>
-          <h4>{{ highlight.title }}</h4>
-          <p>{{ highlight.description }}</p>
-          <a :href="highlight.link" target="_blank" rel="noopener" class="highlight-link">
-            Learn more →
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="metrics-section">
+    <!-- Research impact -->
+    <section class="card">
       <h2>Research Impact</h2>
-      <div class="metrics-grid">
-        <div class="metric-card" v-for="metric in researchMetrics" :key="metric.label">
-          <div class="metric-value">{{ metric.value }}</div>
-          <div class="metric-label">{{ metric.label }}</div>
+      <div class="metrics">
+        <div v-for="metric in researchMetrics" :key="metric.label" class="metric">
+          <span class="metric-value">{{ metric.value }}</span>
+          <span class="metric-label">{{ metric.label }}</span>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
@@ -78,29 +58,6 @@ export default {
           link: '/presentations'
         }
       ],
-      recentHighlights: [
-        {
-          type: 'Publication',
-          date: '2025',
-          title: 'EQ-5D-Y Systematic Review',
-          description: 'Head-to-head comparison study published in Value in Health.',
-          link: 'https://doi.org/10.1016/j.jval.2025.03.020'
-        },
-        {
-          type: 'Presentation',
-          date: 'Feb 2025',
-          title: 'UK EQ-5D Researchers Meeting',
-          description: 'Oral presentation on EQ VAS variability research.',
-          link: '#'
-        },
-        {
-          type: 'Award',
-          date: '2023',
-          title: 'Third Prize',
-          description: 'International Postgraduate Forum on Public Health presentation award.',
-          link: '#'
-        }
-      ],
       researchMetrics: [
         { value: 'SGD 1.14M+', label: 'Research Funding Secured' },
         { value: '60+', label: 'Peer-Reviewed Publications' },
@@ -108,205 +65,175 @@ export default {
         { value: '10+', label: 'Countries Presented In' }
       ]
     }
+  },
+  mounted() {
+    document.title = 'Portfolio | VALUE Lab'
   }
 }
 </script>
 
 <style scoped>
+/* ---------- Page layout: same 1080px width and cards as the Home, Research Themes and Team pages ---------- */
+.container.portfolio {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(21, 76, 121, 0.08), 0 4px 16px rgba(21, 76, 121, 0.06);
+  padding: 32px 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4a1c;
+}
+
 h1 {
-  color: #3a2568;
-  font-size: 2em;
-  margin-bottom: 24px;
-  text-align: center;
+  margin: 0 0 12px;
+  font-size: 2.1em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
 }
 
-.portfolio-intro {
-  background: linear-gradient(135deg, #f0f7fe 0%, #fef7e6 100%);
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 32px;
-  border-left: 5px solid var(--primary-orange);
+h2 {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--primary-blue, #154c79);
+  text-align: left;
 }
 
-.portfolio-intro p {
-  font-size: 1.1em;
-  line-height: 1.6;
-  color: var(--text-dark);
+.lead {
   margin: 0;
+  font-size: 1.05em;
+  line-height: 1.7;
+  color: #3d4b5c;
 }
 
+/* ---------- Publications and presentations ---------- */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  margin-bottom: 40px;
 }
 
 .portfolio-card {
-  background: white;
-  border-radius: 12px;
-  padding: 28px;
-  box-shadow: 0 4px 16px rgba(21,76,121,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  text-align: center;
-  border-left: 4px solid var(--primary-blue);
-}
-
-.portfolio-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(21,76,121,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .card-icon {
-  font-size: 3em;
-  margin-bottom: 16px;
+  font-size: 2em;
+  line-height: 1;
+  margin-bottom: 14px;
 }
 
-.portfolio-card h3 {
-  color: var(--primary-blue);
-  font-size: 1.3em;
-  margin-bottom: 12px;
+.portfolio-card h2 {
+  margin-bottom: 8px;
 }
 
-.portfolio-card p {
-  color: var(--text-medium);
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.card-stats {
-  margin-bottom: 20px;
+.card-text {
+  margin: 0 0 16px;
+  line-height: 1.6;
+  color: #3d4b5c;
 }
 
 .stat {
-  display: block;
-  font-size: 1.5em;
-  font-weight: bold;
-  color: var(--primary-orange);
+  margin: auto 0 20px;
+  color: #4a5a6c;
 }
 
-.stat-label {
-  display: block;
-  font-size: 0.9em;
-  color: var(--text-light);
-  margin-top: 4px;
+.stat strong {
+  margin-right: 4px;
+  font-size: 1.6em;
+  font-weight: 800;
+  color: #9a4a1c;
 }
 
 .card-button {
-  display: inline-block;
-  background: var(--primary-blue);
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--primary-blue, #154c79);
+  color: #ffffff;
+  font-size: 0.95em;
+  font-weight: 700;
   text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-weight: 500;
   transition: background 0.2s;
 }
 
 .card-button:hover {
-  background: var(--primary-orange);
+  background: #0e3557;
+  color: #ffffff;
 }
 
-h2 {
-  color: var(--primary-blue);
-  font-size: 1.4em;
-  margin: 40px 0 20px 0;
-  border-left: 5px solid var(--primary-orange);
-  padding-left: 10px;
-}
-
-.highlights-grid {
+/* ---------- Metrics ---------- */
+.metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  margin-bottom: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.highlight-card {
-  background: var(--background-light);
-  border-radius: 10px;
-  padding: 20px;
-  transition: transform 0.2s ease;
-}
-
-.highlight-card:hover {
-  transform: translateY(-2px);
-}
-
-.highlight-meta {
+.metric {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.highlight-type {
-  background: var(--primary-blue);
-  color: white;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.8em;
-  font-weight: 500;
-}
-
-.highlight-date {
-  color: var(--text-light);
-  font-size: 0.9em;
-}
-
-.highlight-card h4 {
-  color: var(--primary-blue);
-  margin-bottom: 8px;
-}
-
-.highlight-card p {
-  color: var(--text-medium);
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-.highlight-link {
-  color: var(--accent-orange);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9em;
-}
-
-.highlight-link:hover {
-  text-decoration: underline;
-}
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.metric-card {
-  background: white;
-  border-radius: 10px;
-  padding: 24px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(21,76,121,0.08);
-  border-top: 4px solid var(--primary-orange);
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f4f7fb;
 }
 
 .metric-value {
-  font-size: 2em;
-  font-weight: bold;
-  color: var(--primary-blue);
-  margin-bottom: 8px;
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary-blue, #154c79);
 }
 
 .metric-label {
-  color: var(--text-medium);
-  font-size: 0.95em;
+  font-size: 0.92em;
+  line-height: 1.4;
+  color: #4a5a6c;
 }
 
-@media (max-width: 700px) {
-  .portfolio-grid,
-  .highlights-grid,
-  .metrics-grid {
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 20px;
+  }
+
+  h1 {
+    font-size: 1.75em;
+  }
+
+  .portfolio-grid {
     grid-template-columns: 1fr;
   }
 }
