@@ -19,8 +19,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
           <template v-for="(e, i) in emails" :key="e"><span v-if="i" class="sep" aria-hidden="true">·</span><a :href="'mailto:' + e">{{ e }}</a></template>
         </p>
-        <ul v-if="profiles.length" class="profile-links">
-          <li v-for="link in profiles" :key="link.label">
+        <ul v-if="profileLinks.length" class="profile-links">
+          <li v-for="link in profileLinks" :key="link.label">
             <a :href="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
           </li>
         </ul>
@@ -117,21 +117,21 @@ export default {
       qualifications: 'BSN (Hons)',
       field: 'Evidence synthesis and public health',
       emails: ['jingying.cheng00@nus.edu.sg'],
-      // Add Google Scholar or LinkedIn here, e.g. { label: 'Google Scholar', url: 'https://scholar.google.com/...' }
+      // Profile buttons. A button only shows once its url is filled in, so paste the address between the quotes.
       profiles: [
-        { label: 'ORCID', url: 'https://orcid.org/0000-0003-2598-9989' }
+        { label: 'ORCID', url: 'https://orcid.org/0000-0003-2598-9989' },
+        { label: 'LinkedIn', url: '' },
+        { label: 'Google Scholar', url: '' }
       ],
       bio: 'Jing Ying is a Master of Public Health student at the Saw Swee Hock School of Public Health, National University of Singapore, and a research collaborator in VALUE Lab. A 2023 nursing graduate of NUS with Honours (Highest Distinction), Jing Ying then spent nearly three years as a staff nurse in geriatric medicine at Khoo Teck Puat Hospital. Jing Ying started in research as an undergraduate research assistant at NUS Nursing and has since co-authored 13 peer-reviewed articles, mostly systematic reviews, meta-analyses and umbrella reviews on mental health, digital psychosocial care and the measurement of health outcomes with the EQ-5D.',
       researchAreas: [
         'Systematic reviews, meta-analyses and umbrella reviews to inform nursing and public health practice',
         'Measurement of health outcomes, including the EQ-5D in population and patient studies',
         'Mental health of perinatal women, family caregivers and surgical patients',
-        'Digital and technology-delivered psychosocial interventions',
-        'Health and care of older adults',
-        'HIV testing and intimate partner violence'
+        'Digital and technology-delivered psychosocial interventions'
       ],
       experience: [
-        { years: '2026–now', role: 'Final Year Project (Research) Tutor', place: 'NUS Nursing, NUR4104C' },
+        { years: '2026–now', role: 'Research Assistant', place: 'Saw Swee Hock School of Public Health, National University of Singapore' },
         { years: '2023–2026', role: 'Staff Nurse', place: 'Department of Geriatric Medicine (CAMIE and Geriatrics), Khoo Teck Puat Hospital, Singapore' },
         { years: '2020–2021', role: 'Research Assistant', place: 'Alice Lee Centre for Nursing Studies, National University of Singapore' }
       ],
@@ -288,6 +288,12 @@ export default {
           meeting: 'Singapore Health and Biomedical Congress 2021, Singapore, 7–8 October 2021'
         }
       ]
+    }
+  },
+  computed: {
+    // Only profiles with an address are shown
+    profileLinks() {
+      return this.profiles.filter(link => link.url)
     }
   },
   mounted() {
