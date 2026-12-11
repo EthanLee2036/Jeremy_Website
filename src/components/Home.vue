@@ -30,6 +30,23 @@
       </div>
     </section>
 
+    <!-- Latest news, from src/data/news.js -->
+    <section class="card latest-news">
+      <div class="section-head">
+        <h2>Latest news</h2>
+        <router-link to="/news" class="all-news">All news</router-link>
+      </div>
+      <ul class="news-tiles" :style="{ '--news-cols': latestNews.length }">
+        <li v-for="item in latestNews" :key="item.date + item.title">
+          <div class="news-meta">
+            <span class="news-tag">{{ item.type }}</span>
+            <span class="news-date">{{ item.dateLabel }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </li>
+      </ul>
+    </section>
 
     <!-- About and editorial roles -->
     <div class="two-up">
@@ -290,10 +307,14 @@
 
 <script>
 // Include EmailJS SDK: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js
+import newsItems from '../data/news.js'
+
 export default {
   name: 'Home',
   data: function() {
     return {
+      // News list shared with the News page (src/data/news.js)
+      newsItems,
       profiles: [
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
         { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
@@ -366,6 +387,10 @@ export default {
     };
   },
   computed: {
+    // The three newest items for the Latest news card
+    latestNews: function() {
+      return [...this.newsItems].sort(function(a, b) { return b.date.localeCompare(a.date) }).slice(0, 3);
+    },
     isFormValid: function() {
       return this.messageForm.name.trim() && 
              this.messageForm.email.trim() && 
@@ -846,10 +871,9 @@ export default {
 .container.home {
   width: min(1080px, calc(100% - 48px));
   max-width: none;
-  margin: 16px auto 0;
   background: transparent;
   box-shadow: none;
-  padding: 8px 0 24px;
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1044,6 +1068,92 @@ export default {
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ---------- Latest news ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.all-news {
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.all-news::after {
+  content: ' \2192';
+}
+
+.all-news:hover {
+  text-decoration: underline;
+}
+
+.news-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--news-cols, 3), minmax(0, 1fr));
+  gap: 16px;
+}
+
+.news-tiles li {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f1f4f8;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.news-tag {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #fdf0e6;
+  color: #9a4a1c;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.news-date {
+  font-size: 0.86em;
+  color: #5b6b7c;
+}
+
+.news-tiles h3 {
+  margin: 0 0 6px;
+  font-size: 1em;
+  line-height: 1.4;
+  color: #1b2a3a;
+}
+
+.news-tiles p {
+  margin: 0;
+  font-size: 0.92em;
+  line-height: 1.55;
+  color: #4a5a6c;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .news-tiles {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Two-column rows ---------- */
