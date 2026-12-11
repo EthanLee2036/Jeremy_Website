@@ -11,6 +11,7 @@ import Publications from './components/Publications.vue'
 import Presentations from './components/Presentations.vue'
 import Portfolio from './components/Portfolio.vue'
 import Team from './components/Team.vue'
+import EthanLi from './components/EthanLi.vue'
 import Contact from './components/Contact.vue'
 
 // Router configuration
@@ -21,6 +22,7 @@ const routes = [
   { path: '/publications', component: Publications },
   { path: '/presentations', component: Presentations },
   { path: '/portfolio', component: Portfolio },
+  { path: '/team/ethan-li', component: EthanLi },
   { path: '/team', component: Team },
   { path: '/contact', component: Contact }
 ]
