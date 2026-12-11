@@ -145,7 +145,9 @@ export default {
             title: 'Research Collaborators',
             members: [
               { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), Khoo Teck Puat Hospital' },
-              { name: 'Cheng Jing Ying', link: '/team/cheng-jing-ying', detail: 'MPH student, BSN (Hons), NUS Public Health' }
+              { name: 'Cheng Jing Ying', link: '/team/cheng-jing-ying', detail: 'MPH student, BSN (Hons), NUS Public Health' },
+              { name: 'Chern Wei Jie Calvin', detail: 'BSN (Hons), NUS Nursing' },
+              { name: 'Chen Le Ann', detail: 'Research Associate, MSc, BSc (Hons), NUS Public Health' }
             ]
           }
         ],
@@ -255,7 +257,8 @@ export default {
 <style scoped>
 /* One white page, no cards: same 1080px width as the Home, Research Themes, Contact and profile pages */
 .container.team {
-  max-width: 1080px;
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
   box-sizing: border-box;
   padding: 36px 40px;
   background: #ffffff;
@@ -279,8 +282,8 @@ a:hover {
 /* ---------- Heading ---------- */
 .page-head h1 {
   margin: 0 0 10px;
-  font-size: 2em;
-  font-weight: 700;
+  font-size: 2.1em;
+  font-weight: 800;
   line-height: 1.2;
   color: var(--primary-blue, #154c79);
   text-align: left;
@@ -524,6 +527,10 @@ span.name {
   .container.team {
     padding: 28px 20px 24px;
     border-radius: 12px;
+  }
+
+  .page-head h1 {
+    font-size: 1.75em;
   }
 
   .lead {
