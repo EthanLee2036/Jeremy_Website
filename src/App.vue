@@ -60,9 +60,10 @@ main {
   flex: 1;
 }
 
+/* Every page starts the same distance below the menu bar. Pages set their own width and look. */
 .container {
   max-width: 1000px;
-  margin: 40px auto 0 auto;
+  margin: 24px auto 0 auto;
   background: var(--background-white);
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(21,76,121,0.10);
