@@ -8,7 +8,7 @@
       <nav>
         <ul class="nav-menu">
           <li><router-link to="/">Home</router-link></li>
-          <li><router-link to="/about">About VALUE Lab</router-link></li>
+          <li><router-link to="/about">About</router-link></li>
           <li><router-link to="/research">Research Themes</router-link></li>
           <li class="dropdown" @mouseenter="showDropdown" @mouseleave="hideDropdown">
             <a href="#" @click.prevent="toggleDropdown" class="dropdown-toggle">
@@ -20,6 +20,7 @@
             </ul>
           </li>
           <li><router-link to="/team">Our Team</router-link></li>
+          <li><router-link to="/news">News</router-link></li>
           <li><router-link to="/contact">Contact</router-link></li>
         </ul>
         
@@ -33,11 +34,12 @@
         <!-- Mobile menu -->
         <ul class="mobile-menu" :class="{ active: mobileMenuVisible }">
           <li><router-link to="/" @click="closeMobileMenu">Home</router-link></li>
-          <li><router-link to="/about" @click="closeMobileMenu">About VALUE Lab</router-link></li>
+          <li><router-link to="/about" @click="closeMobileMenu">About</router-link></li>
           <li><router-link to="/research" @click="closeMobileMenu">Research Themes</router-link></li>
           <li><router-link to="/publications" @click="closeMobileMenu">Publications</router-link></li>
           <li><router-link to="/presentations" @click="closeMobileMenu">Presentations</router-link></li>
           <li><router-link to="/team" @click="closeMobileMenu">Our Team</router-link></li>
+          <li><router-link to="/news" @click="closeMobileMenu">News</router-link></li>
           <li><router-link to="/contact" @click="closeMobileMenu">Contact</router-link></li>
         </ul>
       </nav>
