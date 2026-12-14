@@ -151,7 +151,7 @@ export default {
             members: [
               { name: 'Yen Kai Yoong', link: '/team/yen-kai-yoong', detail: 'BSN (Hons), Khoo Teck Puat Hospital' },
               { name: 'Cheng Jing Ying', link: '/team/cheng-jing-ying', detail: 'MPH student, BSN (Hons), NUS Public Health' },
-              { name: 'Chern Wei Jie Calvin', detail: 'BSN (Hons), NUS Nursing' },
+              { name: 'Chern Wei Jie Calvin', link: '/team/calvin-chern', detail: 'BSN (Hons), NUS Nursing' },
               { name: 'Chen Le Ann', detail: 'MPH, BSc, NUS Public Health' }
             ]
           }
