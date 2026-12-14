@@ -87,7 +87,7 @@ export default {
       name: 'KONG Yang Woon (Emily)',
       nameZh: '',
       positions: [
-        { title: 'Research Intern', place: 'VALUE Lab' },
+        { title: 'Research Assistant', place: 'VALUE Lab' },
         { title: 'Bachelor of Science (Nursing) student', place: 'Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore' }
       ],
       qualifications: 'BSN student',
