@@ -42,6 +42,8 @@ export default [
     link: '/publications',
     linkLabel: 'See all publications',
     image: '/img/news-joshua-ourp-2026.jpg',
-    imageAlt: 'Poster: Joshua Teoh Ee-An, recipient of the NUS Outstanding Undergraduate Researcher Prize, with his project on global variability in EQ VAS, supervised by Dr Jeremy Cheng'
+    imageAlt: 'Poster: Joshua Teoh Ee-An, recipient of the NUS Outstanding Undergraduate Researcher Prize, with his project on global variability in EQ VAS, supervised by Dr Jeremy Cheng',
+    imageCredit: 'Image adapted from a post by NUS Nursing',
+    imageCreditLink: ''
   }
 ]
