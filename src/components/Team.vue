@@ -193,7 +193,7 @@ export default {
         { name: 'Ustunkan Fulya', year: 'AY2022/2023', degree: 'MPH', program: 'NUS Public Health' }
       ],
       pastUndergraduates: [
-        { name: 'Joshua Teoh Ee-An', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
+        { name: 'Joshua Teoh Ee-An', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing', award: 'Winner of the NUS Outstanding Undergraduate Researcher Prize' },
         { name: 'Mabel Madeline Lee De Ean', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
         { name: 'Yeow Yu Heng', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
         { name: 'Tan Chloe', year: 'AY2025/2026', degree: 'BSN (Hons)', program: 'NUS Nursing' },
