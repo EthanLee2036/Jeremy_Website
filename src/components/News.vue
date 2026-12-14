@@ -45,7 +45,7 @@
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
             </span>
           </button>
-          <p v-if="item.imageCredit" class="credit"><a v-if="item.imageCreditLink" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ item.imageCredit }}</a><template v-else>{{ item.imageCredit }}</template></p>
+          <p v-if="item.imageCredit" class="credit"><template v-for="(part, i) in creditParts(item)" :key="i"><a v-if="part.link" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></p>
           </div>
           <div class="news-body">
             <div class="news-meta">
@@ -73,7 +73,7 @@
           <img :src="viewer.image" :alt="viewer.imageAlt || ''" />
           <figcaption>
             {{ viewer.title }}
-            <span v-if="viewer.imageCredit" class="credit"><a v-if="viewer.imageCreditLink" :href="viewer.imageCreditLink" target="_blank" rel="noopener">{{ viewer.imageCredit }}</a><template v-else>{{ viewer.imageCredit }}</template></span>
+            <span v-if="viewer.imageCredit" class="credit"><template v-for="(part, i) in creditParts(viewer)" :key="i"><a v-if="part.link" :href="viewer.imageCreditLink" target="_blank" rel="noopener">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></span>
           </figcaption>
         </figure>
       </div>
@@ -122,6 +122,20 @@ export default {
     }
   },
   methods: {
+    // Splits a picture credit so only the words in imageCreditLinkText become the link.
+    // With no imageCreditLinkText the whole credit is the link; with no imageCreditLink there is no link.
+    creditParts(item) {
+      const text = item.imageCredit || ''
+      if (!item.imageCreditLink) return [{ text, link: false }]
+      const word = item.imageCreditLinkText
+      const at = word ? text.indexOf(word) : -1
+      if (at < 0) return [{ text, link: true }]
+      return [
+        { text: text.slice(0, at), link: false },
+        { text: word, link: true },
+        { text: text.slice(at + word.length), link: false }
+      ].filter(part => part.text)
+    },
     // Links to this site start with '/', so they stay in the same tab
     isInternal(link) {
       return typeof link === 'string' && link.startsWith('/')
