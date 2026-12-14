@@ -229,7 +229,7 @@ export default {
           year: 2025
         },
         {
-          title: "Cheng, L.J., Lee, J.G.J., Chern, C.W.J., Cheng, J.Y., Vasan Thakumar, A., Koh, G.C.H., Luo, N., & Ng, Q.X. (2025). Health-related quality of life among multiethnic public polyclinic users in Singapore and associated factors: A cross-sectional study.",
+          title: "Cheng, L.J., Lee, J.G.J., Chern, C.W.J., Cheng, J.Y., Vasan Thakumar, A., Luo, N., Koh, G.C.H., & Ng, Q.X. (2025). Health-related quality of life among multiethnic public polyclinic users in Singapore and associated factors: A cross-sectional study.",
           journal: "Quality of Life Research",
           doi: "https://doi.org/10.1007/s11136-025-04069-9",
           year: 2025
