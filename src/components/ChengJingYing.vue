@@ -131,9 +131,9 @@ export default {
         'Digital and technology-delivered psychosocial interventions'
       ],
       experience: [
-        { years: '2026–now', role: 'Research Assistant', place: 'Saw Swee Hock School of Public Health, National University of Singapore' },
+        { years: '2026–now', role: 'Research Assistant', place: 'Saw Swee Hock School of Public Health, National University of Singapore (PI: Associate Professor Luo Nan)' },
         { years: '2023–2026', role: 'Staff Nurse', place: 'Department of Geriatric Medicine (CAMIE and Geriatrics), Khoo Teck Puat Hospital, Singapore' },
-        { years: '2020–2021', role: 'Research Assistant', place: 'Alice Lee Centre for Nursing Studies, National University of Singapore' }
+        { years: '2020–2021', role: 'Research Assistant', place: 'Alice Lee Centre for Nursing Studies, National University of Singapore (PI: Associate Professor Lau Ying)' }
       ],
       education: [
         { years: '2026–now', degree: 'Master of Public Health (in progress)', place: 'Saw Swee Hock School of Public Health, National University of Singapore' },
