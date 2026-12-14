@@ -26,12 +26,30 @@
     <section v-for="group in groupedNews" :key="group.year" class="card">
       <h2 class="year-heading">{{ group.year }}</h2>
       <ul class="news-list">
-        <li v-for="item in group.items" :key="item.date + item.title" class="news-item">
-          <div class="news-meta">
-            <span class="tag">{{ item.type }}</span>
-            <span class="news-date">{{ item.dateLabel }}</span>
-          </div>
+        <li v-for="item in group.items" :key="item.date + item.title" class="news-item" :class="{ 'has-image': hasImage(item) }">
+          <button
+            v-if="hasImage(item)"
+            type="button"
+            class="news-thumb"
+            :aria-label="'Open picture full size: ' + (item.imageAlt || item.title)"
+            @click="openImage(item)"
+          >
+            <img
+              :src="item.image"
+              :alt="item.imageAlt || ''"
+              :style="{ objectPosition: item.imagePosition || 'center' }"
+              loading="lazy"
+              @error="markBroken(item.image)"
+            />
+            <span class="zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
+            </span>
+          </button>
           <div class="news-body">
+            <div class="news-meta">
+              <span class="tag">{{ item.type }}</span>
+              <span class="news-date">{{ item.dateLabel }}</span>
+            </div>
             <h3>{{ item.title }}</h3>
             <p>{{ item.text }}</p>
             <component
@@ -44,6 +62,17 @@
         </li>
       </ul>
     </section>
+
+    <!-- Full-size picture, opened from a thumbnail -->
+    <teleport to="body">
+      <div v-if="viewer" class="news-lightbox" role="dialog" aria-modal="true" :aria-label="viewer.imageAlt || viewer.title" @click.self="closeImage">
+        <button ref="closeBtn" type="button" class="lightbox-close" aria-label="Close picture" @click="closeImage">×</button>
+        <figure>
+          <img :src="viewer.image" :alt="viewer.imageAlt || ''" />
+          <figcaption>{{ viewer.title }}</figcaption>
+        </figure>
+      </div>
+    </teleport>
   </div>
 </template>
 
@@ -56,7 +85,11 @@ export default {
     return {
       // The list itself is in src/data/news.js, shared with the Home page
       newsItems,
-      selectedType: 'All'
+      selectedType: 'All',
+      // The item whose picture is open full size, if any
+      viewer: null,
+      // Pictures that failed to load are hidden instead of showing a broken image
+      broken: {}
     }
   },
   computed: {
@@ -90,10 +123,35 @@ export default {
     },
     linkAttrs(link) {
       return this.isInternal(link) ? { to: link } : { href: link, target: '_blank', rel: 'noopener' }
+    },
+    hasImage(item) {
+      return !!item.image && !this.broken[item.image]
+    },
+    markBroken(src) {
+      this.broken = { ...this.broken, [src]: true }
+    },
+    openImage(item) {
+      this.lastFocus = document.activeElement
+      this.viewer = item
+      document.body.style.overflow = 'hidden'
+      this.$nextTick(() => this.$refs.closeBtn && this.$refs.closeBtn.focus())
+    },
+    closeImage() {
+      this.viewer = null
+      document.body.style.overflow = ''
+      if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus()
+    },
+    onKey(e) {
+      if (e.key === 'Escape' && this.viewer) this.closeImage()
     }
   },
   mounted() {
     document.title = 'News | VALUE Lab'
+    window.addEventListener('keydown', this.onKey)
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.onKey)
+    document.body.style.overflow = ''
   }
 }
 </script>
@@ -192,10 +250,70 @@ h1 {
 
 .news-item {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 20px;
-  padding: 18px 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
   border-top: 1px solid #e6ebf1;
+}
+
+.news-item.has-image {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+/* ---------- Picture thumbnail ---------- */
+.news-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8eef5;
+  cursor: zoom-in;
+  align-self: start;
+}
+
+.news-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.news-thumb:hover img,
+.news-thumb:focus-visible img {
+  transform: scale(1.04);
+}
+
+.news-thumb:focus-visible {
+  outline: 3px solid var(--primary-orange, #ffb700);
+  outline-offset: 2px;
+}
+
+.zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.zoom svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--primary-blue, #154c79);
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
 
 .news-item:first-child {
@@ -205,10 +323,10 @@ h1 {
 
 .news-meta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding-top: 2px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .tag {
@@ -263,6 +381,63 @@ h1 {
   color: #4a5a6c;
 }
 
+/* ---------- Full-size picture ---------- */
+.news-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 24px;
+  background: rgba(10, 22, 38, 0.88);
+  cursor: zoom-out;
+}
+
+.news-lightbox figure {
+  margin: 0;
+  max-width: min(1400px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.news-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.news-lightbox figcaption {
+  color: #e8eef5;
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
   .card {
@@ -273,15 +448,10 @@ h1 {
     font-size: 1.75em;
   }
 
-  .news-item {
+  .news-item,
+  .news-item.has-image {
     grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .news-meta {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+    gap: 14px;
   }
 }
 </style>
