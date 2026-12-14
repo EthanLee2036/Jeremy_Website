@@ -47,7 +47,7 @@
           </div>
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
-          <p v-if="item.imageCredit" class="news-credit"><a v-if="item.imageCreditLink" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ item.imageCredit }}</a><template v-else>{{ item.imageCredit }}</template></p>
+          <p v-if="item.imageCredit" class="news-credit"><template v-for="(part, i) in creditParts(item)" :key="i"><a v-if="part.link" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></p>
         </li>
       </ul>
     </section>
@@ -405,6 +405,20 @@ export default {
     }
   },
   methods: {
+    // Splits a picture credit so only the words in imageCreditLinkText become the link.
+    // With no imageCreditLinkText the whole credit is the link; with no imageCreditLink there is no link.
+    creditParts(item) {
+      const text = item.imageCredit || ''
+      if (!item.imageCreditLink) return [{ text, link: false }]
+      const word = item.imageCreditLinkText
+      const at = word ? text.indexOf(word) : -1
+      if (at < 0) return [{ text, link: true }]
+      return [
+        { text: text.slice(0, at), link: false },
+        { text: word, link: true },
+        { text: text.slice(at + word.length), link: false }
+      ].filter(part => part.text)
+    },
     // Initialize EmailJS
     initializeEmailJS: function() {
       if (typeof emailjs !== 'undefined') {
