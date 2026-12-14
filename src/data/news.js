@@ -6,6 +6,10 @@
 //   type:      one of 'Publication', 'Grant', 'Talk', 'Award', 'Team'.
 //   link:      optional. A page on this site starts with '/' (e.g. '/team'); anything else opens in a new tab.
 //   linkLabel: optional text for the link, e.g. 'Read the paper'.
+//   image:     optional picture, e.g. '/img/news-my-picture.jpg' (upload it to public/img/).
+//              A landscape picture (3:2, like 1200 x 800) fits best. Clicking it opens it full size.
+//   imageAlt:  a short description of the picture, for screen readers.
+//   imagePosition: optional, which part of the picture to keep in the thumbnail, e.g. 'center top'.
 
 export default [
   {
@@ -13,7 +17,10 @@ export default [
     dateLabel: '1 December 2026',
     type: 'Team',
     title: 'Dr Cheng Ling Jie appointed Research Assistant Professor at NUS Nursing',
-    text: 'Dr Cheng has taken up a Research Assistant Professor post at the Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, following his NUS Overseas Postdoctoral Fellowship at the University of Oxford.'
+    text: 'Dr Cheng has taken up a Research Assistant Professor post at the Alice Lee Centre for Nursing Studies, Yong Loo Lin School of Medicine, National University of Singapore, following his NUS Overseas Postdoctoral Fellowship at the University of Oxford.',
+    image: '/img/CHENG-LING-JIE_NUS-OAM-9.jpg',
+    imageAlt: 'Dr Cheng Ling Jie (Jeremy)',
+    imagePosition: 'center 18%'
   },
   {
     date: '2026-12-11',
@@ -22,7 +29,9 @@ export default [
     title: 'New profile pages for the VALUE Lab team',
     text: 'Profiles of team members are now on the Team page, with their research, publications and presentations.',
     link: '/team',
-    linkLabel: 'Meet the team'
+    linkLabel: 'Meet the team',
+    image: '/img/news-team-profiles-2026.jpg',
+    imageAlt: 'Headshots of six VALUE Lab team members'
   },
   {
     date: '2026-12-14',
@@ -31,6 +40,8 @@ export default [
     title: 'EQ VAS meta-analysis accepted in The Patient',
     text: 'Our three-level meta-analysis of 115 population-based EQ VAS estimates from 54 countries, on how published mean EQ VAS varies between and within countries, has been accepted in The Patient - Patient-Centered Outcomes Research. The paper is based on Joshua Teoh\'s undergraduate honours thesis, which also won him the NUS Outstanding Undergraduate Researcher Prize 2026. Congratulations, Joshua!',
     link: '/publications',
-    linkLabel: 'See all publications'
+    linkLabel: 'See all publications',
+    image: '/img/news-joshua-ourp-2026.jpg',
+    imageAlt: 'Poster: Joshua Teoh Ee-An, recipient of the NUS Outstanding Undergraduate Researcher Prize, with his project on global variability in EQ VAS, supervised by Dr Jeremy Cheng'
   }
 ]
