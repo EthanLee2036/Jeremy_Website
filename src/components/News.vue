@@ -27,8 +27,8 @@
       <h2 class="year-heading">{{ group.year }}</h2>
       <ul class="news-list">
         <li v-for="item in group.items" :key="item.date + item.title" class="news-item" :class="{ 'has-image': hasImage(item) }">
+          <div v-if="hasImage(item)" class="news-figure">
           <button
-            v-if="hasImage(item)"
             type="button"
             class="news-thumb"
             :aria-label="'Open picture full size: ' + (item.imageAlt || item.title)"
@@ -45,6 +45,8 @@
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
             </span>
           </button>
+          <p v-if="item.imageCredit" class="credit"><a v-if="item.imageCreditLink" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ item.imageCredit }}</a><template v-else>{{ item.imageCredit }}</template></p>
+          </div>
           <div class="news-body">
             <div class="news-meta">
               <span class="tag">{{ item.type }}</span>
@@ -69,7 +71,10 @@
         <button ref="closeBtn" type="button" class="lightbox-close" aria-label="Close picture" @click="closeImage">×</button>
         <figure>
           <img :src="viewer.image" :alt="viewer.imageAlt || ''" />
-          <figcaption>{{ viewer.title }}</figcaption>
+          <figcaption>
+            {{ viewer.title }}
+            <span v-if="viewer.imageCredit" class="credit"><a v-if="viewer.imageCreditLink" :href="viewer.imageCreditLink" target="_blank" rel="noopener">{{ viewer.imageCredit }}</a><template v-else>{{ viewer.imageCredit }}</template></span>
+          </figcaption>
         </figure>
       </div>
     </teleport>
@@ -453,5 +458,28 @@ h1 {
     grid-template-columns: 1fr;
     gap: 14px;
   }
+}
+  /* ---------- Picture credit ---------- */
+.news-figure {
+  align-self: start;
+  min-width: 0;
+}
+
+.credit {
+  margin: 6px 2px 0;
+  font-size: 0.76em;
+  line-height: 1.4;
+  color: #6a7889;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.news-lightbox figcaption .credit {
+  display: block;
+  margin-top: 4px;
+  color: #b9c6d6;
 }
 </style>
