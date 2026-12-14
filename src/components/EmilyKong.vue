@@ -106,6 +106,11 @@ export default {
       ],
       experience: [
         {
+          years: 'Nov 2026–now',
+          role: 'Research Assistant',
+          place: 'Alice Lee Centre for Nursing Studies, National University of Singapore'
+        },
+        {
           years: '2025–2026',
           role: 'Project Head, Project Iris',
           place: 'Overseas Community Involvement Project, Makassar, Indonesia',
@@ -494,7 +499,7 @@ h2 + h3 {
 }
 
 .timeline .years {
-  flex: 0 0 88px;
+  flex: 0 0 106px;
   white-space: nowrap;
   font-size: 0.88em;
   font-weight: 700;
@@ -615,7 +620,7 @@ h2 + h3 {
   }
 
   .timeline .years {
-    flex-basis: 84px;
+    flex-basis: 106px;
   }
 }
 </style>
