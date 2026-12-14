@@ -174,7 +174,7 @@ export default {
       ],
       experience: [
         { years: '2024–present', role: 'Lecturer', place: 'School of Pharmacy, Faculty of Health and Medical Sciences, Taylor\'s University, Malaysia', promoted: true },
-        { years: '2022–2024', role: 'Research Fellow', place: 'Saw Swee Hock School of Public Health, National University of Singapore (SG Academies South-East Asia Fellowship)' },
+        { years: '2022–2024', role: 'Research Fellow', place: 'Saw Swee Hock School of Public Health, National University of Singapore (PI: Associate Professor Luo Nan; SG Academies South-East Asia Fellowship)' },
         { years: '2021–2022', role: 'Part-time Researcher', place: 'Discipline of Social and Administrative Pharmacy, Universiti Sains Malaysia' },
         { years: '2020–2021', role: 'Post-doctoral Bridging Grant Recipient', place: 'EuroQol Research Foundation' },
         { years: '2019–2020', role: 'Research Assistant', place: 'Discipline of Social and Administrative Pharmacy, Universiti Sains Malaysia' }
