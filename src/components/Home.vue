@@ -47,6 +47,7 @@
           </div>
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
+          <p v-if="item.imageCredit" class="news-credit"><a v-if="item.imageCreditLink" :href="item.imageCreditLink" target="_blank" rel="noopener">{{ item.imageCredit }}</a><template v-else>{{ item.imageCredit }}</template></p>
         </li>
       </ul>
     </section>
@@ -1974,5 +1975,17 @@ export default {
   --text-dark: #2c3e50;
   --text-medium: #576574;
   --background-light: #f8f9fa;
+}
+  /* ---------- Picture credit on news tiles ---------- */
+.news-tiles p.news-credit {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.76em;
+  color: #6a7889;
+}
+
+.news-credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 </style>
