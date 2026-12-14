@@ -107,8 +107,8 @@ export default {
       experience: [
         {
           years: 'Nov 2026–now',
-          role: 'Research Assistant (PI: Research Assistant Professor Cheng Ling Jie)',
-          place: 'Alice Lee Centre for Nursing Studies, National University of Singapore'
+          role: 'Research Assistant',
+          place: 'Alice Lee Centre for Nursing Studies, National University of Singapore (PI: Research Assistant Professor Cheng Ling Jie)'
         },
         {
           years: '2025–2026',
