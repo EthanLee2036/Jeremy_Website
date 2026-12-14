@@ -168,7 +168,7 @@ export default {
         }
       ],
       experience: [
-        { years: '2026–now', role: 'Research Assistant', place: 'Alice Lee Centre for Nursing Studies, National University of Singapore' },
+        { years: '2026–now', role: 'Research Assistant', place: 'Alice Lee Centre for Nursing Studies, National University of Singapore (PI: Professor Wang Wenru)' },
         { years: '2025–2026', role: 'Freelance Researcher', place: 'Remote consultancy for a UK-based healthcare research consultancy firm' },
         { years: '2021–2025', role: 'Clinical Nursing Intern', place: 'SingHealth and National Healthcare Group hospitals' },
         { years: '2019–2021', role: 'Emergency Medical Technician', place: 'Republic of Singapore Air Force (RSAF)' }
