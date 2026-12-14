@@ -23,5 +23,14 @@ export default [
     text: 'Profiles of team members are now on the Team page, with their research, publications and presentations.',
     link: '/team',
     linkLabel: 'Meet the team'
+  },
+  {
+    date: '2026-12-14',
+    dateLabel: '14 December 2026',
+    type: 'Publication',
+    title: 'EQ VAS meta-analysis accepted in The Patient',
+    text: 'Our three-level meta-analysis of 115 population-based EQ VAS estimates from 54 countries, on how published mean EQ VAS varies between and within countries, has been accepted in The Patient - Patient-Centered Outcomes Research. The paper is based on Joshua Teoh\'s undergraduate honours thesis, which also won him the NUS Outstanding Undergraduate Researcher Prize 2026. Congratulations, Joshua!',
+    link: '/publications',
+    linkLabel: 'See all publications'
   }
 ]
