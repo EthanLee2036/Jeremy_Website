@@ -141,7 +141,7 @@ export default {
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/cchernwj/' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?hl=en&user=DwHkLs8AAAAJ' }
       ],
-      bio: 'Calvin is a Research Assistant and an incoming PhD student at the Alice Lee Centre for Nursing Studies, National University of Singapore. He is trained as a healthcare researcher, registered nurse and emergency medical technician, and is an award-winning designer. His research focuses on patient-reported outcome measures, cardiovascular health, chronic diseases and mHealth. For his PhD, Calvin manages HEALDI, a multimillion-dollar randomised controlled trial embedded within Project RESET, under the supervision of Professor Wang Wenru.',
+      bio: 'Calvin is a Research Assistant at the Alice Lee Centre for Nursing Studies, National University of Singapore. He is trained as a healthcare researcher, registered nurse and emergency medical technician, and is an award-winning designer. His research focuses on patient-reported outcome measures, cardiovascular health, chronic diseases and mHealth. Working with Professor Wang Wenru, he manages HEALDI, a multimillion-dollar randomised controlled trial embedded within Project RESET.',
       interests: [
         'Systematic reviews, umbrella reviews and meta-analyses',
         'Patient-reported outcome measures',
