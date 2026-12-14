@@ -151,7 +151,7 @@ export default {
           doi: 'https://doi.org/10.1016/j.ijnurstu.2025.105213'
         },
         {
-          authors: 'Cheng, L. J., Lee, J. G. J., Chern, C. W. J., Cheng, J. Y., Vasan Thakumar, A., Koh, G. C. H., Luo, N., & Ng, Q. X.',
+          authors: 'Cheng, L. J., Lee, J. G. J., Chern, C. W. J., Cheng, J. Y., Vasan Thakumar, A., Luo, N., Koh, G. C. H., & Ng, Q. X.',
           year: '2025',
           title: 'Health-related quality of life among multiethnic public polyclinic users in Singapore and associated factors: A cross-sectional study',
           journal: 'Quality of Life Research',
