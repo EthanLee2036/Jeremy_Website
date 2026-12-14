@@ -37,7 +37,10 @@
         <router-link to="/news" class="all-news">All news</router-link>
       </div>
       <ul class="news-tiles" :style="{ '--news-cols': latestNews.length }">
-        <li v-for="item in latestNews" :key="item.date + item.title">
+        <li v-for="item in latestNews" :key="item.date + item.title" :class="{ 'has-image': item.image && !brokenNews[item.image] }">
+          <router-link v-if="item.image && !brokenNews[item.image]" to="/news" class="news-tile-image" :aria-label="'Read in News: ' + item.title">
+            <img :src="item.image" :alt="item.imageAlt || ''" :style="{ objectPosition: item.imagePosition || 'center' }" loading="lazy" @error="brokenNews = { ...brokenNews, [item.image]: true }" />
+          </router-link>
           <div class="news-meta">
             <span class="news-tag">{{ item.type }}</span>
             <span class="news-date">{{ item.dateLabel }}</span>
@@ -315,6 +318,8 @@ export default {
     return {
       // News list shared with the News page (src/data/news.js)
       newsItems,
+      // News pictures that failed to load are hidden
+      brokenNews: {},
       profiles: [
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
         { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
@@ -1107,6 +1112,29 @@ export default {
   padding: 18px 20px;
   border-radius: 12px;
   background: #f1f4f8;
+  overflow: hidden;
+}
+
+/* Picture at the top of a news tile, if the item has one */
+.news-tile-image {
+  display: block;
+  margin: -18px -20px 16px;
+  aspect-ratio: 3 / 2;
+  background: #e2e9f1;
+  overflow: hidden;
+}
+
+.news-tile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.news-tile-image:hover img,
+.news-tile-image:focus-visible img {
+  transform: scale(1.04);
 }
 
 .news-meta {
