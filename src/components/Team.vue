@@ -143,7 +143,7 @@ export default {
           {
             title: 'Research Assistants and Interns',
             members: [
-              { name: 'Emily Kong Yang Woon', detail: 'BSN student, NUS Nursing' }
+              { name: 'Emily Kong Yang Woon', link: '/team/emily-kong', detail: 'BSN student, NUS Nursing' }
             ]
           },
           {
