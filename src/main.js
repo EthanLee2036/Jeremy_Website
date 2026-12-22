@@ -19,6 +19,7 @@ import ZhangXin from './components/ZhangXin.vue'
 import EmilyKong from './components/EmilyKong.vue'
 import CalvinChern from './components/CalvinChern.vue'
 import ChenLeAnn from './components/ChenLeAnn.vue'
+import ZhaoQian from './components/ZhaoQian.vue'
 import News from './components/News.vue'
 import Contact from './components/Contact.vue'
 
@@ -38,6 +39,7 @@ const routes = [
   { path: '/team/emily-kong', component: EmilyKong },
   { path: '/team/calvin-chern', component: CalvinChern },
   { path: '/team/chen-le-ann', component: ChenLeAnn },
+  { path: '/team/zhao-qian', component: ZhaoQian },
   { path: '/team', component: Team },
   { path: '/news', component: News },
   { path: '/contact', component: Contact }
