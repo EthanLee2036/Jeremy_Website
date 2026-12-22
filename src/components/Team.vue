@@ -172,7 +172,7 @@ export default {
               { name: 'Lim Jae Young', level: 'MSc', detail: 'MSc student, NUS Nursing' },
               { name: 'Grace Helena Firmansyah Putri', level: 'PhD', detail: 'PhD student, NUS Public Health' },
               { name: 'Tarcisus Ho Jian Hui', level: 'PhD', detail: 'PhD student, NUS Public Health' },
-              { name: 'Zhao Qian', level: 'PhD', detail: 'PhD student, NUS Nursing' }
+              { name: 'Zhao Qian', level: 'PhD', link: '/team/zhao-qian', detail: 'PhD student, NUS Nursing' }
             ]
           }
         ]
