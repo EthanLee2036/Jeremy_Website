@@ -141,7 +141,7 @@ export default {
         { label: 'LinkedIn', url: '' },
         { label: 'Google Scholar', url: '' }
       ],
-      bio: 'Tarcisus is a Research Assistant at the Saw Swee Hock School of Public Health, National University of Singapore, where he begins his PhD in Public Health in January 2027. His EuroQol-funded doctoral research will look at embedding the EQ-5D into Singapore’s appropriate and value-based care, supervised by Associate Professor Luo Nan, Professor Nick Bansback and Dr Jeremy Cheng. Trained as a nurse, he has worked in public health programme implementation and evaluation, and in paediatric intensive care, in Singapore and Australia. His experience spans quantitative evidence synthesis, health services research and programme evaluation.',
+      bio: 'Tarcisus is a Research Assistant at the Saw Swee Hock School of Public Health, National University of Singapore, where he begins his PhD in Public Health in January 2027. His EuroQol-funded doctoral research will look at embedding the EQ-5D into Singapore’s appropriate and value-based care, supervised by Associate Professor Luo Nan, Professor Nick Bansback and Research Assistant Professor Cheng Ling Jie. Trained as a nurse, he has worked in public health programme implementation and evaluation, and in paediatric intensive care, in Singapore and Australia. His experience spans quantitative evidence synthesis, health services research and programme evaluation.',
       interests: [
         'EQ-5D in appropriate and value-based care',
         'Patient-reported outcomes and healthcare quality',
@@ -154,7 +154,7 @@ export default {
         details: [
           { label: 'Start', value: 'January 2027' },
           { label: 'School', value: 'Saw Swee Hock School of Public Health, National University of Singapore' },
-          { label: 'Supervisors', value: 'Associate Professor Luo Nan, Professor Nick Bansback and Dr Jeremy Cheng' },
+          { label: 'Supervisors', value: 'Associate Professor Luo Nan, Professor Nick Bansback and Research Assistant Professor Cheng Ling Jie' },
           { label: 'Funding', value: 'EuroQol' }
         ]
       },
