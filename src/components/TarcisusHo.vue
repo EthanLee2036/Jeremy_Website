@@ -152,7 +152,7 @@ export default {
       phd: {
         title: 'Embedding EQ-5D into Singapore’s Appropriate and Value-Based Care',
         details: [
-          { label: 'Start', value: 'January 2027' },
+          { label: 'Candidature', value: 'January 2027 – December 2031 (expected)' },
           { label: 'School', value: 'Saw Swee Hock School of Public Health, National University of Singapore' },
           { label: 'Supervisors', value: 'Associate Professor Luo Nan, Professor Nick Bansback and Research Assistant Professor Cheng Ling Jie' },
           { label: 'Funding', value: 'EuroQol' }
@@ -184,7 +184,7 @@ export default {
           years: 'From 2027',
           degree: 'Doctor of Philosophy in Public Health',
           place: 'Saw Swee Hock School of Public Health, National University of Singapore',
-          note: 'Starting January 2027.'
+          note: 'January 2027 to December 2031 (expected).'
         },
         {
           years: '2024–2025',
