@@ -26,7 +26,7 @@
     <section v-for="group in groupedNews" :key="group.year" class="card">
       <h2 class="year-heading">{{ group.year }}</h2>
       <ul class="news-list">
-        <li v-for="item in group.items" :key="item.date + item.title" class="news-item" :class="{ 'has-image': hasImage(item) }">
+        <li v-for="item in group.items" :key="item.date + item.title" :id="itemId(item)" class="news-item" :class="{ 'has-image': hasImage(item), 'is-target': target === itemId(item) }">
           <div v-if="hasImage(item)" class="news-figure">
           <button
             type="button"
@@ -60,6 +60,16 @@
               v-bind="linkAttrs(item.link)"
               class="news-link"
             >{{ item.linkLabel || 'Read more' }}</component>
+            <div class="share">
+              <span class="share-label">Share</span>
+              <button v-if="nativeShare" type="button" class="share-btn" @click="shareNative(item)">Share…</button>
+              <template v-else>
+                <a class="share-btn" :href="linkedinUrl(item)" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="share-btn" :href="whatsappUrl(item)" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-btn" :href="emailUrl(item)">Email</a>
+              </template>
+              <button type="button" class="share-btn" @click="copyLink(item)">{{ copied === itemId(item) ? 'Link copied' : 'Copy link' }}</button>
+            </div>
           </div>
         </li>
       </ul>
@@ -94,7 +104,12 @@ export default {
       // The item whose picture is open full size, if any
       viewer: null,
       // Pictures that failed to load are hidden instead of showing a broken image
-      broken: {}
+      broken: {},
+      // Sharing: the item opened from a shared link, the item whose link was just copied,
+      // and whether to show the phone's own share menu
+      target: '',
+      copied: '',
+      nativeShare: false
     }
   },
   computed: {
@@ -122,6 +137,60 @@ export default {
     }
   },
   methods: {
+    // Each news item's own address, e.g. /news#2026-12-27-value-lab-year-end-retreat
+    itemId(item) {
+      return item.date + '-' + item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    },
+    itemUrl(item) {
+      return window.location.origin + '/news#' + this.itemId(item)
+    },
+    linkedinUrl(item) {
+      return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(this.itemUrl(item))
+    },
+    whatsappUrl(item) {
+      return 'https://wa.me/?text=' + encodeURIComponent(item.title + ' ' + this.itemUrl(item))
+    },
+    emailUrl(item) {
+      return 'mailto:?subject=' + encodeURIComponent(item.title + ' | VALUE Lab') + '&body=' + encodeURIComponent(item.text + '\n\n' + this.itemUrl(item))
+    },
+    // On phones: the phone's own share menu (WhatsApp, WeChat, Telegram and so on)
+    shareNative(item) {
+      navigator.share({ title: item.title, text: item.title, url: this.itemUrl(item) }).catch(() => {})
+    },
+    copyLink(item) {
+      const url = this.itemUrl(item)
+      const done = () => {
+        this.copied = this.itemId(item)
+        clearTimeout(this.copyTimer)
+        this.copyTimer = setTimeout(() => { this.copied = '' }, 2000)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => this.copyFallback(url, done))
+      } else {
+        this.copyFallback(url, done)
+      }
+    },
+    copyFallback(url, done) {
+      const box = document.createElement('textarea')
+      box.value = url
+      box.setAttribute('readonly', '')
+      box.style.position = 'fixed'
+      box.style.opacity = '0'
+      document.body.appendChild(box)
+      box.select()
+      try { if (document.execCommand('copy')) done() } catch (e) { /* copying is not available here */ }
+      document.body.removeChild(box)
+    },
+    // Opened from a shared link: scroll to that item and highlight it for a moment
+    showTarget() {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      const el = id && document.getElementById(id)
+      if (!el) return
+      el.scrollIntoView({ block: 'center' })
+      this.target = id
+      clearTimeout(this.targetTimer)
+      this.targetTimer = setTimeout(() => { this.target = '' }, 2500)
+    },
     // Splits a picture credit so only the words in imageCreditLinkText become the link.
     // With no imageCreditLinkText the whole credit is the link; with no imageCreditLink there is no link.
     creditParts(item) {
@@ -167,10 +236,14 @@ export default {
   mounted() {
     document.title = 'News | VALUE Lab'
     window.addEventListener('keydown', this.onKey)
+    this.nativeShare = !!navigator.share && window.matchMedia('(pointer: coarse)').matches
+    setTimeout(this.showTarget, 200)
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.onKey)
     document.body.style.overflow = ''
+    clearTimeout(this.copyTimer)
+    clearTimeout(this.targetTimer)
   }
 }
 </script>
@@ -495,5 +568,56 @@ h1 {
   display: block;
   margin-top: 4px;
   color: #b9c6d6;
+}
+
+/* ---------- Sharing ---------- */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.share-label {
+  margin-right: 2px;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #5f6d7e;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #d6dee8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #154c79;
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-btn:hover,
+.share-btn:focus-visible {
+  border-color: #154c79;
+  background: #f1f5fa;
+}
+
+@media (pointer: coarse) {
+  .share-btn {
+    min-height: 40px;
+    padding: 0 16px;
+  }
+}
+
+.news-item.is-target {
+  background: #fff6e0;
+  box-shadow: 0 0 0 12px #fff6e0;
+  border-radius: 6px;
 }
 </style>
