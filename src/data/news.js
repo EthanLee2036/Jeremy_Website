@@ -46,5 +46,17 @@ export default [
     imageCredit: 'Image adapted from a post by NUS Nursing',
     imageCreditLink: 'https://www.linkedin.com/posts/nusnursing_nusnursing-shapethefuture-studentresearch-activity-7487793981112655872-jlZb?utm_source=share&utm_medium=member_desktop&rcm=ACoAACKUFP0Bj44R486ZZTDFzW3GSvQaYLjHWiI',
     imageCreditLinkText: 'post'
+  },
+  {
+    date: '2026-12-27',
+    dateLabel: '27 December 2026',
+    type: 'Team',
+    title: 'VALUE Lab year-end retreat',
+    text: 'We wrapped up 2026 with our year-end retreat. Thank you to everyone who joined us, and to all our members, students and collaborators who could not make it, for everything you have contributed to VALUE Lab over the years. We hope you had a merry Christmas, and we wish you all a healthy and fulfilling New Year!',
+    link: '/team',
+    linkLabel: 'Meet the team',
+    image: '/img/news-retreat-2026.jpg',
+    imageAlt: 'VALUE Lab members smiling around a table of food at the year-end retreat',
+    imagePosition: 'center 42%'
   }
 ]
