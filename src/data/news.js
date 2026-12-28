@@ -2,6 +2,7 @@
 //
 // To add news, copy one block and put it anywhere in the list. Items are sorted by date automatically, newest first.
 //   date:      'YYYY-MM-DD' for sorting. If you only know the month, use the 1st (e.g. '2027-01-01').
+//              An item with a future date stays hidden until that day (Singapore time), then appears by itself.
 //   dateLabel: what visitors see, e.g. '1 December 2026' or 'January 2027'.
 //   type:      one of 'Publication', 'Grant', 'Talk', 'Award', 'Team'.
 //   link:      optional. A page on this site starts with '/' (e.g. '/team'); anything else opens in a new tab.
@@ -11,7 +12,7 @@
 //   imageAlt:  a short description of the picture, for screen readers.
 //   imagePosition: optional, which part of the picture to keep in the thumbnail, e.g. 'center top'.
 
-export default [
+const allNews = [
   {
     date: '2026-12-01',
     dateLabel: '1 December 2026',
@@ -58,5 +59,20 @@ export default [
     image: '/img/news-retreat-2026.jpg',
     imageAlt: 'VALUE Lab members smiling around a table of food at the year-end retreat',
     imagePosition: 'center 42%'
+  },
+  {
+    date: '2027-01-01',
+    dateLabel: '1 January 2027',
+    type: 'Team',
+    title: 'Dr Annushiah Vasan Thakumar promoted to Senior Lecturer',
+    text: 'Congratulations to Dr Annushiah Vasan Thakumar, our Health Preference and HEOR Specialist, on her promotion to Senior Lecturer at the School of Pharmacy, Faculty of Health and Medical Sciences, Taylor\'s University, Malaysia, from January 2027.',
+    link: '/team/annushiah-vasan-thakumar',
+    linkLabel: 'View her profile',
+    image: '/img/news-annushiah-senior-lecturer-2027.jpg',
+    imageAlt: 'Congratulations card for Dr Annushiah Vasan Thakumar on her promotion to Senior Lecturer at Taylor\'s University'
   }
 ]
+
+// News dated in the future stays hidden until that day (Singapore time)
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore' }).format(new Date())
+export default allNews.filter(item => item.date <= today)
