@@ -64,6 +64,15 @@ const allNews = [
     date: '2027-01-01',
     dateLabel: '1 January 2027',
     type: 'Team',
+    title: 'Happy New Year from VALUE Lab',
+    text: 'Happy New Year from everyone at VALUE Lab! We wish you good health, happiness and success in 2027, and we look forward to another year of research with our team, students, collaborators and partners.',
+    image: '/img/news-happy-new-year-2027.jpg',
+    imageAlt: 'Happy New Year 2027 card from VALUE Lab, with fireworks rising from the heartbeat line in the lab logo'
+  },
+  {
+    date: '2027-01-01',
+    dateLabel: '1 January 2027',
+    type: 'Team',
     title: 'Dr Annushiah Vasan Thakumar promoted to Senior Lecturer',
     text: 'Congratulations to Dr Annushiah Vasan Thakumar, our Health Preference and HEOR Specialist, on her promotion to Senior Lecturer at the School of Pharmacy, Faculty of Health and Medical Sciences, Taylor\'s University, Malaysia, from January 2027.',
     link: '/team/annushiah-vasan-thakumar',
