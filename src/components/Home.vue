@@ -107,211 +107,109 @@
         <div class="newsletter-box">
           <h3>Stay updated with Dr Cheng's research</h3>
           <p>Subscribe to receive notifications about new publications, research opportunities, and collaboration invites.</p>
-          <div class="newsletter-form">
+          <form v-if="subscriptionStatus !== 'success'" class="newsletter-form" @submit.prevent="subscribeNewsletter">
             <input
-              v-model="newsletterEmail"
+              v-model.trim="newsletterEmail"
               type="email"
+              name="email"
               placeholder="Enter your email address"
               aria-label="Email address"
+              autocomplete="email"
               class="newsletter-input"
-              @keyup.enter="subscribeNewsletter"
+              required
             >
-            <button
-              @click="subscribeNewsletter"
-              class="newsletter-btn"
-              :disabled="!newsletterEmail.trim() || isSubscribing"
-            >
-              <span v-if="isSubscribing">Subscribing...</span>
-              <span v-else>Subscribe</span>
+            <input v-model="trap" type="text" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="newsletter-btn" :disabled="isSubscribing">
+              {{ isSubscribing ? 'Subscribing...' : 'Subscribe' }}
             </button>
-          </div>
-          <div v-if="subscriptionMessage" class="subscription-message" :class="subscriptionStatus">
+          </form>
+          <div v-if="subscriptionMessage" class="subscription-message" :class="subscriptionStatus" role="status">
             {{ subscriptionMessage }}
           </div>
+          <p v-if="subscriptionStatus !== 'success'" class="privacy-note">We only use your email to send VALUE Lab updates. You can ask us to remove it at any time.</p>
         </div>
       </div>
     </section>
-    <!-- Chat Widget -->
-    <div v-if="showChatWidget" class="chat-widget-overlay" @click="closeChatWidget">
-      <div class="chat-widget" @click.stop>
+    <!-- Message box: sends a real message to the lab -->
+    <div v-if="showMessageBox" class="chat-widget-overlay" @click.self="closeMessageBox">
+      <div ref="messageBox" class="chat-widget" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="message-box-title">
         <div class="chat-header">
           <div class="chat-header-info">
             <div class="chat-avatar">
-              <img src="/img/CHENG-LING-JIE_NUS-OAM-9.jpg" alt="Dr Cheng">
+              <img src="/img/CHENG-LING-JIE_NUS-OAM-9.jpg" alt="">
             </div>
             <div class="chat-header-text">
-              <h3>Dr Cheng Ling Jie</h3>
-              <span class="chat-status">{{ isOnline ? 'Online' : 'Leave a message' }}</span>
+              <h3 id="message-box-title">Message VALUE Lab</h3>
+              <span class="chat-status">We reply by email</span>
             </div>
           </div>
-          <div class="chat-header-actions">
-            <button @click="showAdminPanel" class="mode-toggle" title="Admin Panel (Dr Cheng only)" style="opacity: 0.3;">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM19 7V6C19 3.8 17.2 2 15 2H9C6.8 2 5 3.8 5 6V7H3V9H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V9H21V7H19ZM17 19H7V9H17V19Z"/>
-              </svg>
-            </button>
-            <button @click="toggleMode" class="mode-toggle" :title="currentMode === 'chat' ? 'Switch to Message' : 'Switch to Chat'">
-              <svg v-if="currentMode === 'chat'" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-              <svg v-else viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-              </svg>
-            </button>
-            <button @click="closeChatWidget" class="close-btn">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Chat Mode -->
-        <div v-if="currentMode === 'chat'" class="chat-content">
-          <!-- Visitor Information Collection -->
-          <div v-if="showContactInfo" class="visitor-info-form">
-            <div class="form-header">
-              <h4>It sounds like you're really interested in Dr Cheng's work! 🎓</h4>
-              <p>Would you mind sharing your contact info? That way Dr Cheng can follow up with you directly about potential collaboration or opportunities:</p>
-            </div>
-            <div class="form-row">
-              <input 
-                v-model="visitorInfo.name" 
-                placeholder="Your name" 
-                class="visitor-input"
-                type="text"
-              >
-              <input 
-                v-model="visitorInfo.email" 
-                placeholder="Your email" 
-                type="email"
-                class="visitor-input"
-              >
-            </div>
-            <div class="form-actions">
-              <button @click="collectVisitorInfo" class="collect-btn" :disabled="!visitorInfo.name.trim() || !visitorInfo.email.trim()">
-                Continue Our Chat
-              </button>
-              <button @click="skipContactInfo" class="skip-btn">Maybe later</button>
-            </div>
-          </div>
-
-          <div class="chat-messages" ref="chatMessages">
-            <div v-for="message in messages" :key="message.id" class="message" :class="{ 'user': message.sender === 'user', 'assistant': message.sender === 'assistant' }">
-              <div class="message-content">
-                <p>{{ message.text }}</p>
-                <span class="message-time">{{ message.time }}</span>
-              </div>
-            </div>
-            <div v-if="isTyping" class="message assistant">
-              <div class="message-content">
-                <div class="typing-indicator">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="chat-input-area">
-            <!-- Action Buttons -->
-            <div class="chat-actions" v-if="messages.length > 4 && !showContactInfo">
-              <button @click="requestHumanChat" class="action-btn human-btn">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V9Z"/>
-                </svg>
-                Connect with Dr Cheng
-              </button>
-              <button @click="sendChatHistory" class="action-btn email-btn" v-if="visitorInfo.collected">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-                Email this chat
-              </button>
-            </div>
-            
-            <div class="chat-input-container">
-              <input 
-                v-model="currentMessage" 
-                @keyup.enter="sendMessage"
-                @input="handleInput"
-                placeholder="Type your message..." 
-                class="chat-input"
-                :disabled="isTyping"
-                ref="chatInput"
-              >
-              <button @click="sendMessage" class="send-btn" :disabled="!currentMessage.trim() || isTyping">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Message Mode -->
-        <div v-else class="message-form">
-          <div class="form-group">
-            <label for="name">Name *</label>
-            <input 
-              v-model="messageForm.name" 
-              type="text" 
-              id="name" 
-              placeholder="Your full name"
-              required
-            >
-          </div>
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input 
-              v-model="messageForm.email" 
-              type="email" 
-              id="email" 
-              placeholder="your.email@example.com"
-              required
-            >
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject *</label>
-            <input 
-              v-model="messageForm.subject" 
-              type="text" 
-              id="subject" 
-              placeholder="Research collaboration, academic inquiry, etc."
-              required
-            >
-          </div>
-          <div class="form-group">
-            <label for="message">Message *</label>
-            <textarea 
-              v-model="messageForm.message" 
-              id="message" 
-              rows="4" 
-              placeholder="Please describe your inquiry in detail..."
-              required
-            ></textarea>
-          </div>
-          <button @click="sendFormMessage" class="submit-btn" :disabled="!isFormValid || isSubmitting">
-            <span v-if="isSubmitting">Sending...</span>
-            <span v-else>Send Message</span>
+          <button type="button" class="close-btn" aria-label="Close message box" @click="closeMessageBox">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
           </button>
         </div>
+
+        <!-- After sending -->
+        <div v-if="messageStatus === 'success'" class="message-sent" role="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+          <h4>Message sent</h4>
+          <p>Thank you, {{ sentTo.name }}. We will reply to <strong>{{ sentTo.email }}</strong>.</p>
+          <button type="button" class="submit-btn" @click="closeMessageBox">Close</button>
+        </div>
+
+        <!-- Message form -->
+        <form v-else class="message-form" @submit.prevent="sendMessage">
+          <p class="message-intro">Hello! Ask us about our research, working together or joining the lab.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="msg-name">Name</label>
+              <input id="msg-name" ref="firstField" v-model.trim="messageForm.name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="msg-email">Email</label>
+              <input id="msg-email" v-model.trim="messageForm.email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="msg-topic">Topic</label>
+            <select id="msg-topic" v-model="messageForm.topic" required>
+              <option value="" disabled>Choose a topic</option>
+              <option v-for="topic in topics" :key="topic">{{ topic }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="msg-text">Message</label>
+            <textarea id="msg-text" v-model.trim="messageForm.message" rows="4" required></textarea>
+          </div>
+          <input v-model="trap" type="text" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p v-if="messageStatus === 'error'" class="message-error" role="alert">
+            Sorry, your message could not be sent. Please try again, or email <a href="mailto:cheng.lingjie@nus.edu.sg">cheng.lingjie@nus.edu.sg</a>.
+          </p>
+          <button type="submit" class="submit-btn" :disabled="isSending">
+            {{ isSending ? 'Sending...' : 'Send message' }}
+          </button>
+        </form>
       </div>
     </div>
 
-    <!-- Floating Chat Button -->
-    <button v-if="!showChatWidget" @click="toggleChatWidget" class="floating-chat-btn">
-      <svg viewBox="0 0 24 24" fill="currentColor">
+    <!-- Floating message button -->
+    <button v-if="!showMessageBox" ref="openButton" type="button" class="floating-chat-btn" aria-label="Message us" @click="openMessageBox">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
       </svg>
-      <div class="chat-notification" v-if="hasNewMessage">1</div>
+      <span class="btn-label">Message us</span>
     </button>
   </div>
 </template>
 
 <script>
-// Include EmailJS SDK: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js
 import newsItems from '../data/news.js'
+
+// Where subscriptions and messages are sent (Formspree, as on the Contact page).
+// To keep them in separate lists, make a new form for each at formspree.io and paste its address here.
+const SUBSCRIBE_FORM = 'https://formspree.io/f/mwpbjqvo'
+const MESSAGE_FORM = 'https://formspree.io/f/mwpbjqvo'
 
 export default {
   name: 'Home',
@@ -329,79 +227,29 @@ export default {
         { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
         { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
       ],
-      showChatWidget: false,
-      currentMode: 'chat',
-      isOnline: true,
-      isTyping: false,
-      isSubmitting: false,
-      hasNewMessage: false,
-      currentMessage: '',
-      showContactInfo: false,
 
-      // Profile links shown under the introduction
-      profileLinks: [
-        { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=IjgLMBkAAAAJ&hl=en' },
-        { label: 'ORCID', url: 'https://orcid.org/0000-0002-5338-578X' },
-        { label: 'NUS profile', url: 'https://medicine.nus.edu.sg/nursing/our-people/our-faculty/assistant-professors/cheng-ling-jie/' },
-        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chenglingjie/' },
-        { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ling-Jie-Cheng' },
-        { label: 'X (Twitter)', url: 'https://twitter.com/JeremyChengLJ' }
-      ],
-      
-      // Newsletter subscription
+      // Email subscription
       newsletterEmail: '',
       isSubscribing: false,
       subscriptionMessage: '',
       subscriptionStatus: '', // 'success' or 'error'
-      
-      visitorInfo: {
-        name: '',
-        email: '',
-        collected: false
-      },
-      messages: [
-        {
-          id: 1,
-          sender: 'assistant',
-          text: 'Hi there! 👋 I\'m Dr Cheng\'s AI assistant. I\'m here to help you learn about his research in health economics and connect you with opportunities for collaboration. What brings you to his website today?',
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ],
-      messageForm: {
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      },
-      messageIdCounter: 2,
-      chatHistory: [],
-      
-      // Email configuration
-      emailConfig: {
-        serviceID: 'service_xxxxxxx', // Replace with your EmailJS service ID
-        templateID: 'template_xxxxxxx', // Replace with your EmailJS template ID
-        userID: 'your_user_id', // Replace with your EmailJS user ID
-        
-        // Template IDs for different email types
-        templates: {
-          newsletter: 'template_newsletter', // For newsletter subscriptions
-          chatNotification: 'template_chat_notify', // For chat notifications
-          formMessage: 'template_form_message', // For form messages
-          chatHistory: 'template_chat_history' // For chat history emails
-        }
-      }
+
+      // Message box
+      showMessageBox: false,
+      topics: ['Research collaboration', 'Studying or working with the lab', 'Our publications', 'Something else'],
+      messageForm: { name: '', email: '', topic: '', message: '' },
+      isSending: false,
+      messageStatus: '', // 'success' or 'error'
+      sentTo: { name: '', email: '' },
+
+      // Hidden field that only spam bots fill in; Formspree ignores anything sent with it
+      trap: ''
     };
   },
   computed: {
     // The three newest items for the Latest news card
     latestNews: function() {
       return [...this.newsItems].sort(function(a, b) { return b.date.localeCompare(a.date) }).slice(0, 3);
-    },
-    isFormValid: function() {
-      return this.messageForm.name.trim() && 
-             this.messageForm.email.trim() && 
-             this.messageForm.subject.trim() && 
-             this.messageForm.message.trim();
     }
   },
   methods: {
@@ -419,469 +267,91 @@ export default {
         { text: text.slice(at + word.length), link: false }
       ].filter(part => part.text)
     },
-    // Initialize EmailJS
-    initializeEmailJS: function() {
-      if (typeof emailjs !== 'undefined') {
-        emailjs.init(this.emailConfig.userID);
-      } else {
-        console.warn('EmailJS not loaded. Email functionality will be limited.');
-      }
-    },
-    
-    // Newsletter subscription
-    subscribeNewsletter: function() {
-      var self = this;
-      
-      if (!this.newsletterEmail.trim()) return;
-      
-      this.isSubscribing = true;
-      this.subscriptionMessage = '';
-      
-      var templateParams = {
-        subscriber_email: this.newsletterEmail,
-        subscriber_name: 'Website Visitor',
-        subscription_date: new Date().toLocaleDateString(),
-        dr_cheng_email: 'ethanlee2036@gmail.com' // Dr. Cheng's email
-      };
-      
-      // Send notification to Dr. Cheng
-      this.sendEmail(this.emailConfig.templates.newsletter, templateParams)
-        .then(function(response) {
-          console.log('Newsletter subscription successful:', response);
-          self.subscriptionMessage = 'Successfully subscribed! You will receive updates about Dr. Cheng\'s research.';
-          self.subscriptionStatus = 'success';
-          self.newsletterEmail = '';
-          
-          // Store subscription locally (optional)
-          if (typeof localStorage !== 'undefined') {
-            var subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
-            subscribers.push({
-              email: templateParams.subscriber_email,
-              date: templateParams.subscription_date
-            });
-            localStorage.setItem('newsletter_subscribers', JSON.stringify(subscribers));
-          }
-          
-        })
-        .catch(function(error) {
-          console.error('Newsletter subscription failed:', error);
-          self.subscriptionMessage = 'Subscription failed. Please try again or contact directly.';
-          self.subscriptionStatus = 'error';
-        })
-        .finally(function() {
-          self.isSubscribing = false;
-          setTimeout(function() {
-            self.subscriptionMessage = '';
-            self.subscriptionStatus = '';
-          }, 5000);
-        });
-    },
-    
-    // Enhanced email sending method
-    sendEmail: function(templateId, templateParams) {
-      if (typeof emailjs !== 'undefined') {
-        return emailjs.send(this.emailConfig.serviceID, templateId, templateParams);
-      } else {
-        // Fallback: create mailto link
-        var subject = encodeURIComponent(templateParams.subject || 'Website Contact');
-        var body = encodeURIComponent(this.formatEmailFallback(templateParams));
-        var mailtoUrl = 'mailto:ethanlee2036@gmail.com?subject=' + subject + '&body=' + body;
-        window.open(mailtoUrl);
-        return Promise.resolve({ status: 'fallback', message: 'Opened email client' });
-      }
-    },
-    
-    // Format email content for fallback
-    formatEmailFallback: function(params) {
-      var content = 'Website Contact Form\n\n';
-      Object.keys(params).forEach(function(key) {
-        if (key !== 'dr_cheng_email' && key !== 'service_id') {
-          content += key.replace(/_/g, ' ').toUpperCase() + ': ' + params[key] + '\n';
-        }
-      });
-      content += '\nSent from Dr. Cheng\'s website contact system.';
-      return content;
-    },
-    
-    toggleChatWidget: function() {
-      this.showChatWidget = !this.showChatWidget;
-      if (this.showChatWidget) {
-        this.hasNewMessage = false;
-        var self = this;
-        this.$nextTick(function() {
-          self.scrollToBottom();
-          if (self.$refs.chatInput) {
-            self.$refs.chatInput.focus();
-          }
-        });
-      }
-    },
-    
-    closeChatWidget: function() {
-      this.showChatWidget = false;
-    },
-    
-    toggleMode: function() {
-      this.currentMode = this.currentMode === 'chat' ? 'message' : 'chat';
-      if (this.currentMode === 'chat') {
-        var self = this;
-        this.$nextTick(function() {
-          if (self.$refs.chatInput) {
-            self.$refs.chatInput.focus();
-          }
-        });
-      }
-    },
-    
-    getCurrentTime: function() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    },
-    
-    sendMessage: function() {
-      var self = this;
-      
-      if (!this.currentMessage.trim() || this.isTyping) return;
 
-      // Trigger contact info collection at the 3rd message
-      if (this.messages.length === 3 && !this.visitorInfo.collected) {
-        this.showContactInfo = true;
-        return;
-      }
+    // Sends the fields to Formspree and fails if they were not accepted
+    async postForm(address, fields) {
+      const response = await fetch(address, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...fields, _gotcha: this.trap })
+      })
+      if (!response.ok) throw new Error('Formspree answered ' + response.status)
+    },
 
-      var userMessage = {
-        id: this.messageIdCounter++,
-        sender: 'user',
-        text: this.currentMessage,
-        time: this.getCurrentTime()
-      };
-      this.messages.push(userMessage);
-      
-      this.chatHistory.push({
-        type: 'user_message',
-        content: this.currentMessage,
-        timestamp: new Date().toISOString(),
-        visitor: this.visitorInfo.collected ? this.visitorInfo : null
-      });
-      
-      var messageToSend = this.currentMessage;
-      this.currentMessage = '';
-      
-      this.$nextTick(function() {
-        self.scrollToBottom();
-      });
+    async subscribeNewsletter() {
+      if (this.isSubscribing) return
+      this.isSubscribing = true
+      this.subscriptionMessage = ''
+      this.subscriptionStatus = ''
+      try {
+        await this.postForm(SUBSCRIBE_FORM, {
+          type: 'Subscription',
+          email: this.newsletterEmail,
+          _subject: 'New VALUE Lab subscriber: ' + this.newsletterEmail
+        })
+        this.subscriptionStatus = 'success'
+        this.subscriptionMessage = 'Thank you! ' + this.newsletterEmail + ' is on our list for VALUE Lab updates.'
+        this.newsletterEmail = ''
+      } catch (error) {
+        console.error('Subscription error:', error)
+        this.subscriptionStatus = 'error'
+        this.subscriptionMessage = 'Sorry, we could not subscribe you. Please try again, or email cheng.lingjie@nus.edu.sg.'
+      } finally {
+        this.isSubscribing = false
+      }
+    },
 
-      this.isTyping = true;
-      
-      // Generate AI response (simplified for this example)
-      setTimeout(function() {
-        var response = self.generateAIResponse(messageToSend);
-        
-        var assistantMessage = {
-          id: self.messageIdCounter++,
-          sender: 'assistant',
-          text: response,
-          time: self.getCurrentTime()
-        };
-        self.messages.push(assistantMessage);
-        
-        self.chatHistory.push({
-          type: 'assistant_response',
-          content: response,
-          timestamp: new Date().toISOString()
-        });
-        
-        self.isTyping = false;
-        self.$nextTick(function() {
-          self.scrollToBottom();
-        });
-        
-      }, 1000 + Math.random() * 1000);
+    openMessageBox() {
+      if (this.messageStatus === 'success') this.messageStatus = ''
+      this.showMessageBox = true
+      document.body.style.overflow = 'hidden'
+      // On phones, leave the fields alone so the keyboard does not cover the box
+      const touch = window.matchMedia('(pointer: coarse)').matches
+      this.$nextTick(() => {
+        const target = touch ? this.$refs.messageBox : this.$refs.firstField
+        if (target) target.focus()
+      })
     },
-    
-    generateAIResponse: function(message) {
-      var lowerMsg = message.toLowerCase();
-      
-      if (lowerMsg.includes('how are you') || lowerMsg.includes('how\'s it going')) {
-        return "I'm doing great, thank you for asking! 😊 I'm here and ready to help you learn about Dr Cheng's fascinating work in health economics. What brings you to his website today?";
-      }
-      
-      if (lowerMsg.includes('research') || lowerMsg.includes('study')) {
-        return "Dr Cheng's research is fascinating! He focuses on health economics and outcomes research, working to improve healthcare decision-making through evidence-based approaches. He's particularly known for his work with quality of life measures. What aspect interests you most?";
-      }
-      
-      if (lowerMsg.includes('collaboration') || lowerMsg.includes('collaborate')) {
-        return "That's exciting! Dr Cheng loves collaborating with fellow researchers. His expertise spans health economics, quality of life research, and systematic reviews. He's based at the National University of Singapore and works closely with collaborators in Oxford and across the EuroQol network. What kind of collaboration are you thinking about?";
-      }
-      
-      return "Thanks for reaching out! I'd love to help you learn more about Dr Cheng's work in health economics and outcomes research. He leads VALUE Lab at the National University of Singapore. What specific aspect would you like to know more about?";
+    closeMessageBox() {
+      this.showMessageBox = false
+      document.body.style.overflow = ''
+      this.$nextTick(() => this.$refs.openButton && this.$refs.openButton.focus())
     },
-    
-    sendFormMessage: function() {
-      var self = this;
-      
-      if (!this.isFormValid || this.isSubmitting) return;
-      
-      this.isSubmitting = true;
-      
-      var templateParams = {
-        from_name: this.messageForm.name,
-        from_email: this.messageForm.email,
-        subject: this.messageForm.subject,
-        message: this.messageForm.message,
-        sent_date: new Date().toLocaleDateString(),
-        sent_time: new Date().toLocaleTimeString(),
-        dr_cheng_email: 'ethanlee2036@gmail.com'
-      };
-      
-      this.sendEmail(this.emailConfig.templates.formMessage, templateParams)
-        .then(function(response) {
-          console.log('Form message sent successfully:', response);
-          alert('Message sent successfully! Dr Cheng will get back to you soon.');
-          
-          self.messageForm = {
-            name: '',
-            email: '',
-            subject: '',
-            message: ''
-          };
-          
-          self.closeChatWidget();
+    onKey(e) {
+      if (e.key === 'Escape' && this.showMessageBox) this.closeMessageBox()
+    },
+
+    async sendMessage() {
+      if (this.isSending) return
+      this.isSending = true
+      this.messageStatus = ''
+      const { name, email, topic, message } = this.messageForm
+      try {
+        await this.postForm(MESSAGE_FORM, {
+          type: 'Website message',
+          name,
+          email,
+          topic,
+          message,
+          _subject: 'VALUE Lab message from ' + name + ': ' + topic
         })
-        .catch(function(error) {
-          console.error('Failed to send form message:', error);
-          alert('Failed to send message. Please try again or contact directly.');
-        })
-        .finally(function() {
-          self.isSubmitting = false;
-        });
-    },
-    
-    scrollToBottom: function() {
-      if (this.$refs.chatMessages) {
-        this.$refs.chatMessages.scrollTop = this.$refs.chatMessages.scrollHeight;
-      }
-    },
-    
-    handleInput: function() {
-      // Could add typing indicators or other real-time features
-    },
-    
-    collectVisitorInfo: function() {
-      if (!this.visitorInfo.name.trim() || !this.visitorInfo.email.trim()) return;
-      
-      this.visitorInfo.collected = true;
-      this.showContactInfo = false;
-      
-      this.chatHistory.push({
-        type: 'visitor_info',
-        content: {
-          name: this.visitorInfo.name,
-          email: this.visitorInfo.email
-        },
-        timestamp: new Date().toISOString()
-      });
-      
-      var confirmMessage = {
-        id: this.messageIdCounter++,
-        sender: 'assistant',
-        text: 'Perfect! Thanks ' + this.visitorInfo.name + '! 🙏 I\'ve saved your info and Dr Cheng will be able to reach out to you at ' + this.visitorInfo.email + ' if there are good collaboration opportunities. Now, what else would you like to know about his work?',
-        time: this.getCurrentTime()
-      };
-      this.messages.push(confirmMessage);
-      
-      // Send notification email to Dr. Cheng about new visitor
-      this.notifyDrChengAboutVisitor();
-      
-      var self = this;
-      this.$nextTick(function() {
-        self.scrollToBottom();
-        if (self.$refs.chatInput) {
-          self.$refs.chatInput.focus();
-        }
-      });
-    },
-    
-    skipContactInfo: function() {
-      this.showContactInfo = false;
-      
-      var skipMessage = {
-        id: this.messageIdCounter++,
-        sender: 'assistant',
-        text: 'No worries at all! We can continue chatting. If you decide later that you\'d like Dr Cheng to reach out directly, just click the "Connect with Dr Cheng" button below. What else would you like to know? 😊',
-        time: this.getCurrentTime()
-      };
-      this.messages.push(skipMessage);
-      
-      var self = this;
-      this.$nextTick(function() {
-        self.scrollToBottom();
-        if (self.$refs.chatInput) {
-          self.$refs.chatInput.focus();
-        }
-      });
-    },
-    
-    requestHumanChat: function() {
-      var self = this;
-      
-      if (!this.visitorInfo.collected) {
-        this.showContactInfo = true;
-        return;
-      }
-      
-      var templateParams = {
-        visitor_name: this.visitorInfo.name,
-        visitor_email: this.visitorInfo.email,
-        request_type: 'Direct Chat Request',
-        request_date: new Date().toLocaleDateString(),
-        request_time: new Date().toLocaleTimeString(),
-        chat_summary: this.generateChatSummaryText(),
-        dr_cheng_email: 'ethanlee2036@gmail.com',
-        subject: '🤝 Direct Chat Request from ' + this.visitorInfo.name
-      };
-      
-      this.sendEmail(this.emailConfig.templates.chatNotification, templateParams)
-        .then(function(response) {
-          console.log('Human chat request sent:', response);
-          
-          var notifyMessage = {
-            id: self.messageIdCounter++,
-            sender: 'assistant',
-            text: 'I\'ve notified Dr Cheng about your request to chat directly. He will reach out to you at ' + self.visitorInfo.email + ' soon. In the meantime, feel free to continue our conversation or leave a detailed message using the message form.',
-            time: self.getCurrentTime()
-          };
-          self.messages.push(notifyMessage);
-          
-          alert('Dr Cheng has been notified and will contact you directly!');
-          
-          self.$nextTick(function() {
-            self.scrollToBottom();
-          });
-        })
-        .catch(function(error) {
-          console.error('Failed to send human chat request:', error);
-          alert('Unable to send notification. Please try using the message form instead.');
-        });
-    },
-    
-    sendChatHistory: function() {
-      var self = this;
-      
-      if (!this.visitorInfo.collected) {
-        alert('Please provide your contact information first.');
-        return;
-      }
-      
-      var templateParams = {
-        visitor_name: this.visitorInfo.name,
-        visitor_email: this.visitorInfo.email,
-        chat_date: new Date().toLocaleDateString(),
-        chat_start_time: this.messages[0].time,
-        chat_end_time: this.getCurrentTime(),
-        message_count: this.messages.length,
-        chat_transcript: this.formatChatTranscript(),
-        dr_cheng_email: 'ethanlee2036@gmail.com',
-        subject: '💬 Chat History - ' + this.visitorInfo.name
-      };
-      
-      this.sendEmail(this.emailConfig.templates.chatHistory, templateParams)
-        .then(function(response) {
-          console.log('Chat history sent:', response);
-          
-          var confirmMessage = {
-            id: self.messageIdCounter++,
-            sender: 'assistant',
-            text: 'I\'ve emailed a copy of our conversation to both you (' + self.visitorInfo.email + ') and Dr Cheng. You should receive it shortly.',
-            time: self.getCurrentTime()
-          };
-          self.messages.push(confirmMessage);
-          
-          alert('Chat history has been emailed to both parties!');
-          
-          self.$nextTick(function() {
-            self.scrollToBottom();
-          });
-        })
-        .catch(function(error) {
-          console.error('Failed to send chat history:', error);
-          alert('Unable to send email. Please try copying the conversation manually.');
-        });
-    },
-    
-    generateChatSummaryText: function() {
-      return this.chatHistory.slice(-5).map(function(entry) {
-        if (entry.type === 'user_message') {
-          return '👤 Visitor: ' + entry.content;
-        } else if (entry.type === 'assistant_response') {
-          return '🤖 AI Assistant: ' + entry.content;
-        }
-        return '';
-      }).filter(Boolean).join('\n');
-    },
-    
-    formatChatTranscript: function() {
-      return this.messages.map(function(msg) {
-        var sender = msg.sender === 'user' ? '👤 Visitor' : '🤖 AI Assistant';
-        return '[' + msg.time + '] ' + sender + ': ' + msg.text;
-      }).join('\n\n');
-    },
-    
-    notifyDrChengAboutVisitor: function() {
-      var templateParams = {
-        visitor_name: this.visitorInfo.name,
-        visitor_email: this.visitorInfo.email,
-        notification_type: 'New Visitor Contact Info',
-        visit_date: new Date().toLocaleDateString(),
-        visit_time: new Date().toLocaleTimeString(),
-        recent_conversation: this.generateChatSummaryText(),
-        dr_cheng_email: 'ethanlee2036@gmail.com',
-        subject: '📝 New Website Visitor: ' + this.visitorInfo.name
-      };
-      
-      this.sendEmail(this.emailConfig.templates.chatNotification, templateParams)
-        .then(function(response) {
-          console.log('Visitor notification sent to Dr. Cheng:', response);
-        })
-        .catch(function(error) {
-          console.error('Failed to notify Dr. Cheng about visitor:', error);
-        });
-    },
-    
-    showAdminPanel: function() {
-      if (confirm('Show admin panel? (For Dr Cheng only)')) {
-        var adminData = {
-          totalChats: this.messages.length,
-          visitorInfo: this.visitorInfo,
-          chatHistory: this.chatHistory,
-          lastActive: new Date().toISOString(),
-          newsletterSubscribers: JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]')
-        };
-        
-        console.log('📊 Admin Panel Data:', adminData);
-        
-        alert('Chat Admin Info:\n' +
-          '📧 Visitor: ' + (this.visitorInfo.name || 'Anonymous') + ' (' + (this.visitorInfo.email || 'No email') + ')\n' +
-          '💬 Messages: ' + this.messages.length + '\n' +
-          '📝 History entries: ' + this.chatHistory.length + '\n' +
-          '📬 Newsletter subscribers: ' + adminData.newsletterSubscribers.length + '\n' +
-          '🕐 Session started: ' + ((this.messages[0] && this.messages[0].time) || 'Unknown') + '\n\n' +
-          'Check console for detailed logs.');
+        this.sentTo = { name, email }
+        this.messageForm = { name: '', email: '', topic: '', message: '' }
+        this.messageStatus = 'success'
+      } catch (error) {
+        console.error('Message error:', error)
+        this.messageStatus = 'error'
+      } finally {
+        this.isSending = false
       }
     }
   },
-  
-  mounted: function() {
-    var self = this;
-    
-    // Initialize EmailJS when component is mounted
-    this.initializeEmailJS();
-    
-    // Show new message notification after 5 seconds
-    setTimeout(function() {
-      if (!self.showChatWidget) {
-        self.hasNewMessage = true;
-      }
-    }, 5000);
+  mounted() {
+    window.addEventListener('keydown', this.onKey)
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.onKey)
+    document.body.style.overflow = ''
   }
 }
 </script>
@@ -1292,7 +762,9 @@ export default {
 }
 
 .newsletter-box {
+  position: relative;
   flex: 2 1 380px;
+  min-width: 0;
   padding: 20px 22px;
   border-radius: 12px;
   background: #f1f4f8;
@@ -1316,12 +788,14 @@ export default {
 }
 
 .newsletter-input {
-  flex: 1;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
+  box-sizing: border-box;
   padding: 12px 16px;
   border: 2px solid #dfe5ec;
   border-radius: 999px;
-  font-size: 1em;
+  font: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -1337,6 +811,7 @@ export default {
   border-radius: 999px;
   background: var(--primary-blue);
   color: #ffffff;
+  font: inherit;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1371,150 +846,22 @@ export default {
   border: 1px solid #f5c6cb;
 }
 
-/* Visitor Info Form Styles */
-.visitor-info-form {
-  background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
-  padding: 20px;
-  margin: 20px;
-  border-radius: 12px;
-  border: 2px solid #e3e9f1;
-  width: calc(100% - 40px);
-  box-sizing: border-box;
+.privacy-note {
+  margin: 12px 0 0 !important;
+  font-size: 0.85em;
+  color: #5f6d7e;
 }
 
-.form-header h4 {
-  margin: 0 0 8px 0;
-  color: #154c79;
-  font-size: 1.1em;
+/* Hidden from people; only spam bots fill it in */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-.form-header p {
-  margin: 0 0 16px 0;
-  color: #666;
-  font-size: 0.9em;
-  line-height: 1.4;
-}
-
-.form-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
-  width: 100%;
-}
-
-.visitor-input {
-  flex: 1;
-  padding: 10px 14px;
-  border: 2px solid #e1e5e9;
-  border-radius: 8px;
-  font-size: 0.9em;
-  outline: none;
-  transition: border-color 0.2s;
-  min-width: 0;
-  width: 100%;
-}
-
-.visitor-input:focus {
-  border-color: #154c79;
-}
-
-.form-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.collect-btn,
-.skip-btn {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.9em;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.collect-btn {
-  background: #154c79;
-  color: white;
-  flex: 1;
-}
-
-.collect-btn:hover:not(:disabled) {
-  background: #1e5a8a;
-}
-
-.collect-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.skip-btn {
-  background: #f1f3f5;
-  color: #666;
-  border: 1px solid #ddd;
-}
-
-.skip-btn:hover {
-  background: #e9ecef;
-}
-
-/* Chat Actions Styles */
-.chat-actions {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 0 4px;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: white;
-  border: 2px solid #e1e5e9;
-  border-radius: 20px;
-  font-size: 0.8em;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  flex: 1;
-  justify-content: center;
-}
-
-.action-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(21, 76, 121, 0.1);
-}
-
-.action-btn svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.human-btn {
-  color: #28a745;
-  border-color: #28a745;
-}
-
-.human-btn:hover {
-  background: #28a745;
-  color: white;
-}
-
-.email-btn {
-  color: #17a2b8;
-  border-color: #17a2b8;
-}
-
-.email-btn:hover {
-  background: #17a2b8;
-  color: white;
-}
-
-/* Chat Widget Styles */
+/* ---------- Message box ---------- */
 .chat-widget-overlay {
   position: fixed;
   top: 0;
@@ -1530,17 +877,19 @@ export default {
 }
 
 .chat-widget {
-  width: 400px;
-  max-width: 90vw;
-  height: 600px;
-  max-height: 80vh;
-  min-height: 500px;
+  width: 460px;
+  max-width: 100%;
+  max-height: calc(100vh - 40px);
   background: white;
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.chat-widget:focus {
+  outline: none;
 }
 
 .chat-header {
@@ -1583,19 +932,15 @@ export default {
   opacity: 0.9;
 }
 
-.chat-header-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.mode-toggle,
 .close-btn {
-  background: rgba(255, 255, 255, 0.1);
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: none;
-  color: white;
-  width: 32px;
-  height: 32px;
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1603,222 +948,107 @@ export default {
   transition: background 0.2s;
 }
 
-.mode-toggle:hover,
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-.mode-toggle svg,
 .close-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.chat-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 0;
-}
-
-.chat-messages {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 0;
-}
-
-.message {
-  display: flex;
-}
-
-.message.user {
-  justify-content: flex-end;
-}
-
-.message.assistant {
-  justify-content: flex-start;
-}
-
-.message-content {
-  max-width: 80%;
-  padding: 12px 16px;
-  border-radius: 18px;
-  position: relative;
-}
-
-.message.user .message-content {
-  background: #154c79;
-  color: white;
-  border-bottom-right-radius: 4px;
-}
-
-.message.assistant .message-content {
-  background: #f1f3f5;
-  color: #333;
-  border-bottom-left-radius: 4px;
-}
-
-.message-content p {
-  margin: 0;
-  line-height: 1.4;
-}
-
-.message-time {
-  font-size: 0.7em;
-  opacity: 0.7;
-  display: block;
-  margin-top: 4px;
-}
-
-.typing-indicator {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.typing-indicator span {
-  width: 6px;
-  height: 6px;
-  background: #999;
-  border-radius: 50%;
-  animation: typing 1.4s infinite ease-in-out;
-}
-
-.typing-indicator span:nth-child(1) {
-  animation-delay: -0.32s;
-}
-
-.typing-indicator span:nth-child(2) {
-  animation-delay: -0.16s;
-}
-
-@keyframes typing {
-  0%, 80%, 100% {
-    transform: scale(0);
-    opacity: 0.5;
-  }
-  40% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.chat-input-area {
-  padding: 16px 20px 20px 20px;
-  border-top: 1px solid #e1e5e9;
-  background: #f8f9fa;
-  flex-shrink: 0;
-}
-
-.chat-input-container {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 56px;
-}
-
-.chat-input {
-  flex: 1;
-  padding: 12px 16px;
-  border: 2px solid #e1e5e9;
-  border-radius: 25px;
-  outline: none;
-  font-size: 0.9em;
-  transition: border-color 0.2s;
-}
-
-.chat-input:focus {
-  border-color: #154c79;
-}
-
-.chat-input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.send-btn {
-  width: 40px;
-  height: 40px;
-  background: #154c79;
-  border: none;
-  border-radius: 50%;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.send-btn:hover:not(:disabled) {
-  background: #1e5a8a;
-  transform: scale(1.05);
-}
-
-.send-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.send-btn svg {
   width: 18px;
   height: 18px;
 }
 
-/* Message Form Styles */
 .message-form {
-  flex: 1;
-  padding: 20px;
+  padding: 20px 24px 22px;
   overflow-y: auto;
 }
 
+.message-intro {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 4px 14px 14px 14px;
+  background: #f1f4f8;
+  line-height: 1.5;
+  color: #3d4b5c;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .form-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 500;
-  color: #333;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #2c3e50;
 }
 
 .form-group input,
+.form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 12px 16px;
-  border: 2px solid #e1e5e9;
-  border-radius: 8px;
-  font-size: 0.9em;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 2px solid #dfe5ec;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2c3e50;
+  font: inherit;
+  font-size: 16px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
   resize: vertical;
 }
 
 .form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
-  border-color: #154c79;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(21, 76, 121, 0.12);
+}
+
+.message-error {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  background: #f8d7da;
+  line-height: 1.5;
+  color: #721c24;
+}
+
+.message-error a {
+  color: inherit;
 }
 
 .submit-btn {
   width: 100%;
   padding: 14px;
-  background: #154c79;
-  color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 1em;
-  font-weight: 500;
+  border-radius: 999px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #1e5a8a;
+  background: #0e3557;
 }
 
 .submit-btn:disabled {
@@ -1826,63 +1056,72 @@ export default {
   cursor: not-allowed;
 }
 
-/* Floating Chat Button */
+.message-sent {
+  padding: 40px 32px 32px;
+  text-align: center;
+}
+
+.message-sent svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: #1f7a4d;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.message-sent h4 {
+  margin: 14px 0 8px;
+  font-size: 1.3em;
+  color: var(--primary-blue);
+}
+
+.message-sent p {
+  margin: 0 0 26px;
+  line-height: 1.55;
+  color: #3d4b5c;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Floating message button ---------- */
 .floating-chat-btn {
   position: fixed;
-  bottom: 30px;
   right: 30px;
-  width: 60px;
-  height: 60px;
-  background: #154c79;
-  border: none;
-  border-radius: 50%;
-  color: white;
+  bottom: 30px;
+  z-index: 1000;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 22px 0 18px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(21, 76, 121, 0.3);
-  transition: all 0.3s ease;
-  z-index: 1000;
+  transition: background 0.2s, box-shadow 0.2s;
 }
 
 .floating-chat-btn:hover {
-  transform: scale(1.1);
+  background: #0e3557;
   box-shadow: 0 12px 32px rgba(21, 76, 121, 0.4);
+}
+
+.floating-chat-btn:focus-visible,
+.close-btn:focus-visible,
+.submit-btn:focus-visible,
+.newsletter-btn:focus-visible {
+  outline: 3px solid #ffb700;
+  outline-offset: 2px;
 }
 
 .floating-chat-btn svg {
   width: 24px;
   height: 24px;
-}
-
-.chat-notification {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  width: 20px;
-  height: 20px;
-  background: #ff4757;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8em;
-  font-weight: bold;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
 }
 
 /* Responsive Design */
@@ -1915,42 +1154,16 @@ export default {
     flex-direction: column;
   }
 
-  .chat-widget {
-    width: 95vw;
-    height: 85vh;
-  }
-
   .floating-chat-btn {
-    bottom: 20px;
     right: 20px;
-    width: 55px;
-    height: 55px;
+    bottom: 20px;
+    justify-content: center;
+    width: 54px;
+    padding: 0;
   }
 
-  .form-row {
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-  }
-
-  .visitor-input {
-    width: 100%;
-    min-width: auto;
-  }
-
-  .form-actions {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .chat-actions {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .action-btn {
-    padding: 10px 12px;
-    font-size: 0.85em;
+  .btn-label {
+    display: none;
   }
 }
 
@@ -1971,14 +1184,9 @@ export default {
     padding: 10px;
   }
 
-  .floating-chat-btn {
-    width: 50px;
-    height: 50px;
-  }
-
-  .floating-chat-btn svg {
-    width: 20px;
-    height: 20px;
+  .form-row {
+    flex-direction: column;
+    gap: 0;
   }
 }
 
